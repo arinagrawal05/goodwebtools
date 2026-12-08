@@ -1,8 +1,8 @@
 :root {
-  --bg: #faf7f0;
-  --fg: #0a0a0a;
-  --accent: #7c3aed;
-  --border: #0a0a0a;
+  --bg: #FAF9F5;
+  --fg: #141413;
+  --accent: #D97757;
+  --border: #141413;
 }
 * { box-sizing: border-box; }
 html, body {
@@ -53,7 +53,7 @@ header span { font-size: 13px; color: #555; }
 .sel {
   position: absolute;
   border: 2px solid var(--accent);
-  background: rgba(124, 58, 237, 0.2);
+  background: rgba(217, 119, 87, 0.2);
   pointer-events: none;
 }
 footer {
@@ -77,7 +77,7 @@ select {
 button {
   border: 2px solid var(--border);
   background: var(--accent);
-  color: #fff;
+  color: var(--fg);
   font: inherit;
   font-weight: 700;
   padding: 8px 14px;

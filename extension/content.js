@@ -1,4 +1,4 @@
-// Bridge between the GoodWebTools web app and the extension.
+// Bridge between the thetools.site web app and the extension.
 //
 // The web page can't call chrome.* APIs and doesn't know our extension id, so it
 // talks to us with window.postMessage and we relay to the service worker. This
@@ -14,10 +14,20 @@ function post(msg) {
   window.postMessage({ source: EXT, ...msg }, window.location.origin);
 }
 
+// After the extension is reloaded or updated, this copy stays in open tabs with a dead
+// chrome.runtime. Answer "not available" instead of throwing; a page refresh reconnects.
+const alive = () => { try { return !!chrome.runtime?.id; } catch { return false; } };
+
 window.addEventListener('message', (event) => {
   if (event.source !== window) return;
   const data = event.data;
   if (!data || data.source !== PAGE) return;
+
+  if (!alive()) {
+    if (data.type === 'handoff-get') post({ type: 'handoff-result', id: data.id, ok: false });
+    if (data.type === 'capture') post({ type: 'capture-result', id: data.id, ok: false, error: 'extension-reloaded' });
+    return; // ping: no pong, so the page treats the extension as absent
+  }
 
   if (data.type === 'ping') {
     post({ type: 'pong', id: data.id, version: chrome.runtime.getManifest().version });
@@ -44,4 +54,4 @@ window.addEventListener('message', (event) => {
 });
 
 // Announce presence so a tool mounted after us can detect the extension without polling.
-post({ type: 'pong', id: 'hello', version: chrome.runtime.getManifest().version });
+if (alive()) post({ type: 'pong', id: 'hello', version: chrome.runtime.getManifest().version });

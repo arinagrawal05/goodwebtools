@@ -1,6 +1,6 @@
-# GoodWebTools Companion (browser extension)
+# thetools.site Companion (browser extension)
 
-The companion extension for [GoodWebTools](https://github.com/slaveofcode/goodwebtools).
+The companion extension for [thetools.site](https://github.com/arinagrawal05/goodwebtools).
 The website does all the work client-side; the extension adds what a web page
 physically **cannot** do:
 
@@ -16,7 +16,7 @@ physically **cannot** do:
 - **Tool launcher** — the toolbar popup searches all tools (English and Bahasa
   Indonesia names and keywords), keeps ★ favorites and recents, and has quick
   actions (QR code of the current page, screen capture).
-- **Side panel** — a GoodWebTools tool next to any page (Music Player, Pomodoro,
+- **Side panel** — a thetools.site tool next to any page (Music Player, Pomodoro,
   To-do, Notepad, calculator… pin your own). ⌕ browses pinned, productivity and
   handy picks and every tool by category, or searches. The popup's *Productivity*
   row opens Pomodoro, To-do, Notepad, timers, calculator and time zones there. The panel stays open while you
@@ -54,18 +54,38 @@ physically **cannot** do:
 - **Page bridge** — the Screenshot tool's "Enhanced capture" uses the extension.
 
 Everything stays on your device: data handed to a tool goes from the extension to
-the open GoodWebTools tab through the page, never to a server. Permissions are kept
+the open thetools.site tab through the page, never to a server. Permissions are kept
 narrow — `contextMenus`, `activeTab`, `scripting`, `storage`, `notifications`,
-`tabCapture`, `offscreen`, `sidePanel`, host access to goodwebtools.com only, and **optional**
+`tabCapture`, `offscreen`, `sidePanel`, host access to thetools.site only, and **optional**
 access to other sites (asked for the first time an image action needs it, or via
 the popup's "Allow images from websites" button).
+
+### File actions (right-click → runs in the extension)
+
+Right-click a **link to a file**, an **image**, or a **PDF/JSON/CSV open in a tab** and
+`thetools.site ▸` lists only the actions for that file type, run locally and saved to
+`Downloads/thetools.site/` (no website, no upload):
+
+| File | Actions |
+|------|---------|
+| PDF | page count & info, split into pages (ZIP), rotate 90°, compress, remove metadata |
+| Image | convert to PNG/JPG/WebP, compress, resize 50%, rotate 90° |
+| JSON | format, minify, convert to CSV |
+| CSV/TSV | convert to JSON |
+
+The type is matched from the URL's extension (`lib/filetypes.js`, via the menu's
+`targetUrlPatterns`/`documentUrlPatterns`), so a link without an extension
+(`/download?id=1`) shows no file actions. To add a type or action, add it to
+`FILE_TYPES` / `LOCAL_ACTIONS`, a handler in `lib/local-actions.js`, and a `loc…`
+string in both `_locales`. `file://` files need "Allow access to file URLs" on
+`chrome://extensions`. PDF handling uses `vendor/pdf-lib.js` (MIT).
 
 ### Handoff (right-click → tool)
 
 ```
 menu click ─▶ background.js reads the image / selection / URL
             ─▶ stores it under a random single-use id (lib/handoff-store.js, 5 min TTL)
-            ─▶ opens https://goodwebtools.com/tools/<tool>/#gwt-handoff=<id>
+            ─▶ opens https://thetools.site/tools/<tool>/#gwt-handoff=<id>
 tool page  ─▶ postMessage handoff-get ─▶ content.js ─▶ background ─▶ payload
             ─▶ src/services/companion-handoff.ts loads it into the tool's file input / text box
 ```
@@ -85,7 +105,7 @@ Web app  ──postMessage──▶ content.js ──runtime msg──▶ backgr
   the capture. No DOM, so it delegates the pixel grab to an offscreen document.
 - `offscreen.js` — shows Chrome's screen/window picker (`getDisplayMedia`;
   a service worker can't) and turns the choice into a PNG via `<canvas>`, or records it.
-- `content.js` — injected only on GoodWebTools origins; bridges the page to the
+- `content.js` — injected only on thetools.site origins; bridges the page to the
   worker with `window.postMessage` (id-agnostic, so unpacked builds work).
 - `select.html/js/css` — the region-select overlay for hotkey captures.
 - `popup.html/js` — a capture button + the current hotkey.
@@ -104,7 +124,7 @@ Works in Chrome / Edge / Brave / other Chromium browsers (MV3, Chrome ≥ 116).
 Listing text (EN + ID), permission justifications, data-usage answers and the
 submission steps are in [`store/LISTING.md`](store/LISTING.md); the screenshots and
 promo tile are in `store/` (regenerate with `node scripts/store-assets.mjs`). The
-privacy policy is the "Browser extension" section of https://goodwebtools.com/privacy#extension.
+privacy policy is the "Browser extension" section of https://thetools.site/privacy#extension.
 
 ## Package for a store
 
@@ -118,7 +138,7 @@ worker console: `chrome.storage.local.set({ gwtBase: 'http://localhost:4321' })`
 
 Upload the zip to the Chrome Web Store / Edge Add-ons dashboard. When published,
 add the store origin nothing else is needed — the content-script bridge already
-matches `goodwebtools.com`, `*.workers.dev`, and `localhost`.
+matches `thetools.site`, `*.workers.dev`, and `localhost`.
 
 ## Notes & limits
 

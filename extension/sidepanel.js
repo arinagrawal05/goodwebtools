@@ -1,4 +1,4 @@
-// Side panel: a GoodWebTools tool next to whatever page you're on. The panel
+// Side panel: a thetools.site tool next to whatever page you're on. The panel
 // stays open while you switch tabs, so the Music Player keeps playing as you browse.
 import { DEFAULT_BASE, DEFAULT_PANEL_TOOLS, PRODUCTIVITY_TOOLS, HANDY_PANEL_TOOLS, pickLang, embedUrl, toolUrl } from './lib/menus.js';
 import { panelSections } from './lib/search.js';

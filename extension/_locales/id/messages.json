@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "GoodWebTools Companion"
+    "message": "My Tool"
   },
   "extDescription": {
     "message": "Klik kanan gambar atau teks untuk membukanya di 200+ tool gratis, cari semua tool, dan tangkap layar — semua di browser Anda."
   },
   "menuParent": {
-    "message": "GoodWebTools"
+    "message": "My Tool"
   },
   "menuImgCompress": {
     "message": "Kompres gambar"
@@ -60,7 +60,7 @@
     "message": "Gambar tidak bisa dibaca"
   },
   "notifyNoAccess": {
-    "message": "Izinkan GoodWebTools Companion membaca gambar di situs web agar bisa dikirim ke tool."
+    "message": "Izinkan My Tool membaca gambar di situs web agar bisa dikirim ke tool."
   },
   "notifyFailedTitle": {
     "message": "Tool tidak bisa dibuka"
@@ -72,7 +72,7 @@
     "message": "Tangkap layar (berfungsi saat jendela lain sedang aktif)"
   },
   "actionTitle": {
-    "message": "GoodWebTools — cari tool"
+    "message": "My Tool — cari tool"
   },
   "commandRecord": {
     "message": "Mulai / hentikan rekaman tab ini"
@@ -220,5 +220,77 @@
   },
   "notifyNoField": {
     "message": "Klik ke kolom teks dulu, lalu klik kanan di situ."
+  },
+  "locPdfInfo": {
+    "message": "PDF: tampilkan jumlah halaman & info"
+  },
+  "locPdfSplit": {
+    "message": "PDF: pisah per halaman (ZIP)"
+  },
+  "locPdfRotate": {
+    "message": "PDF: putar 90°"
+  },
+  "locPdfCompress": {
+    "message": "PDF: kompres"
+  },
+  "locPdfStrip": {
+    "message": "PDF: hapus metadata"
+  },
+  "locImgPng": {
+    "message": "Ubah ke PNG"
+  },
+  "locImgJpg": {
+    "message": "Ubah ke JPG"
+  },
+  "locImgWebp": {
+    "message": "Ubah ke WebP"
+  },
+  "locImgCompress": {
+    "message": "Kompres (simpan salinan)"
+  },
+  "locImgHalf": {
+    "message": "Perkecil ke 50%"
+  },
+  "locImgRotate": {
+    "message": "Putar 90°"
+  },
+  "locJsonFormat": {
+    "message": "JSON: rapikan"
+  },
+  "locJsonMinify": {
+    "message": "JSON: minify"
+  },
+  "locJsonCsv": {
+    "message": "JSON: ubah ke CSV"
+  },
+  "locCsvJson": {
+    "message": "CSV: ubah ke JSON"
+  },
+  "menuGroupWeb": {
+    "message": "Buka di tool"
+  },
+  "menuGroupLocal": {
+    "message": "Kerjakan di sini"
+  },
+  "notifyWorking": {
+    "message": "Memproses…"
+  },
+  "notifyShowInFolder": {
+    "message": "Klik untuk menampilkan di folder."
+  },
+  "notifyDone": {
+    "message": "Selesai."
+  },
+  "locPdfMerge": {
+    "message": "PDF: gabungkan dengan lainnya (pilih ini, lalu yang lain)"
+  },
+  "locPdfMergeWith": {
+    "message": "PDF: gabungkan dengan yang dipilih tadi"
+  },
+  "notifyMergeFirst": {
+    "message": "Tersimpan. Sekarang klik kanan PDF kedua dan pilih opsi yang sama untuk menggabungkan."
+  },
+  "optTitle": {
+    "message": "Pengaturan My Tool"
   }
 }

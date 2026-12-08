@@ -16,13 +16,13 @@ describe('menus', () => {
     expect(findMenuItem('nope')).toBeNull();
   });
   it('builds tool URLs with locale and handoff id', () => {
-    expect(toolUrl('https://goodwebtools.com', 'json-viewer', 'en', 'abc-12345')).toBe('https://goodwebtools.com/tools/json-viewer/#gwt-handoff=abc-12345');
+    expect(toolUrl('https://thetools.site', 'json-viewer', 'en', 'abc-12345')).toBe('https://thetools.site/tools/json-viewer/#gwt-handoff=abc-12345');
     expect(toolUrl('http://localhost:4321/', 'qr-gen', 'id')).toBe('http://localhost:4321/id/tools/qr-gen/');
-    expect(toolUrl(undefined, 'base64', 'en')).toBe('https://goodwebtools.com/tools/base64/');
+    expect(toolUrl(undefined, 'base64', 'en')).toBe('https://thetools.site/tools/base64/');
   });
   it('builds embed URLs for the side panel', () => {
-    expect(embedUrl('https://goodwebtools.com', 'music-player', 'en')).toBe('https://goodwebtools.com/tools/music-player/?embed=1');
-    expect(embedUrl('https://goodwebtools.com', 'notepad', 'id')).toBe('https://goodwebtools.com/id/tools/notepad/?embed=1');
+    expect(embedUrl('https://thetools.site', 'music-player', 'en')).toBe('https://thetools.site/tools/music-player/?embed=1');
+    expect(embedUrl('https://thetools.site', 'notepad', 'id')).toBe('https://thetools.site/id/tools/notepad/?embed=1');
     expect(DEFAULT_PANEL_TOOLS[0]).toBe('music-player');
   });
   it('picks the site language', () => {
@@ -290,7 +290,7 @@ describe('more tools', () => {
   const ids = new Set(tools.map((t) => t.id));
   const messages = (lang) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', '_locales', lang, 'messages.json'), 'utf8'));
 
-  it('every menu item, productivity and side-panel pick is a real GoodWebTools tool', () => {
+  it('every menu item, productivity and side-panel pick is a real thetools.site tool', () => {
     for (const m of MENU_ITEMS) if (m.tool) expect(ids.has(m.tool), m.id).toBe(true);
     for (const id of [...PRODUCTIVITY_TOOLS, ...HANDY_PANEL_TOOLS, ...DEFAULT_PANEL_TOOLS]) expect(ids.has(id), id).toBe(true);
   });

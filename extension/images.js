@@ -1,7 +1,7 @@
 // The current page's images, video and audio. Images: pick some, optionally
 // convert to WebP/PNG/JPG, and download them as one zip. Video and audio: preview,
 // download each file (HLS streams are joined into one file), or hand it to a
-// GoodWebTools converter. Fetching and converting happen in this browser.
+// thetools.site converter. Fetching and converting happen in this browser.
 import { pickLang } from './lib/menus.js';
 import { cleanImageList, imageFileName, uniqueNames, cleanMediaList, isMediaBlockedSite, parseM3u8, mediaExtension, urlExtension } from './lib/page-helpers.js';
 import { canHandOff, formatBytes } from './lib/recording.js';
@@ -20,7 +20,7 @@ const T = {
     empty: 'No images, video or audio found on this page.', denied: 'Site access is needed to read these files.',
     download: 'Download', convert: 'Convert', stream: 'Stream (HLS)',
     fetching: (got, total) => `Downloading ${got}${total ? ` of ${total}` : ''}…`, segments: (i, n) => `Downloading part ${i} of ${n}…`,
-    saved: (name, size) => `Saved ${name} (${size}).`, savedTs: 'Saved as .ts — HLS / TS to MP4 on GoodWebTools can turn it into MP4.', packing: 'Saving as MP4…', separateAudio: 'This stream keeps its sound in a separate track, so it can’t be saved yet.', byterange: 'This stream is stored in byte ranges, so it can’t be saved yet.',
+    saved: (name, size) => `Saved ${name} (${size}).`, savedTs: 'Saved as .ts — HLS / TS to MP4 on thetools.site can turn it into MP4.', packing: 'Saving as MP4…', separateAudio: 'This stream keeps its sound in a separate track, so it can’t be saved yet.', byterange: 'This stream is stored in byte ranges, so it can’t be saved yet.',
     failed: 'Could not download this file (the site may block it).', encrypted: 'This stream is encrypted, so it can’t be saved.',
     live: 'This is a live stream, so there is no complete file to save.', tooBig: 'Too large to hand over — download it, then open it in the converter.',
     blocked: 'Saving video and audio isn’t available on YouTube or SoundCloud.',
@@ -37,7 +37,7 @@ const T = {
     empty: 'Tidak ada gambar, video, atau audio di halaman ini.', denied: 'Akses situs diperlukan untuk membaca berkas ini.',
     download: 'Unduh', convert: 'Konversi', stream: 'Stream (HLS)',
     fetching: (got, total) => `Mengunduh ${got}${total ? ` dari ${total}` : ''}…`, segments: (i, n) => `Mengunduh bagian ${i} dari ${n}…`,
-    saved: (name, size) => `${name} tersimpan (${size}).`, savedTs: 'Tersimpan sebagai .ts — HLS / TS ke MP4 di GoodWebTools bisa mengubahnya ke MP4.', packing: 'Menyimpan sebagai MP4…', separateAudio: 'Stream ini menyimpan suaranya di trek terpisah, jadi belum bisa disimpan.', byterange: 'Stream ini disimpan per rentang byte, jadi belum bisa disimpan.',
+    saved: (name, size) => `${name} tersimpan (${size}).`, savedTs: 'Tersimpan sebagai .ts — HLS / TS ke MP4 di thetools.site bisa mengubahnya ke MP4.', packing: 'Menyimpan sebagai MP4…', separateAudio: 'Stream ini menyimpan suaranya di trek terpisah, jadi belum bisa disimpan.', byterange: 'Stream ini disimpan per rentang byte, jadi belum bisa disimpan.',
     failed: 'Berkas ini tidak bisa diunduh (situsnya mungkin memblokir).', encrypted: 'Stream ini terenkripsi, jadi tidak bisa disimpan.',
     live: 'Ini siaran langsung, jadi tidak ada berkas utuh untuk disimpan.', tooBig: 'Terlalu besar untuk dikirim — unduh dulu, lalu buka di konverter.',
     blocked: 'Menyimpan video dan audio tidak tersedia di YouTube atau SoundCloud.',

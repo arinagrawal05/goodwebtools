@@ -1,21 +1,23 @@
+import { FILE_TYPES, LOCAL_ACTIONS, OPEN_ACTIONS, localMenuId, webMenuId, groupId, typeSurfaces } from './filetypes.js';
+
 // Right-click menu definitions for the Companion. Pure data + helpers, so they
 // can be unit-tested outside Chrome.
 
 /** Where each menu item sends the user, and what it hands over. */
 export const MENU_ITEMS = [
   // On an image
-  { id: 'img-compress', contexts: ['image'], message: 'menuImgCompress', tool: 'image-compress', payload: 'image' },
-  { id: 'img-convert', contexts: ['image'], message: 'menuImgConvert', tool: 'image-convert', payload: 'image' },
-  { id: 'img-resize', contexts: ['image'], message: 'menuImgResize', tool: 'image-resize', payload: 'image' },
-  { id: 'img-crop', contexts: ['image'], message: 'menuImgCrop', tool: 'image-crop', payload: 'image' },
-  { id: 'img-bg', contexts: ['image'], message: 'menuImgBg', tool: 'image-bg-remove', payload: 'image' },
-  { id: 'img-annotate', contexts: ['image'], message: 'menuImgAnnotate', tool: 'image-annotate', payload: 'image' },
-  { id: 'img-watermark', contexts: ['image'], message: 'menuImgWatermark', tool: 'image-watermark', payload: 'image' },
-  { id: 'img-palette', contexts: ['image'], message: 'menuImgPalette', tool: 'image-palette', payload: 'image' },
-  { id: 'img-ocr', contexts: ['image'], message: 'menuImgOcr', tool: 'image-ocr', payload: 'image' },
-  { id: 'img-qr', contexts: ['image'], message: 'menuImgQr', tool: 'qr-read', payload: 'image' },
-  { id: 'img-upscale', contexts: ['image'], message: 'menuImgUpscale', tool: 'image-upscale', payload: 'image' },
-  { id: 'img-pdf', contexts: ['image'], message: 'menuImgPdf', tool: 'images-to-pdf', payload: 'image' },
+  { id: 'img-compress', contexts: ['image'], group: 'web', message: 'menuImgCompress', tool: 'image-compress', payload: 'image' },
+  { id: 'img-convert', contexts: ['image'], group: 'web', message: 'menuImgConvert', tool: 'image-convert', payload: 'image' },
+  { id: 'img-resize', contexts: ['image'], group: 'web', message: 'menuImgResize', tool: 'image-resize', payload: 'image' },
+  { id: 'img-crop', contexts: ['image'], group: 'web', message: 'menuImgCrop', tool: 'image-crop', payload: 'image' },
+  { id: 'img-bg', contexts: ['image'], group: 'web', message: 'menuImgBg', tool: 'image-bg-remove', payload: 'image' },
+  { id: 'img-annotate', contexts: ['image'], group: 'web', message: 'menuImgAnnotate', tool: 'image-annotate', payload: 'image' },
+  { id: 'img-watermark', contexts: ['image'], group: 'web', message: 'menuImgWatermark', tool: 'image-watermark', payload: 'image' },
+  { id: 'img-palette', contexts: ['image'], group: 'web', message: 'menuImgPalette', tool: 'image-palette', payload: 'image' },
+  { id: 'img-ocr', contexts: ['image'], group: 'web', message: 'menuImgOcr', tool: 'image-ocr', payload: 'image' },
+  { id: 'img-qr', contexts: ['image'], group: 'web', message: 'menuImgQr', tool: 'qr-read', payload: 'image' },
+  { id: 'img-upscale', contexts: ['image'], group: 'web', message: 'menuImgUpscale', tool: 'image-upscale', payload: 'image' },
+  { id: 'img-pdf', contexts: ['image'], group: 'web', message: 'menuImgPdf', tool: 'images-to-pdf', payload: 'image' },
   // On selected text
   { id: 'sel-count', contexts: ['selection'], message: 'menuSelCount', tool: 'word-counter', payload: 'selection' },
   { id: 'sel-speak', contexts: ['selection'], message: 'menuSelSpeak', tool: 'text-to-speech', payload: 'selection' },
@@ -44,13 +46,13 @@ export const MENU_ITEMS = [
   { id: 'page-palette', contexts: ['page'], message: 'menuPagePalette', tool: 'image-palette', payload: 'page-shot' },
 ];
 
-/** Submenus inside the GoodWebTools menu: group id → message key. */
-export const MENU_GROUPS = { dev: 'menuGroupDev' };
+/** Submenus inside the thetools.site menu: group id → message key. */
+export const MENU_GROUPS = { dev: 'menuGroupDev', web: 'menuGroupWeb' };
 
-/** Parent menu id per context ("GoodWebTools ▸ …"). */
+/** Parent menu id per context ("thetools.site ▸ …"). */
 export const PARENT_ID = 'gwt';
 
-export const DEFAULT_BASE = 'https://goodwebtools.com';
+export const DEFAULT_BASE = 'https://thetools.site';
 
 /** Pick the site language: a saved choice wins, else the browser's UI language. */
 export function pickLang(saved, uiLanguage) {
@@ -81,4 +83,63 @@ export const PRODUCTIVITY_TOOLS = ['pomodoro-timer', 'todo', 'notepad', 'timer-s
 /** Tool page URL in embed mode (just the tool, no site header/footer) for the side panel. */
 export function embedUrl(base, toolId, lang) {
   return `${toolUrl(base, toolId, lang)}?embed=1`;
+}
+
+/**
+ * "Do it here" — actions that run inside the extension (PDF split, image convert, …) — sits beside
+ * "Open in tool" (site tools, file pre-loaded). Each right-clicked file type gets My Tool ▸ Open in tool ▸ …
+ * and My Tool ▸ Do it here ▸ …. Set to false to hide "Do it here" (e.g. to make it a premium feature);
+ * "Open in tool" items then go straight under My Tool.
+ */
+export const ENABLE_LOCAL_ACTIONS = true;
+
+/**
+ * Every right-click menu item to create, in order. There is exactly ONE top-level
+ * item: with one per context, Chrome nests the extension's items in its own folder as
+ * soon as two apply at once (e.g. selected text inside a link → "My Tool ▸ My Tool").
+ * `t(key)` gives a localized title, `toolNames` maps site tool ids to display names.
+ */
+export function buildMenuSpecs(t, toolNames = {}, { localActions = ENABLE_LOCAL_ACTIONS } = {}) {
+  const specs = [];
+  const contexts = [...new Set(MENU_ITEMS.flatMap((m) => m.contexts))];
+  specs.push({ id: PARENT_ID, title: t('menuParent'), contexts });
+  // File-type menus first, so "Do it here" is listed above "Open in tool" and both come before the generic items.
+  // File-type menus: "Do it here" and "Open in tool" per kind, limited to that kind's URLs,
+  // so a right-click on a PDF lists PDF actions only and an empty submenu never shows.
+  for (const type of Object.keys(FILE_TYPES)) {
+    for (const surface of typeSurfaces(type)) {
+      const { ctx, ...patterns } = surface;
+      const make = (props) => specs.push({ contexts: [ctx], ...patterns, ...props });
+      const locals = localActions ? LOCAL_ACTIONS.filter((a) => a.type === type) : [];
+      if (locals.length) {
+        const gid = groupId('local', type, ctx);
+        make({ id: gid, parentId: PARENT_ID, title: t('menuGroupLocal') });
+        for (const a of locals) make({ id: localMenuId(a, ctx), parentId: gid, title: t(a.message) });
+      }
+      // Images right-clicked directly already have the full "Open in tool" list (MENU_ITEMS).
+      if (type === 'image' && ctx === 'image') continue;
+      let parentId = PARENT_ID;
+      if (localActions) {
+        parentId = groupId('web', type, ctx);
+        make({ id: parentId, parentId: PARENT_ID, title: t('menuGroupWeb') });
+      }
+      for (const tool of OPEN_ACTIONS[type]) make({ id: webMenuId(tool, type, ctx), parentId, title: toolNames[tool] || tool });
+    }
+  }
+  // Plain items and their submenus (e.g. "Developer", "Open in tool").
+  const groups = new Set();
+  for (const item of MENU_ITEMS) {
+    for (const ctx of item.contexts) {
+      let parentId = PARENT_ID;
+      // "Open in tool" is a submenu only when it sits beside "Do it here"; otherwise its items go straight under the top item.
+      const group = item.group === 'web' && !localActions ? null : item.group;
+      if (group) {
+        const gid = `${PARENT_ID}-${ctx}-${group}`;
+        if (!groups.has(gid)) { groups.add(gid); specs.push({ id: gid, parentId, title: t(MENU_GROUPS[group]), contexts: [ctx] }); }
+        parentId = gid;
+      }
+      specs.push({ id: item.id, parentId, title: t(item.message), contexts: [ctx] });
+    }
+  }
+  return specs;
 }

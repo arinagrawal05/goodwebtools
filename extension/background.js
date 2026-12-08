@@ -1,8 +1,8 @@
-// GoodWebTools Companion — service worker.
+// thetools.site Companion — service worker.
 //
 // Responsibilities:
 //   1. Right-click menus: send an image, selected text, a link or the page URL to
-//      the matching GoodWebTools tool. The data is handed over through content.js
+//      the matching thetools.site tool. The data is handed over through content.js
 //      (see lib/handoff-store.js) — nothing is uploaded anywhere.
 //   2. Launcher popup support: open a tool, optionally with data.
 //   3. Global hotkey (commands API) → capture the screen → open the region-select
@@ -13,11 +13,14 @@
 // The actual pixel grab needs a DOM (getUserMedia + canvas), which a service
 // worker doesn't have — so we run it in an offscreen document.
 
-import { MENU_ITEMS, MENU_GROUPS, PARENT_ID, DEFAULT_BASE, pickLang, toolUrl, findMenuItem } from './lib/menus.js';
+import { PARENT_ID, DEFAULT_BASE, pickLang, toolUrl, findMenuItem, buildMenuSpecs } from './lib/menus.js';
 import { createHandoffStore, bytesToBase64 } from './lib/handoff-store.js';
 import { colorPickerOverlay, collectPageImages, collectPageMedia, pageMetrics, scrollForCapture, restoreAfterCapture, pageText, collectPageLinks, insertIntoField } from './lib/inject.js';
 import { capturePlan, strongPassword } from './lib/page-helpers.js';
 import { saveShot } from './lib/recordings-db.js';
+import { FILE_TYPES, localMenuId, parseLocalMenuId, parseWebMenuId, targetUrl, fileNameFromUrl } from './lib/filetypes.js';
+import { devItemsFor, DEV_ITEM_IDS, TEXT_ITEM_IDS } from './lib/selection-kind.js';
+import { runLocalAction } from './lib/local-actions.js';
 
 const handoffs = createHandoffStore(chrome.storage.session);
 const MAX_HANDOFF_BYTES = 50 * 1024 * 1024;
@@ -106,6 +109,7 @@ async function captureToOverlay() {
 // --- Bridge from the web app (via content.js) --------------------------------
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || msg.target === 'offscreen') return; // offscreen replies handled inline
+  if (msg.type === 'selection') { void syncSelectionMenu(msg.text, !!msg.inLink); return; }
   if (msg.type === 'ping') {
     sendResponse({ ok: true, version: chrome.runtime.getManifest().version });
     return; // sync response
@@ -137,26 +141,40 @@ function msg(key) {
   return chrome.i18n.getMessage(key) || key;
 }
 
+let selectionSig = null;
+
+/** Tool names in the site language, for "Open in tool" titles. */
+async function toolNames() {
+  try {
+    const { lang } = await siteSettings();
+    const list = await (await fetch(chrome.runtime.getURL('data/tools-index.json'))).json();
+    return Object.fromEntries(list.map((t) => [t.id, (lang === 'id' && t.nameId) || t.name]));
+  } catch { return {}; }
+}
+
+/** Show only the Developer tools that fit the selected text (needs site access, see inject/selection-watch.js). */
+async function syncSelectionMenu(text, inLink = false) {
+  // Selected link text (e.g. a PDF's file name) gets no text tools; plain text gets the basics
+  // plus only the developer tools that fit it.
+  const keep = inLink ? new Set() : devItemsFor(text);
+  const basics = !inLink;
+  const sig = `${basics}|${[...keep].sort().join()}`;
+  if (sig === selectionSig) return;
+  selectionSig = sig;
+  const upd = (id, visible) => chrome.contextMenus.update(id, { visible }, () => void chrome.runtime.lastError);
+  upd(`${PARENT_ID}-selection-dev`, keep.size > 0);
+  for (const id of DEV_ITEM_IDS) upd(id, keep.has(id));
+  for (const id of TEXT_ITEM_IDS) upd(id, basics);
+}
+
 async function createMenus() {
+  selectionSig = null;
   await chrome.contextMenus.removeAll();
-  const contexts = [...new Set(MENU_ITEMS.flatMap((m) => m.contexts))];
-  for (const ctx of contexts) {
-    chrome.contextMenus.create({ id: `${PARENT_ID}-${ctx}`, title: msg('menuParent'), contexts: [ctx] });
-  }
-  // Submenus (e.g. "Developer") go after the plain items of their context.
-  const groups = new Set();
-  for (const item of MENU_ITEMS) {
-    for (const ctx of item.contexts) {
-      let parentId = `${PARENT_ID}-${ctx}`;
-      if (item.group) {
-        const gid = `${PARENT_ID}-${ctx}-${item.group}`;
-        if (!groups.has(gid)) { groups.add(gid); chrome.contextMenus.create({ id: gid, parentId, title: msg(MENU_GROUPS[item.group]), contexts: [ctx] }); }
-        parentId = gid;
-      }
-      chrome.contextMenus.create({ id: item.id, parentId, title: msg(item.message), contexts: [ctx] });
-    }
-  }
+  const names = await toolNames();
+  for (const spec of buildMenuSpecs(msg, names)) chrome.contextMenus.create(spec);
+  void syncSelectionMenu(''); // Developer tools stay hidden until the selection calls for them
   void syncCompareTitle();
+  void syncMergeTitle();
 }
 
 // --- Compare two selections: the first click remembers, the second opens Text Diff ---
@@ -204,7 +222,12 @@ async function insertPassword(info, tab) {
   const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id, frameIds: [info.frameId ?? 0] }, func: insertIntoField, args: [strongPassword(20)] });
   if (!res?.result) throw new Error(msg('notifyNoField'));
 }
-chrome.runtime.onInstalled.addListener(() => { void createMenus(); void syncJsonTabs(); });
+chrome.runtime.onInstalled.addListener((d) => {
+  void createMenus();
+  void syncJsonTabs();
+  // First run: the launcher page has the site-access button that makes the menus smart.
+  if (d.reason === 'install') void chrome.tabs.create({ url: chrome.runtime.getURL('popup.html') });
+});
 chrome.runtime.onStartup.addListener(() => { void syncJsonTabs(); });
 
 /** Site base URL (overridable for local development) and language. */
@@ -288,7 +311,133 @@ async function readImage(info, tab, granted) {
   return { kind: 'file', name: nameFromUrl(src, r.type || 'image/png'), type: r.type || 'image/png', base64: r.base64 };
 }
 
+// --- Local file actions (PDF, image, JSON, CSV) --------------------------------
+/** Read a file's bytes: data: and fetchable URLs here, otherwise inside the page. */
+async function readFileBytes(url, info, tab, granted) {
+  if (url.startsWith('data:') || granted) {
+    try {
+      const res = await fetch(url, { credentials: 'include' });
+      if (res.ok) return new Uint8Array(await res.arrayBuffer());
+    } catch { /* fall back to reading it in the page */ }
+  }
+  const [res] = await chrome.scripting.executeScript({
+    target: { tabId: tab.id, frameIds: [info.frameId ?? 0] },
+    func: async (u) => {
+      const bytes = new Uint8Array(await (await fetch(u)).arrayBuffer());
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    },
+    args: [url],
+  });
+  if (!res?.result) throw new Error('no-access');
+  return Uint8Array.from(atob(res.result), (c) => c.charCodeAt(0));
+}
+
+/** Save a result to Downloads (a data: URL — a worker can't make blob: URLs). */
+function saveToDownloads(file) {
+  const filename = file.name.replace(/[\\/:*?"<>|]+/g, '_');
+  const url = `data:${file.type || 'application/octet-stream'};base64,${bytesToBase64(file.bytes)}`;
+  return chrome.downloads.download({ url, filename: `My Tool/${filename}`, conflictAction: 'uniquify' });
+}
+
+// Result notifications remember their download, so a click can show it in the folder.
+const JOBS_KEY = 'jobDownloads';
+async function rememberDownload(notifId, downloadId) {
+  const { [JOBS_KEY]: jobs = {} } = await chrome.storage.session.get(JOBS_KEY);
+  const keep = Object.entries({ ...jobs, [notifId]: downloadId }).slice(-20);
+  await chrome.storage.session.set({ [JOBS_KEY]: Object.fromEntries(keep) });
+}
+
+/** Run a job with a "Working…" notification, then swap it for the result (or the error). */
+async function withProgress(title, fileName, work) {
+  const id = `gwt-job-${Date.now()}`;
+  const base = { iconUrl: 'icons/icon128.png', title };
+  try { await chrome.notifications.create(id, { ...base, type: 'progress', progress: 35, message: `${msg('notifyWorking')} ${fileName}` }); } catch { /* best-effort */ }
+  try {
+    const res = await work();
+    chrome.notifications.clear(id);
+    const doneId = `${id}-done`;
+    if (res.downloadId != null) await rememberDownload(doneId, res.downloadId);
+    notify(title, `${res.notice || msg('notifyDone')}${res.downloadId != null ? ` ${msg('notifyShowInFolder')}` : ''}`.trim(), doneId);
+  } catch (e) {
+    chrome.notifications.clear(id);
+    if (e.message === 'too-big') notify(msg('notifyFailedTitle'), msg('notifyTooBig'));
+    else if (e.message === 'no-access') notify(msg('notifyNoAccessTitle'), msg('notifyNoAccess'), NEED_ACCESS);
+    else notify(msg('notifyFailedTitle'), String(e.message || e));
+  }
+}
+
+async function readChecked(url, info, tab, granted) {
+  const bytes = await readFileBytes(url, info, tab, granted);
+  if (bytes.length > MAX_HANDOFF_BYTES) throw new Error('too-big');
+  return bytes;
+}
+
+// --- Merge PDFs: the first pick is remembered (by URL), the second one merges ---
+const MERGE_KEY = 'mergeFirst';
+async function syncMergeTitle() {
+  const { [MERGE_KEY]: first } = await chrome.storage.session.get(MERGE_KEY);
+  for (const ctx of FILE_TYPES.pdf.contexts) {
+    chrome.contextMenus.update(localMenuId({ id: 'pdf-merge' }, ctx), { title: msg(first ? 'locPdfMergeWith' : 'locPdfMerge') }, () => void chrome.runtime.lastError);
+  }
+}
+
+async function localAction({ action, ctx }, info, tab, granted) {
+  const url = targetUrl(ctx, info);
+  const name = fileNameFromUrl(url, 'file');
+  let extra = {};
+  if (action.run === 'pdfMerge') {
+    const { [MERGE_KEY]: first } = await chrome.storage.session.get(MERGE_KEY);
+    if (!first || first.url === url) {
+      await chrome.storage.session.set({ [MERGE_KEY]: { url, name } });
+      await syncMergeTitle();
+      notify(msg(action.message), msg('notifyMergeFirst'));
+      return;
+    }
+    await chrome.storage.session.remove(MERGE_KEY);
+    await syncMergeTitle();
+    extra = { first: { name: first.name, load: () => readChecked(first.url, info, tab, granted) } };
+  }
+  return runLocal({ action, ctx }, url, name, info, tab, granted, extra);
+}
+
+function runLocal({ action }, url, name, info, tab, granted, extra) {
+  return withProgress(msg(action.message), name, async () => {
+    if (extra.first) extra = { first: { name: extra.first.name, bytes: await extra.first.load() } };
+    const settings = await chrome.storage.local.get(['imgQuality']);
+    const result = await runLocalAction(action, await readChecked(url, info, tab, granted), name, settings, extra);
+    let downloadId;
+    for (const f of result.files) downloadId = await saveToDownloads(f);
+    return { notice: result.notice, downloadId };
+  });
+}
+
+/** "Open in tool": the file goes, pre-loaded, to the site tool. */
+async function webAction({ tool, ctx }, info, tab, granted) {
+  const url = targetUrl(ctx, info);
+  const name = fileNameFromUrl(url, 'file');
+  const title = (await toolNames())[tool] || tool;
+  return withProgress(title, name, async () => {
+    const bytes = await readChecked(url, info, tab, granted);
+    const type = url.startsWith('data:') ? /^data:([^;,]+)/.exec(url)?.[1] : undefined;
+    await openTool(tool, { kind: 'file', name, type: type || mimeFromName(name), base64: bytesToBase64(bytes) }, tab);
+    return { notice: undefined };
+  });
+}
+const MIME = { pdf: 'application/pdf', json: 'application/json', csv: 'text/csv', tsv: 'text/tab-separated-values', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', bmp: 'image/bmp', avif: 'image/avif' };
+const mimeFromName = (name) => MIME[/\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase()] || 'application/octet-stream';
+
 chrome.contextMenus.onClicked.addListener((info, tab) => {
+  const local = parseLocalMenuId(info.menuItemId);
+  const web = local ? null : parseWebMenuId(info.menuItemId);
+  if (local || web) {
+    // Ask for site access synchronously inside the click's user gesture.
+    const url = targetUrl((local || web).ctx, info);
+    const access = /^https?:/.test(url) ? chrome.permissions.request({ origins: ['<all_urls>'] }).catch(() => false) : Promise.resolve(true);
+    void access.then((granted) => (local ? localAction(local, info, tab, granted) : webAction(web, info, tab, granted)));
+    return;
+  }
   const item = findMenuItem(info.menuItemId);
   if (!item) return;
   // Ask for site access first, synchronously inside the click's user gesture (no
@@ -377,7 +526,13 @@ chrome.runtime.onMessage.addListener((m, sender, sendResponse) => {
 });
 
 // "Can't read that image" → open the launcher page, which has the allow button.
-chrome.notifications.onClicked.addListener((id) => {
+chrome.notifications.onClicked.addListener(async (id) => {
+  if (id.startsWith('gwt-job-')) {
+    const { [JOBS_KEY]: jobs = {} } = await chrome.storage.session.get(JOBS_KEY);
+    if (jobs[id] != null) chrome.downloads.show(jobs[id]);
+    chrome.notifications.clear(id);
+    return;
+  }
   if (id === NEED_ACCESS) chrome.tabs.create({ url: chrome.runtime.getURL('popup.html') });
 });
 
@@ -496,6 +651,7 @@ async function fullPageShot(tab) {
 
 // --- JSON tabs: offer the JSON Viewer on pages that are JSON ------------------
 const JSON_SCRIPT = 'gwt-json-tabs';
+const SELECTION_SCRIPT = 'gwt-selection-watch';
 
 /** Register the JSON detector when the setting is on and site access is granted. */
 async function syncJsonTabs(enabled) {
@@ -503,6 +659,17 @@ async function syncJsonTabs(enabled) {
   const { jsonTabs } = await chrome.storage.local.get('jsonTabs');
   const allowed = await chrome.permissions.contains({ origins: ['<all_urls>'] });
   const existing = await chrome.scripting.getRegisteredContentScripts({ ids: [JSON_SCRIPT] });
+  // Selection watcher: lets the menu hide tools that don't fit the selected text.
+  const watch = await chrome.scripting.getRegisteredContentScripts({ ids: [SELECTION_SCRIPT] });
+  if (allowed && !watch.length) {
+    await chrome.scripting.registerContentScripts([{ id: SELECTION_SCRIPT, matches: ['<all_urls>'], allFrames: true, js: ['inject/selection-watch.js'], runAt: 'document_start' }]);
+    // Registered scripts only load on new page loads; put it in the tabs that are already open too.
+    for (const t of await chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] })) {
+      chrome.scripting.executeScript({ target: { tabId: t.id, allFrames: true }, files: ['inject/selection-watch.js'] }).catch(() => {});
+    }
+  } else if (!allowed && watch.length) {
+    await chrome.scripting.unregisterContentScripts({ ids: [SELECTION_SCRIPT] });
+  }
   const want = !!jsonTabs && allowed;
   if (want && !existing.length) {
     await chrome.scripting.registerContentScripts([{ id: JSON_SCRIPT, matches: ['<all_urls>'], js: ['inject/json-detect.js'], runAt: 'document_idle' }]);
@@ -511,3 +678,4 @@ async function syncJsonTabs(enabled) {
   }
 }
 chrome.permissions.onRemoved.addListener(() => { void syncJsonTabs(); });
+chrome.permissions.onAdded.addListener(() => { void syncJsonTabs(); });

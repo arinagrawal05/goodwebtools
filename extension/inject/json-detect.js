@@ -1,4 +1,4 @@
-// Runs on pages only when "Open data files in GoodWebTools" is on (and site
+// Runs on pages only when "Open data files in thetools.site" is on (and site
 // access was granted). If the page *is* a data file — JSON (an API response, a
 // .json/.jsonl file), YAML, TOML or Markdown shown as plain text — offer to open
 // it in the matching viewer, or open it straight away when "automatically" is on.
@@ -45,9 +45,9 @@
   host.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;';
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>
-    .bar{display:flex;align-items:center;gap:10px;font:13px system-ui,sans-serif;background:#faf7f0;color:#0a0a0a;border:3px solid #0a0a0a;box-shadow:4px 4px 0 #0a0a0a;padding:8px 10px}
-    button{font:inherit;font-weight:700;border:2px solid #0a0a0a;cursor:pointer;padding:5px 10px}
-    .open{background:#7c3aed;color:#fff}.x{background:none;border:0;font-size:16px;padding:0 4px}
+    .bar{display:flex;align-items:center;gap:10px;font:13px system-ui,sans-serif;background:#FAF9F5;color:#141413;border:3px solid #141413;box-shadow:4px 4px 0 #141413;padding:8px 10px}
+    button{font:inherit;font-weight:700;border:2px solid #141413;cursor:pointer;padding:5px 10px}
+    .open{background:#D97757;color:#141413}.x{background:none;border:0;font-size:16px;padding:0 4px}
   </style><div class="bar" role="region"><span></span><button class="open"></button><button class="x">×</button></div>`;
   root.querySelector('span').textContent = t('dataBarText', [fmt.name]);
   root.querySelector('.open').textContent = t('dataBarOpen', [fmt.viewer]);

@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "GoodWebTools Companion"
+    "message": "My Tool"
   },
   "extDescription": {
     "message": "Right-click images or text to open them in 200+ free tools, search every tool, and capture the screen — all in your browser."
   },
   "menuParent": {
-    "message": "GoodWebTools"
+    "message": "My Tool"
   },
   "menuImgCompress": {
     "message": "Compress image"
@@ -60,7 +60,7 @@
     "message": "Can't read that image"
   },
   "notifyNoAccess": {
-    "message": "Allow GoodWebTools Companion to read images on websites to send them to a tool."
+    "message": "Allow My Tool to read images on websites to send them to a tool."
   },
   "notifyFailedTitle": {
     "message": "Couldn't open the tool"
@@ -72,7 +72,7 @@
     "message": "Capture the screen (works while another window is focused)"
   },
   "actionTitle": {
-    "message": "GoodWebTools — search tools"
+    "message": "My Tool — search tools"
   },
   "commandRecord": {
     "message": "Start / stop recording this tab"
@@ -220,5 +220,77 @@
   },
   "notifyNoField": {
     "message": "Click into a text field first, then right-click it."
+  },
+  "locPdfInfo": {
+    "message": "PDF: show page count & info"
+  },
+  "locPdfSplit": {
+    "message": "PDF: split into pages (ZIP)"
+  },
+  "locPdfRotate": {
+    "message": "PDF: rotate 90°"
+  },
+  "locPdfCompress": {
+    "message": "PDF: compress"
+  },
+  "locPdfStrip": {
+    "message": "PDF: remove metadata"
+  },
+  "locImgPng": {
+    "message": "Convert to PNG"
+  },
+  "locImgJpg": {
+    "message": "Convert to JPG"
+  },
+  "locImgWebp": {
+    "message": "Convert to WebP"
+  },
+  "locImgCompress": {
+    "message": "Compress (save copy)"
+  },
+  "locImgHalf": {
+    "message": "Resize to 50%"
+  },
+  "locImgRotate": {
+    "message": "Rotate 90°"
+  },
+  "locJsonFormat": {
+    "message": "JSON: format (pretty-print)"
+  },
+  "locJsonMinify": {
+    "message": "JSON: minify"
+  },
+  "locJsonCsv": {
+    "message": "JSON: convert to CSV"
+  },
+  "locCsvJson": {
+    "message": "CSV: convert to JSON"
+  },
+  "menuGroupWeb": {
+    "message": "Open in tool"
+  },
+  "menuGroupLocal": {
+    "message": "Do it here"
+  },
+  "notifyWorking": {
+    "message": "Working…"
+  },
+  "notifyShowInFolder": {
+    "message": "Click to show in folder."
+  },
+  "notifyDone": {
+    "message": "Done."
+  },
+  "locPdfMerge": {
+    "message": "PDF: merge with another (pick this, then the other)"
+  },
+  "locPdfMergeWith": {
+    "message": "PDF: merge with the one picked earlier"
+  },
+  "notifyMergeFirst": {
+    "message": "Saved. Now right-click the second PDF and choose the same option to merge them."
+  },
+  "optTitle": {
+    "message": "My Tool settings"
   }
 }

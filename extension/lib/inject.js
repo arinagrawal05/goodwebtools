@@ -16,12 +16,12 @@ export function colorPickerOverlay(t) {
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `
     <style>
-      .box{font:13px system-ui,sans-serif;background:#faf7f0;color:#0a0a0a;border:3px solid #0a0a0a;box-shadow:4px 4px 0 #0a0a0a;padding:12px;width:260px}
+      .box{font:13px system-ui,sans-serif;background:#FAF9F5;color:#141413;border:3px solid #141413;box-shadow:4px 4px 0 #141413;padding:12px;width:260px}
       .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
-      button{font:inherit;font-weight:700;border:2px solid #0a0a0a;cursor:pointer;padding:6px 10px}
-      .pick{width:100%;background:#7c3aed;color:#fff}
+      button{font:inherit;font-weight:700;border:2px solid #141413;cursor:pointer;padding:6px 10px}
+      .pick{width:100%;background:#D97757;color:#141413}
       .x{background:none;border:0;font-size:16px;padding:0 4px}
-      .sw{height:40px;border:2px solid #0a0a0a;margin:10px 0 6px}
+      .sw{height:40px;border:2px solid #141413;margin:10px 0 6px}
       .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;font-family:ui-monospace,monospace}
       .row button{padding:2px 8px;font-size:12px;background:#fff}
       .hint{color:#555;margin:0 0 8px}

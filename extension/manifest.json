@@ -31,7 +31,8 @@
     "notifications",
     "offscreen",
     "sidePanel",
-    "tabCapture"
+    "tabCapture",
+    "downloads"
   ],
   "commands": {
     "capture-screenshot": {
@@ -52,8 +53,8 @@
   "content_scripts": [
     {
       "matches": [
-        "https://goodwebtools.com/*",
-        "https://*.goodwebtools.com/*",
+        "https://thetools.site/*",
+        "https://*.thetools.site/*",
         "https://*.workers.dev/*",
         "http://localhost/*",
         "http://127.0.0.1/*"
@@ -66,8 +67,8 @@
   ],
   "externally_connectable": {
     "matches": [
-      "https://goodwebtools.com/*",
-      "https://*.goodwebtools.com/*",
+      "https://thetools.site/*",
+      "https://*.thetools.site/*",
       "https://*.workers.dev/*"
     ]
   },
@@ -83,11 +84,15 @@
   ],
   "default_locale": "en",
   "host_permissions": [
-    "https://goodwebtools.com/*"
+    "https://thetools.site/*"
   ],
   "optional_host_permissions": [
     "<all_urls>"
   ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
   "side_panel": {
     "default_path": "sidepanel.html"
   }

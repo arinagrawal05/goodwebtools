@@ -1,4 +1,4 @@
-// Launcher popup: search every GoodWebTools tool, keep favorites and recents,
+// Launcher popup: search every thetools.site tool, keep favorites and recents,
 // and run quick actions on the current page.
 import { DEFAULT_BASE, pickLang, toolUrl, PRODUCTIVITY_TOOLS } from './lib/menus.js';
 import { searchTools, pushRecent, toggleFavorite } from './lib/search.js';
@@ -9,15 +9,15 @@ const T = {
     search: 'Search 200+ tools…', favorites: 'Favorites', recent: 'Recent', quick: 'Quick actions', none: 'No tools match.',
     qrPage: 'QR code of this page', capture: 'Capture screen', hotkey: 'Screenshot:', recKey: 'Record:', unset: 'not set', shortcuts: 'set hotkeys',
     star: 'Add to favorites', unstar: 'Remove from favorites', panel: 'Open side panel', inPanel: 'Open in the side panel',
-    page: 'This page', pgColor: 'Pick a color', pgImages: 'Save images & media', pgShot: 'Full-page screenshot', pgRead: 'Read aloud', pgCount: 'Word count', pgLinks: 'All links', pgPalette: 'Color palette of this page', prod: 'Productivity — opens in the side panel', jsonTabs: 'Open data files (JSON, YAML, TOML, Markdown) in GoodWebTools', dataAuto: 'Open them automatically',
+    page: 'This page', pgColor: 'Pick a color', pgImages: 'Save images & media', pgShot: 'Full-page screenshot', pgRead: 'Read aloud', pgCount: 'Word count', pgLinks: 'All links', pgPalette: 'Color palette of this page', prod: 'Productivity — opens in the side panel', jsonTabs: 'Open data files (JSON, YAML, TOML, Markdown) in thetools.site', dataAuto: 'Open them automatically',
     rec: 'Record', recTab: 'Record this tab', recScreen: 'Record screen…', recMic: 'Include my microphone', recStop: (t) => `■ Stop recording · ${t}`,
-    access: 'Allow the Companion to read images on websites so right-click image actions work everywhere.', grant: 'Allow images from websites',
+    access: 'Allow site access so right-click actions work on any file or image and the menu shows only what fits your selection.', grant: 'Allow site access',
   },
   id: {
     search: 'Cari 200+ tool…', favorites: 'Favorit', recent: 'Terakhir', quick: 'Aksi cepat', none: 'Tidak ada tool yang cocok.',
     qrPage: 'Kode QR halaman ini', capture: 'Tangkap layar', hotkey: 'Tangkap layar:', recKey: 'Rekam:', unset: 'belum diatur', shortcuts: 'atur pintasan',
     star: 'Tambah ke favorit', unstar: 'Hapus dari favorit', panel: 'Buka panel samping', inPanel: 'Buka di panel samping',
-    page: 'Halaman ini', pgColor: 'Ambil warna', pgImages: 'Simpan gambar & media', pgShot: 'Tangkapan layar penuh', pgRead: 'Bacakan', pgCount: 'Jumlah kata', pgLinks: 'Semua tautan', pgPalette: 'Palet warna halaman ini', prod: 'Produktivitas — terbuka di panel samping', jsonTabs: 'Buka berkas data (JSON, YAML, TOML, Markdown) di GoodWebTools', dataAuto: 'Buka otomatis',
+    page: 'Halaman ini', pgColor: 'Ambil warna', pgImages: 'Simpan gambar & media', pgShot: 'Tangkapan layar penuh', pgRead: 'Bacakan', pgCount: 'Jumlah kata', pgLinks: 'Semua tautan', pgPalette: 'Palet warna halaman ini', prod: 'Produktivitas — terbuka di panel samping', jsonTabs: 'Buka berkas data (JSON, YAML, TOML, Markdown) di thetools.site', dataAuto: 'Buka otomatis',
     rec: 'Rekam', recTab: 'Rekam tab ini', recScreen: 'Rekam layar…', recMic: 'Sertakan mikrofon saya', recStop: (t) => `■ Hentikan rekaman · ${t}`,
     access: 'Izinkan Companion membaca gambar di situs web agar aksi klik kanan pada gambar berfungsi di mana saja.', grant: 'Izinkan gambar dari situs web',
   },

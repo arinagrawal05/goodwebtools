@@ -1,4 +1,4 @@
-# Chrome Web Store listing — GoodWebTools Companion
+# Chrome Web Store listing — thetools.site Companion
 
 Everything to paste into the Chrome Web Store developer dashboard
 (<https://chrome.google.com/webstore/devconsole>). Package:
@@ -13,7 +13,7 @@ Regenerate them with `node scripts/store-assets.mjs`.
 
 ## Store listing (English — default)
 
-**Name:** GoodWebTools Companion  *(from the manifest)*
+**Name:** thetools.site Companion  *(from the manifest)*
 
 **Summary** (≤ 132 characters, from the manifest):
 Right-click images or text to open them in 200+ free tools, search every tool, and capture the screen — all in your browser.
@@ -23,7 +23,7 @@ Right-click images or text to open them in 200+ free tools, search every tool, a
 
 **Description:**
 
-GoodWebTools is a collection of 200+ free tools that run entirely in your browser —
+thetools.site is a collection of 200+ free tools that run entirely in your browser —
 nothing is uploaded. The Companion brings them to every page you visit.
 
 RIGHT-CLICK → THE RIGHT TOOL
@@ -40,7 +40,7 @@ RIGHT-CLICK → THE RIGHT TOOL
 The tool opens with your image or text already loaded.
 
 SEARCH EVERY TOOL
-The toolbar popup searches all GoodWebTools tools in English and Bahasa Indonesia.
+The toolbar popup searches all thetools.site tools in English and Bahasa Indonesia.
 Star favorites, reopen recent tools, make a QR code of the current page.
 
 TOOLS BESIDE ANY PAGE
@@ -61,14 +61,14 @@ GRAB WHAT YOU NEED FROM A PAGE
 • Full-page screenshot — scrolls and stitches the whole page.
 • Color picker — click anywhere on screen, copy HEX/RGB/HSL.
 • Data files (optional) — open JSON (API responses, .json), YAML, TOML and Markdown files
-  in their GoodWebTools viewers, with a bar or automatically.
+  in their thetools.site viewers, with a bar or automatically.
 • Copy a full-page screenshot to the clipboard — no download needed.
 
 PRIVATE BY DESIGN
 No accounts, no analytics, no ads in the extension. Your files and text go from the
-extension to the GoodWebTools tab in your own browser and are processed there.
+extension to the thetools.site tab in your own browser and are processed there.
 Access to other websites is optional and only asked for when a feature needs it.
-GoodWebTools is open source: https://github.com/slaveofcode/goodwebtools
+thetools.site is open source: https://github.com/arinagrawal05/goodwebtools
 
 Also: Ctrl/⌘+Shift+Y captures the screen even while another app is focused.
 
@@ -81,7 +81,7 @@ Klik kanan gambar atau teks untuk membukanya di 200+ tool gratis, cari semua too
 
 **Deskripsi:**
 
-GoodWebTools adalah kumpulan 200+ tool gratis yang berjalan sepenuhnya di browser Anda
+thetools.site adalah kumpulan 200+ tool gratis yang berjalan sepenuhnya di browser Anda
 — tidak ada yang diunggah. Companion menghadirkannya di setiap halaman yang Anda buka.
 
 KLIK KANAN → TOOL YANG TEPAT
@@ -97,7 +97,7 @@ KLIK KANAN → TOOL YANG TEPAT
 Tool terbuka dengan gambar atau teks Anda sudah dimuat.
 
 CARI SEMUA TOOL
-Popup di toolbar mencari semua tool GoodWebTools dalam Bahasa Indonesia dan Inggris.
+Popup di toolbar mencari semua tool thetools.site dalam Bahasa Indonesia dan Inggris.
 Tandai favorit, buka lagi tool terakhir, buat kode QR halaman yang sedang dibuka.
 
 TOOL DI SAMPING HALAMAN APA PUN
@@ -118,14 +118,14 @@ AMBIL YANG ANDA PERLUKAN DARI HALAMAN
 • Tangkapan layar satu halaman penuh — menggulir dan menyatukan seluruh halaman.
 • Pengambil warna — klik di mana saja di layar, salin HEX/RGB/HSL.
 • Berkas data (opsional) — buka berkas JSON (respons API, .json), YAML, TOML, dan Markdown
-  di penampil GoodWebTools, lewat bar atau otomatis.
+  di penampil thetools.site, lewat bar atau otomatis.
 • Salin tangkapan layar satu halaman penuh ke clipboard — tanpa perlu mengunduh.
 
 PRIVAT SEJAK AWAL
 Tanpa akun, tanpa analitik, tanpa iklan di ekstensi. Berkas dan teks Anda berpindah dari
-ekstensi ke tab GoodWebTools di browser Anda sendiri dan diproses di sana. Akses ke
+ekstensi ke tab thetools.site di browser Anda sendiri dan diproses di sana. Akses ke
 situs lain bersifat opsional dan hanya diminta saat sebuah fitur membutuhkannya.
-GoodWebTools bersumber terbuka: https://github.com/slaveofcode/goodwebtools
+thetools.site bersumber terbuka: https://github.com/arinagrawal05/goodwebtools
 
 Juga: Ctrl/⌘+Shift+Y menangkap layar meski aplikasi lain sedang aktif.
 
@@ -135,42 +135,42 @@ Juga: Ctrl/⌘+Shift+Y menangkap layar meski aplikasi lain sedang aktif.
 
 **Single purpose:**
 Send content from the page you are on (images, selected text, links, recordings,
-screenshots) to GoodWebTools' in-browser tools, and open those tools from the toolbar
+screenshots) to thetools.site' in-browser tools, and open those tools from the toolbar
 and side panel.
 
 **Permission justifications:**
 
 | Permission | Justification |
 |---|---|
-| `contextMenus` | Adds the GoodWebTools right-click menu on images, selected text, text fields, links and pages. |
+| `contextMenus` | Adds the thetools.site right-click menu on images, selected text, text fields, links and pages. |
 | `activeTab` | Reads the selected text or image the user right-clicked, and runs "this page" actions (color picker, save images & media, full-page screenshot, read aloud, word count, list links, color palette, record this tab, insert a password into the field the user right-clicked) on the tab where the user invoked the extension. |
 | `scripting` | Injects the color-picker panel, collects image and media URLs for "Save images & media", scrolls for the full-page screenshot, and registers the optional data-file detector (JSON, YAML, TOML, Markdown) — only after a user action. |
 | `storage` | Stores settings (language, favorites, recent and pinned tools, microphone choice) and passes a payload to the tool page for up to 5 minutes. |
 | `notifications` | Tells the user when an action couldn't run (e.g. an image that can't be read, a capture that failed). |
 | `tabCapture` | "Record this tab" — records the tab the user invoked the extension on, with its sound. |
 | `offscreen` | Shows Chrome's screen/window picker (getDisplayMedia) for the screenshot and "Record screen", captures frames, runs the MediaRecorder and plays a captured tab's sound back — these need a document, which a service worker lacks. |
-| `sidePanel` | Shows GoodWebTools tools in Chrome's side panel. |
-| Host: `https://goodwebtools.com/*` | Hands data to GoodWebTools tool pages and refreshes the tool list (`/tools-index.json`). |
+| `sidePanel` | Shows thetools.site tools in Chrome's side panel. |
+| Host: `https://thetools.site/*` | Hands data to thetools.site tool pages and refreshes the tool list (`/tools-index.json`). |
 | Optional host: `<all_urls>` | Requested only when needed: reading right-clicked images on other sites, downloading a page's images, video and audio, and opening JSON, YAML, TOML and Markdown files in their viewers. Can be revoked anytime. |
 
-**Remote code:** No. All code is in the package; the extension opens goodwebtools.com
+**Remote code:** No. All code is in the package; the extension opens thetools.site
 pages (a website, not code executed by the extension).
 
 **Data usage** (what to tick): the extension does **not** collect or transmit any of
 the listed data categories to the developer. Website content the user chooses to send
-(an image, text, URL, recording or screenshot) is only passed to the GoodWebTools tab
+(an image, text, URL, recording or screenshot) is only passed to the thetools.site tab
 in the user's own browser and processed locally.
 Certify: not sold to third parties; not used for unrelated purposes; not used for
 creditworthiness/lending.
 
-**Privacy policy URL:** https://goodwebtools.com/privacy#extension
+**Privacy policy URL:** https://thetools.site/privacy#extension
 
 ---
 
 ## Other fields
 
-- **Homepage URL:** https://goodwebtools.com
-- **Support URL:** https://github.com/slaveofcode/goodwebtools/issues
+- **Homepage URL:** https://thetools.site
+- **Support URL:** https://github.com/arinagrawal05/goodwebtools/issues
 - **Visibility:** Public · **Regions:** all
 - **Mature content:** No
 
