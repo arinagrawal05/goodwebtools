@@ -121,12 +121,12 @@ jobs:
           # RELEASING-DESKTOP.md) and re-add them here.
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: 'GoodWebTools Desktop ${{ github.ref_name }}'
+          releaseName: 'thetools.site Desktop ${{ github.ref_name }}'
           releaseBody: |
-            ## GoodWebTools Desktop ${{ github.ref_name }}
+            ## thetools.site Desktop ${{ github.ref_name }}
 
             ### What's new
-            See [CHANGELOG.md](https://github.com/slaveofcode/goodwebtools/blob/main/CHANGELOG.md) for details.
+            See [CHANGELOG.md](https://github.com/arinagrawal05/goodwebtools/blob/main/CHANGELOG.md) for details.
 
             ### Downloads
             Pick the right file for your system:
@@ -140,9 +140,9 @@ jobs:
 
             ### First run on macOS
             macOS may say the app is **"damaged and can't be opened."** It isn't — the app just isn't
-            Apple-notarized, so macOS quarantines the download. Fix it in one step: drag **GoodWebTools.app**
+            Apple-notarized, so macOS quarantines the download. Fix it in one step: drag **thetools.site.app**
             into **Applications**, then in **Terminal** run:
-            `xattr -cr /Applications/GoodWebTools.app`
+            `xattr -cr /Applications/thetools.site.app`
             and open it normally. (Right-click → Open does *not* work for the "damaged" message.)
             For screen capture, grant **Screen Recording** in **System Settings → Privacy & Security → Screen Recording**.
           releaseDraft: true

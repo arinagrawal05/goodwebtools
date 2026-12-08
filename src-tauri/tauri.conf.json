@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "GoodWebTools",
+  "productName": "thetools.site",
   "version": "1.0.0-beta.7",
-  "identifier": "com.goodwebtools.app",
+  "identifier": "site.thetools.app",
   "build": {
     "beforeDevCommand": "npm run download:ffmpeg",
     "beforeBuildCommand": "npm run download:ffmpeg && npm run build",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "GoodWebTools",
+        "title": "thetools.site",
         "width": 1280,
         "height": 800,
         "minWidth": 800,
@@ -71,7 +71,7 @@
       "active": true,
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDFGOEQzOUI5NkYzOEUzMgpSV1F5anZPV205UDRBUjk1bjJCM3pZZGQ1V2hjQzUzS2c0QzN4ZmkyWG9hTSswaDZ6MEFHWklCRgo=",
       "endpoints": [
-        "https://github.com/slaveofcode/goodwebtools/releases/latest/download/latest.json"
+        "https://github.com/arinagrawal05/goodwebtools/releases/latest/download/latest.json"
       ],
       "dialog": false
     }
@@ -84,6 +84,6 @@
     "resources": [],
     "category": "Utility",
     "shortDescription": "Privacy-first client-side tools",
-    "longDescription": "GoodWebTools Desktop brings browser-based tools to your desktop with system-wide capture, global hotkeys, and native file access."
+    "longDescription": "thetools.site Desktop brings browser-based tools to your desktop with system-wide capture, global hotkeys, and native file access."
   }
 }

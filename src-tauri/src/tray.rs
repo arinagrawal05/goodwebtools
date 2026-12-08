@@ -5,7 +5,7 @@ use tauri::{
 };
 
 pub fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
-    let show = MenuItem::with_id(app, "show", "Show GoodWebTools", true, None::<&str>)?;
+    let show = MenuItem::with_id(app, "show", "Show thetools.site", true, None::<&str>)?;
     let screenshot = MenuItem::with_id(app, "screenshot", "Take Screenshot (⌘⇧A)", true, None::<&str>)?;
     let sep = PredefinedMenuItem::separator(app)?;
     let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
@@ -15,7 +15,7 @@ pub fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
     TrayIconBuilder::new()
         .menu(&menu)
         .icon(app.default_window_icon().cloned().unwrap())
-        .tooltip("GoodWebTools")
+        .tooltip("thetools.site")
         .on_menu_event(|app: &AppHandle, event| match event.id().as_ref() {
             "show" => focus_main_window(app),
             "screenshot" => { let _ = app.emit("tray-screenshot", ()); }
