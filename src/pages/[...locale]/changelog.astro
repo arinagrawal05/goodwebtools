@@ -4,7 +4,6 @@ import path from 'node:path';
 import { marked } from 'marked';
 import { ChevronRight } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
-import { REPO_URL } from '@/config';
 import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
 
 export function getStaticPaths() {
@@ -13,8 +12,8 @@ export function getStaticPaths() {
 
 const { lang } = Astro.props as { lang: Lang };
 const C = {
-  en: { title: 'What’s new', home: 'Home', meta: 'Every release of thetools.site: new tools, improvements and fixes, newest first.', lead: 'New tools, improvements and fixes, newest first. The full history is also on GitHub.', note: '' },
-  id: { title: 'Yang baru', home: 'Beranda', meta: 'Setiap rilis thetools.site: tool baru, peningkatan, dan perbaikan, dari yang terbaru.', lead: 'Tool baru, peningkatan, dan perbaikan, dari yang terbaru. Riwayat lengkapnya juga ada di GitHub.', note: 'Catatan perubahan ditulis dalam bahasa Inggris.' },
+  en: { title: 'What’s new', home: 'Home', meta: 'Every release of thetools.site: new tools, improvements and fixes, newest first.', lead: 'New tools, improvements and fixes, newest first.', note: '' },
+  id: { title: 'Yang baru', home: 'Beranda', meta: 'Setiap rilis thetools.site: tool baru, peningkatan, dan perbaikan, dari yang terbaru.', lead: 'Tool baru, peningkatan, dan perbaikan, dari yang terbaru.', note: 'Catatan perubahan ditulis dalam bahasa Inggris.' },
 }[lang];
 // CHANGELOG.md is the single source; drop its own title and intro, keep the releases.
 const md = fs.readFileSync(path.join(process.cwd(), 'CHANGELOG.md'), 'utf8');
@@ -32,7 +31,7 @@ const html = await marked.parse(releases);
       </ol>
     </nav>
     <h1 class="mb-3 text-4xl font-bold">{C.title}</h1>
-    <p class="mb-2 text-muted-foreground">{C.lead} <a href={`${REPO_URL}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-2 underline-offset-2">CHANGELOG.md</a></p>
+    <p class="mb-2 text-muted-foreground">{C.lead}</p>
     {C.note && <p class="mb-2 text-sm text-muted-foreground">{C.note}</p>}
     <div class="changelog-body mt-6" data-testid="changelog" set:html={html} />
   </main>

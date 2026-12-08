@@ -1,7 +1,6 @@
 ---
-import { ChevronRight, Github, ExternalLink, Bookmark, Mail } from 'lucide-react';
+import { ChevronRight, ExternalLink, Bookmark, Mail, User } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
-import { REPO_URL } from '@/config';
 import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
 
 export function getStaticPaths() {
@@ -26,8 +25,8 @@ const A = {
     foundH: 'Found it useful?',
     foundPre: "If a tool saved you time, bookmark thetools.site so it's here next time you need it — press",
     foundMac: 'on a Mac or', foundEnd: 'elsewhere.',
-    osH: 'Open source',
-    osP: 'thetools.site is open source. If you have an idea for a tool that could work fully in the browser, or you want to fix or improve something, open an issue or send a pull request — contributions and requests are very welcome.',
+    madeH: 'Made by Arin Agrawal',
+    madeP: 'thetools.site is designed, built and maintained by Arin Agrawal, an independent developer. See more of his work and get in touch on his portfolio:',
   },
   id: {
     title: 'Tentang', metaDesc: 'Mengapa thetools.site ada — kemampuan web modern, mengutamakan privasi, dan berkas Anda tidak pernah meninggalkan browser.',
@@ -43,8 +42,8 @@ const A = {
     foundH: 'Merasa terbantu?',
     foundPre: 'Jika sebuah tool menghemat waktu Anda, tandai thetools.site (bookmark) agar mudah ditemukan lagi — tekan',
     foundMac: 'di Mac atau', foundEnd: 'di tempat lain.',
-    osH: 'Sumber terbuka',
-    osP: 'thetools.site bersifat sumber terbuka. Jika Anda punya ide tool yang bisa berjalan sepenuhnya di browser, atau ingin memperbaiki atau meningkatkan sesuatu, buka issue atau kirim pull request — kontribusi dan permintaan sangat kami hargai.',
+    madeH: 'Dibuat oleh Arin Agrawal',
+    madeP: 'thetools.site dirancang, dibangun, dan dikelola oleh Arin Agrawal, pengembang independen. Lihat karya lainnya dan hubungi dia lewat portofolionya:',
   },
 }[lang];
 ---
@@ -105,16 +104,17 @@ const A = {
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-xl font-bold uppercase tracking-tight">{A.osH}</h2>
-        <p>{A.osP}</p>
+        <h2 class="flex items-center gap-2 text-xl font-bold uppercase tracking-tight">
+          <User className="h-5 w-5" /> {A.madeH}
+        </h2>
+        <p>{A.madeP}</p>
         <a
-          href={REPO_URL}
+          href="https://arinbuilds.com"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener"
           class="inline-flex items-center gap-2 border-2 border-border bg-accent px-4 py-2 font-bold uppercase tracking-wide text-accent-foreground shadow-brutal press-brutal"
         >
-          <Github className="h-4 w-4" />
-          arinagrawal05/goodwebtools
+          arinbuilds.com
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </section>

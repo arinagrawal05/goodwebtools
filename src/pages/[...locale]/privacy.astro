@@ -1,7 +1,6 @@
 ---
 import { ChevronRight } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
-import { REPO_URL } from '@/config';
 import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
 
 export function getStaticPaths() {
@@ -40,12 +39,13 @@ const P = {
     s3: ['Open Developer Tools (F12)', 'Go to the Network tab', 'Use any tool and process a file', 'Watch: your file is never sent — the only external requests are the page’s own ads and analytics, which never contain it'],
     s4H: 'Works offline',
     s4P: 'After first use, tools work with your network completely off. This is the strongest proof that nothing leaves your device.',
-    s5H: 'Open source',
-    s5Pa: 'The code is open source on GitHub — you can audit it yourself or run it locally: ',
+    s5H: 'Verify it yourself',
+    s5Pa: 'Nothing you process is uploaded, and you can confirm that: open your browser’s developer tools (Network tab) while using any tool and watch for requests.',
     s6H: 'Browser extension (thetools.site Companion)',
     s6P: 'The optional Chrome extension follows the same rule: your data stays on your device.',
     s6: [
-      'It only acts when you use it — a right-click action, a popup button, the side panel, a recording or a hotkey. It does not read pages in the background or collect your browsing history.',
+      'It acts when you use it — a right-click action, a popup button, the side panel, a recording or a hotkey. It does not collect your browsing history. If you grant the optional site access, a small script notes which text you have selected so the right-click menu can offer only the tools that fit; that text is passed only to the extension itself, is not stored, and never leaves your device.',
+      'Actions run “here” (for example splitting a PDF or converting an image) are processed inside the extension on your device, and the result is saved to your Downloads folder.',
       'An image, text or URL you send to a tool goes from the extension straight to the thetools.site tab it opens, inside your browser. It is kept for at most 5 minutes and used once.',
       'Recordings and full-page screenshots are stored only in the extension’s storage on your device, and replaced by the next one. Favorites, recent tools, pinned tools and settings are stored in your browser.',
       '“Insert a strong password” makes the password on your device and types it into the field you right-clicked. It is not stored, copied or sent anywhere.',
@@ -81,12 +81,13 @@ const P = {
     s3: ['Buka Developer Tools (F12)', 'Buka tab Network', 'Gunakan tool apa pun dan proses sebuah berkas', 'Perhatikan: berkas Anda tidak pernah dikirim — satu-satunya permintaan eksternal adalah iklan dan analitik halaman, yang tidak pernah berisi berkas tersebut'],
     s4H: 'Bekerja offline',
     s4P: 'Setelah pemakaian pertama, tool bekerja dengan jaringan Anda dimatikan sepenuhnya. Ini adalah bukti terkuat bahwa tidak ada yang meninggalkan perangkat Anda.',
-    s5H: 'Sumber terbuka',
-    s5Pa: 'Kode bersifat sumber terbuka di GitHub — Anda dapat mengauditnya sendiri atau menjalankannya secara lokal: ',
+    s5H: 'Buktikan sendiri',
+    s5Pa: 'Tidak ada yang Anda proses diunggah, dan Anda bisa memastikannya: buka alat pengembang browser (tab Network) saat memakai tool apa pun dan perhatikan permintaannya.',
     s6H: 'Ekstensi browser (thetools.site Companion)',
     s6P: 'Ekstensi Chrome opsional ini mengikuti aturan yang sama: data Anda tetap di perangkat Anda.',
     s6: [
-      'Ekstensi hanya bekerja saat Anda memakainya — aksi klik kanan, tombol popup, panel samping, rekaman, atau pintasan keyboard. Ekstensi tidak membaca halaman di latar belakang dan tidak mengumpulkan riwayat penjelajahan Anda.',
+      'Ekstensi bekerja saat Anda menggunakannya — aksi klik kanan, tombol popup, panel samping, rekaman, atau pintasan. Ia tidak mengumpulkan riwayat penjelajahan Anda. Jika Anda memberi akses situs opsional, skrip kecil mencatat teks yang Anda pilih agar menu klik kanan hanya menawarkan tool yang cocok; teks itu hanya diteruskan ke ekstensi itu sendiri, tidak disimpan, dan tidak pernah meninggalkan perangkat Anda.',
+      'Aksi yang dijalankan “di sini” (misalnya memisah PDF atau mengonversi gambar) diproses di dalam ekstensi pada perangkat Anda, dan hasilnya disimpan ke folder Unduhan Anda.',
       'Gambar, teks, atau URL yang Anda kirim ke tool berpindah dari ekstensi langsung ke tab thetools.site yang dibuka, di dalam browser Anda. Data disimpan paling lama 5 menit dan hanya dipakai sekali.',
       'Rekaman dan tangkapan layar satu halaman penuh hanya disimpan di penyimpanan ekstensi di perangkat Anda, dan diganti oleh yang berikutnya. Favorit, tool terakhir, tool yang disematkan, dan pengaturan disimpan di browser Anda.',
       '“Sisipkan kata sandi kuat” membuat kata sandi di perangkat Anda dan mengetikkannya ke kolom yang Anda klik kanan. Kata sandi itu tidak disimpan, disalin, atau dikirim ke mana pun.',
@@ -152,7 +153,6 @@ const P = {
       <h2 class="mb-4 text-2xl font-semibold">{P.s5H}</h2>
       <p class="text-muted-foreground">
         {P.s5Pa}
-        <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-2 underline-offset-2">arinagrawal05/goodwebtools</a>.
       </p>
     </section>
 

@@ -142,9 +142,9 @@ export default function HotkeySettings() {
           <strong className="text-foreground">Platform:</strong> {platform === 'mac' ? 'macOS' : platform === 'windows' ? 'Windows' : 'Linux'}
         </p>
         <p className="mt-2 text-xs">
-          Want to customize these hotkeys or add more? Let us know on{' '}
-          <a href="https://github.com/anthropics/claude-code/issues" target="_blank" rel="noopener" className="underline">
-            GitHub
+          Want to customize these hotkeys or add more? Let us know on the{' '}
+          <a href="/contact/" className="underline">
+            Contact page
           </a>
         </p>
       </div>

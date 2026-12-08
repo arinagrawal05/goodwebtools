@@ -1,7 +1,6 @@
 ---
 import { ChevronRight } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
-import { REPO_URL } from '@/config';
 import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
 
 export function getStaticPaths() {
@@ -62,6 +61,6 @@ const T = {
         <p class="text-muted-foreground">{p}</p>
       </section>
     ))}
-    <p class="mt-8">{T.contactPre} <a href={localizePath('/contact', lang)} class="font-bold underline decoration-2 underline-offset-2">{T.contactLink}</a> · <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-2 underline-offset-2">GitHub</a></p>
+    <p class="mt-8">{T.contactPre} <a href={localizePath('/contact', lang)} class="font-bold underline decoration-2 underline-offset-2">{T.contactLink}</a></p>
   </main>
 </Base>

@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Search, Github, Info, ExternalLink, Settings, MoreVertical, Sparkles, Coffee, Puzzle, BookOpen } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Search, Info, Settings, MoreVertical, Sparkles, Coffee, Puzzle, BookOpen } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { LangSwitcher } from './LangSwitcher';
 import { CommandPalette } from './CommandPalette';
-import { Modal } from '@/components/ui/Modal';
 import { initTheme } from '@/stores/theme.store';
 import { isTauri } from '@/services/platform';
 import { registerSiteTools } from '@/services/agent/webmcp';
-import { REPO_URL } from '@/config';
 import type { Lang } from '@/i18n/config';
 
 /** Opens the command palette from a click (works without a keyboard). */
@@ -30,38 +28,22 @@ const menuItem =
 // language is detected from the URL client-side rather than passed as a prop).
 const S: Record<Lang, {
   searchAria: string; searchPre: string; searchPost: string; askAgent: string;
-  about: string; contribute: string; contribMenu: string; more: string; settings: string;
+  about: string; more: string; settings: string;
   support: string; extension: string; guides: string;
-  modalTitle: string; modalBody: ReactNode;
 }> = {
   en: {
     searchAria: 'Search tools', searchPre: 'Press', searchPost: 'to search', askAgent: 'Ask agent',
-    about: 'About', contribute: 'Contribute on GitHub', contribMenu: 'Contribute', more: 'More', settings: 'Settings',
+    about: 'About', more: 'More', settings: 'Settings',
     support: 'Buy me a coffee', extension: 'Chrome extension', guides: 'Guides',
-    modalTitle: 'Contribute',
-    modalBody: (
-      <>
-        <p><span className="font-bold">thetools.site is open source.</span> Every tool runs entirely in your browser using modern web APIs and WebAssembly — nothing is uploaded.</p>
-        <p>Got an idea for a tool that could work fully client-side? Or found a bug? Please <span className="font-bold">open an issue</span>, or <span className="font-bold">fork the repo and send a pull request</span> — contributions and requests are very welcome.</p>
-      </>
-    ),
   },
   id: {
     searchAria: 'Cari tool', searchPre: 'Tekan', searchPost: 'untuk mencari', askAgent: 'Tanya agen',
-    about: 'Tentang', contribute: 'Kontribusi di GitHub', contribMenu: 'Kontribusi', more: 'Lainnya', settings: 'Pengaturan',
+    about: 'Tentang', more: 'Lainnya', settings: 'Pengaturan',
     support: 'Belikan saya kopi', extension: 'Ekstensi Chrome', guides: 'Panduan',
-    modalTitle: 'Kontribusi',
-    modalBody: (
-      <>
-        <p><span className="font-bold">thetools.site bersifat sumber terbuka.</span> Setiap tool berjalan sepenuhnya di browser Anda menggunakan API web modern dan WebAssembly — tidak ada yang diunggah.</p>
-        <p>Punya ide tool yang bisa berjalan sepenuhnya di sisi klien? Atau menemukan bug? Silakan <span className="font-bold">buka issue</span>, atau <span className="font-bold">fork repo dan kirim pull request</span> — kontribusi dan permintaan sangat kami hargai.</p>
-      </>
-    ),
   },
 };
 
 export function ShellIsland() {
-  const [modal, setModal] = useState<null | 'github'>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lang, setLang] = useState<Lang>('en');
   // Settings only apply to the desktop app; hide the nav link on the web.
@@ -155,9 +137,6 @@ export function ShellIsland() {
                 <a href="/support/" aria-label={s.support} title={s.support} className={iconBtn}>
                   <Coffee className="h-4 w-4" />
                 </a>
-                <button onClick={() => setModal('github')} aria-label={s.contribute} title={s.contribute} className={iconBtn}>
-                  <Github className="h-4 w-4" />
-                </button>
               </div>
 
               {/* Language + theme inline on ≥sm; folded into the overflow menu on mobile. */}
@@ -185,9 +164,6 @@ export function ShellIsland() {
                     <a href={lang === 'id' ? '/id/guides/' : '/guides/'} role="menuitem" className={menuItem}><BookOpen className="h-4 w-4" /> {s.guides}</a>
                     <a href="/about/" role="menuitem" className={menuItem}><Info className="h-4 w-4" /> {s.about}</a>
                     <a href="/support/" role="menuitem" className={menuItem}><Coffee className="h-4 w-4" /> {s.support}</a>
-                    <button role="menuitem" onClick={() => { setMenuOpen(false); setModal('github'); }} className={menuItem}>
-                      <Github className="h-4 w-4" /> {s.contribMenu}
-                    </button>
                   </div>
                 )}
               </div>
@@ -198,23 +174,6 @@ export function ShellIsland() {
 
       <CommandPalette />
 
-      {modal === 'github' && (
-        <Modal title={s.modalTitle} onClose={() => setModal(null)}>
-          <div className="space-y-3 text-sm">
-            {s.modalBody}
-            <a
-              href={REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border-2 border-border bg-accent px-3 py-2 font-bold uppercase tracking-wide text-accent-foreground shadow-brutal press-brutal"
-            >
-              <Github className="h-4 w-4" />
-              arinagrawal05/goodwebtools
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </Modal>
-      )}
     </>
   );
 }

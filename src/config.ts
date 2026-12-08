@@ -1,6 +1,3 @@
-/** Public GitHub repository for the project. */
-export const REPO_URL = 'https://github.com/arinagrawal05/goodwebtools';
-
 /** Canonical production origin — used for canonical URLs, sitemap, and OG tags. */
 export const SITE_URL = 'https://thetools.site';
 

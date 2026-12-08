@@ -1,7 +1,6 @@
 ---
-import { ChevronRight, Mail, Bug, Lightbulb, Github } from 'lucide-react';
+import { ChevronRight, Mail, Bug, Lightbulb } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
-import { REPO_URL } from '@/config';
 import { LOCALES, localeParam, localizePath, type Lang } from '@/i18n/config';
 
 export function getStaticPaths() {
@@ -12,22 +11,20 @@ const { lang } = Astro.props as { lang: Lang };
 const C = {
   en: {
     title: 'Contact', home: 'Home', h1: 'Contact thetools.site',
-    meta: 'How to reach thetools.site: email, report a problem with a tool, request a new tool, or open an issue on GitHub.',
+    meta: 'How to reach thetools.site: email, report a problem with a tool, request a new tool.',
     lead: 'thetools.site is an independent project. Every message is read by the person who builds the tools.',
     emailH: 'Email', emailP: 'For questions, feedback, partnership or anything else:',
     bugH: 'A tool isn’t working', bugP: 'Use the “Report a problem” button under the tool. It sends technical details (browser, device, the error) so the problem can be reproduced — you see exactly what is sent, and you choose whether to include your file. Please don’t include personal data such as ID numbers in the message.',
     ideaH: 'Request a tool', ideaP: 'Missing a tool you need? Email what you’re trying to do. If it can run fully in a browser, it’s a good candidate to build.',
-    ghH: 'Developers', ghP: 'thetools.site is open source. Bugs and ideas are also welcome as GitHub issues or pull requests:',
     note: 'We can’t look up personal information, recover files, or access anything you processed — tools run on your device and nothing is stored on our side.',
   },
   id: {
     title: 'Kontak', home: 'Beranda', h1: 'Hubungi thetools.site',
-    meta: 'Cara menghubungi thetools.site: email, laporkan masalah pada tool, minta tool baru, atau buka issue di GitHub.',
+    meta: 'Cara menghubungi thetools.site: email, laporkan masalah pada tool, minta tool baru.',
     lead: 'thetools.site adalah proyek independen. Setiap pesan dibaca langsung oleh orang yang membuat tool-nya.',
     emailH: 'Email', emailP: 'Untuk pertanyaan, masukan, kerja sama, atau hal lain:',
     bugH: 'Tool tidak berfungsi', bugP: 'Gunakan tombol “Laporkan masalah” di bawah tool. Tombol ini mengirim detail teknis (browser, perangkat, error) agar masalahnya bisa direproduksi — Anda bisa melihat persis apa yang dikirim, dan memilih apakah berkas Anda ikut dilampirkan. Mohon jangan menulis data pribadi seperti NIK di pesan.',
     ideaH: 'Minta tool', ideaP: 'Butuh tool yang belum ada? Kirim email tentang apa yang ingin Anda lakukan. Jika bisa berjalan sepenuhnya di browser, itu kandidat yang bagus untuk dibuat.',
-    ghH: 'Developer', ghP: 'thetools.site bersifat sumber terbuka. Bug dan ide juga bisa dikirim sebagai issue atau pull request di GitHub:',
     note: 'Kami tidak bisa mencari data pribadi, memulihkan berkas, atau mengakses apa pun yang Anda proses — tool berjalan di perangkat Anda dan tidak ada yang disimpan di pihak kami.',
   },
 }[lang];
@@ -58,10 +55,6 @@ const C = {
       <section class="border-2 border-border bg-muted p-5">
         <h2 class="mb-2 flex items-center gap-2 text-xl font-semibold"><Lightbulb className="h-5 w-5" /> {C.ideaH}</h2>
         <p class="text-muted-foreground">{C.ideaP}</p>
-      </section>
-      <section class="border-2 border-border bg-muted p-5">
-        <h2 class="mb-2 flex items-center gap-2 text-xl font-semibold"><Github className="h-5 w-5" /> {C.ghH}</h2>
-        <p class="text-muted-foreground">{C.ghP} <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="font-bold text-foreground underline decoration-2 underline-offset-2">arinagrawal05/goodwebtools</a></p>
       </section>
     </div>
     <p class="mt-6 text-sm text-muted-foreground">{C.note}</p>
