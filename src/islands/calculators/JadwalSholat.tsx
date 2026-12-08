@@ -43,7 +43,7 @@ const TR: Record<Lang, {
 };
 
 interface Place { name: string; lat: number; lng: number; tz: number }
-const STORE = 'gwt-jadwal-sholat';
+const STORE = 'tt-jadwal-sholat';
 const load = (): { place?: Place; ihtiyat?: boolean } => { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return {}; } };
 const save = (v: object) => { try { localStorage.setItem(STORE, JSON.stringify(v)); } catch { /* private mode */ } };
 

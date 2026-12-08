@@ -4,11 +4,11 @@
 // talks to us with window.postMessage and we relay to the service worker. This
 // keeps the bridge working for unpacked / self-hosted builds where the id varies.
 //
-// Page → us:   { source: 'gwt-page', type: 'ping' | 'capture' | 'handoff-get', id }
-// Us → page:   { source: 'gwt-ext',  type: 'pong' | 'capture-result' | 'handoff-result', id, ... }
+// Page → us:   { source: 'tt-page', type: 'ping' | 'capture' | 'handoff-get', id }
+// Us → page:   { source: 'tt-ext',  type: 'pong' | 'capture-result' | 'handoff-result', id, ... }
 
-const PAGE = 'gwt-page';
-const EXT = 'gwt-ext';
+const PAGE = 'tt-page';
+const EXT = 'tt-ext';
 
 function post(msg) {
   window.postMessage({ source: EXT, ...msg }, window.location.origin);

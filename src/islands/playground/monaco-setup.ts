@@ -23,7 +23,7 @@ export function setupMonaco(): void {
     },
   };
 
-  monaco.editor.defineTheme('gwt-light', {
+  monaco.editor.defineTheme('tt-light', {
     base: 'vs',
     inherit: true,
     rules: [],
@@ -35,7 +35,7 @@ export function setupMonaco(): void {
       'editorCursor.foreground': '#D97757',
     },
   });
-  monaco.editor.defineTheme('gwt-dark', {
+  monaco.editor.defineTheme('tt-dark', {
     base: 'vs-dark',
     inherit: true,
     rules: [],

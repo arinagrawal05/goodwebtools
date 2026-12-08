@@ -4,8 +4,8 @@
 // window.postMessage (see extension/content.js) so it works regardless of the
 // extension's id (unpacked / self-hosted builds included).
 
-const PAGE = 'gwt-page';
-const EXT = 'gwt-ext';
+const PAGE = 'tt-page';
+const EXT = 'tt-ext';
 
 export interface CompanionCapture {
   dataUrl: string;

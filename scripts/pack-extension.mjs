@@ -4,7 +4,7 @@
 //
 // Refreshes the bundled tool list from the build (dist/tools-index.json), then
 // zips extension/ (minus tests and dotfiles) to
-// dist-extension/goodwebtools-companion-<version>.zip.
+// dist-extension/thetools-site-companion-<version>.zip.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { zipSync } from 'fflate';
@@ -34,6 +34,6 @@ walk(ext);
 const { version } = JSON.parse(readFileSync(join(ext, 'manifest.json'), 'utf8'));
 const outDir = join(root, 'dist-extension');
 mkdirSync(outDir, { recursive: true });
-const out = join(outDir, `goodwebtools-companion-${version}.zip`);
+const out = join(outDir, `thetools-site-companion-${version}.zip`);
 writeFileSync(out, zipSync(files, { level: 9 }));
 console.log(`Packed ${Object.keys(files).length} files → ${relative(root, out)}`);

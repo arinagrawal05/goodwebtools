@@ -12,8 +12,8 @@ const T = {
   id: { title: 'Rekaman Anda', download: 'Unduh (.webm)', gif: 'Unduh GIF', gifWorking: (p) => `Membuat GIF… ${p}%`, gifDone: (s) => `GIF tersimpan (${s}).`, gifCut: (n) => ` Hanya ${n} detik pertama yang disertakan.`, gifFailed: 'GIF tidak bisa dibuat dari rekaman ini.', mp4: 'Unduh MP4', mp4Working: (p) => `Membuat MP4… ${p}%`, mp4Done: (s) => `MP4 tersimpan (${s}).`, mp4Failed: 'MP4 tidak bisa dibuat di sini — pakai “Ubah ke MP4”.', toMp4: 'Ubah ke MP4', toGif: 'Buat GIF', compress: 'Kompres', none: 'Rekaman tidak ditemukan.', big: 'Rekaman ini besar — unduh dulu, lalu buka di tool-nya.', local: 'Hanya tersimpan di perangkat ini; tidak ada yang diunggah.' },
 };
 const $ = (id) => document.getElementById(id);
-const { gwtLang } = await chrome.storage.local.get('gwtLang');
-const t = T[pickLang(gwtLang, chrome.i18n.getUILanguage())];
+const { ttLang } = await chrome.storage.local.get('ttLang');
+const t = T[pickLang(ttLang, chrome.i18n.getUILanguage())];
 for (const k of ['title', 'download', 'gif', 'mp4', 'toMp4', 'toGif', 'compress']) $(k).textContent = t[k];
 
 const rec = await loadRecording().catch(() => null);

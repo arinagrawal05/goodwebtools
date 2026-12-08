@@ -28,7 +28,7 @@ const test = base.extend<{ ctx: BrowserContext; sw: Worker; extId: string }>({
     const isExt = (w: Worker) => w.url().startsWith('chrome-extension://');
     const sw = ctx.serviceWorkers().find(isExt) ?? (await ctx.waitForEvent('serviceworker', { predicate: isExt }));
     await expect.poll(() => sw.evaluate(() => typeof chrome !== 'undefined' && !!chrome.storage?.local), { timeout: 15_000 }).toBe(true);
-    await sw.evaluate(() => chrome.storage.local.set({ gwtBase: 'http://localhost:4321', gwtLang: 'en' }));
+    await sw.evaluate(() => chrome.storage.local.set({ ttBase: 'http://localhost:4321', ttLang: 'en' }));
     await use(sw);
   },
   extId: async ({ sw }, use) => { await use(new URL(sw.url()).host); },
@@ -87,7 +87,7 @@ test('the color picker panel appears in the page and closes with Escape', async 
   await expect(page.getByRole('dialog', { name: 'Color picker' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Pick a color' })).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#gwt-color-picker')).toHaveCount(0);
+  await expect(page.locator('#tt-color-picker')).toHaveCount(0);
 });
 
 /** Load the data-file detector on a fixture served with the given type, with a stub `chrome`. */
@@ -116,10 +116,10 @@ test('a JSON page gets an "Open in JSON Viewer" bar that hands the JSON over', a
 });
 
 test('YAML, TOML and Markdown files get their own viewers', async ({ ctx }) => {
-  const yaml = await dataPage(ctx, 'http://fixture.test/config.yaml', 'text/plain', 'name: gwt\nitems:\n  - 1\n');
+  const yaml = await dataPage(ctx, 'http://fixture.test/config.yaml', 'text/plain', 'name: tt\nitems:\n  - 1\n');
   await yaml.getByRole('button', { name: 'Open in YAML Viewer' }).click();
-  expect(await sent(yaml)).toMatchObject({ tool: 'yaml-viewer', payload: { text: 'name: gwt\nitems:\n  - 1\n' } });
-  const toml = await dataPage(ctx, 'http://fixture.test/Cargo.toml', 'text/plain', '[package]\nname = "gwt"\n');
+  expect(await sent(yaml)).toMatchObject({ tool: 'yaml-viewer', payload: { text: 'name: tt\nitems:\n  - 1\n' } });
+  const toml = await dataPage(ctx, 'http://fixture.test/Cargo.toml', 'text/plain', '[package]\nname = "tt"\n');
   await expect(toml.getByRole('button', { name: 'Open in TOML Viewer' })).toBeVisible();
   const md = await dataPage(ctx, 'http://fixture.test/notes', 'text/markdown', '# Hello\n\nSome *text*.');
   await md.getByRole('button', { name: 'Open in Markdown Preview' }).click();
@@ -129,15 +129,15 @@ test('YAML, TOML and Markdown files get their own viewers', async ({ ctx }) => {
 test('with "Open them automatically", the viewer replaces the tab without a bar', async ({ ctx }) => {
   const page = await dataPage(ctx, 'http://fixture.test/data.json', 'application/json', '{"a":1}', true);
   await expect.poll(() => sent(page)).toEqual({ type: 'open-tool', tool: 'json-viewer', payload: { kind: 'text', text: '{"a":1}' }, replace: true });
-  await expect(page.locator('#gwt-json-bar')).toHaveCount(0);
+  await expect(page.locator('#tt-json-bar')).toHaveCount(0);
 });
 
 test('a normal page, or a .json URL that isn\'t JSON, gets no bar', async ({ ctx }) => {
   const html = await dataPage(ctx, 'http://fixture.test/', 'text/html', '<p>{"looks":"like json"}</p>');
   const fake = await dataPage(ctx, 'http://fixture.test/x.json', 'text/plain', 'not json at all');
   await html.waitForTimeout(300);
-  await expect(html.locator('#gwt-json-bar')).toHaveCount(0);
-  await expect(fake.locator('#gwt-json-bar')).toHaveCount(0);
+  await expect(html.locator('#tt-json-bar')).toHaveCount(0);
+  await expect(fake.locator('#tt-json-bar')).toHaveCount(0);
 });
 
 test('the images page zips the chosen images, converted to WebP', async ({ ctx, sw, extId }) => {
@@ -212,7 +212,7 @@ test('the recording page makes an animated GIF without leaving the extension', a
   });
   await page.reload();
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 45_000 }), page.getByRole('button', { name: 'Download GIF' }).click()]);
-  expect(dl.suggestedFilename()).toMatch(/^gwt-recording-.*\.gif$/);
+  expect(dl.suggestedFilename()).toMatch(/^tt-recording-.*\.gif$/);
   const gif = fs.readFileSync(await dl.path());
   expect(gif.subarray(0, 6).toString()).toBe('GIF89a');
   expect(gif.readUInt16LE(6)).toBe(320);
@@ -229,7 +229,7 @@ test('the recording page makes an animated GIF without leaving the extension', a
 test('full-page screenshot, end to end through the service worker', async () => {
   test.setTimeout(120_000);
   const os = await import('node:os');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gwt-ext-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tt-ext-'));
   fs.cpSync(EXT, dir, { recursive: true });
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
   manifest.host_permissions = ['<all_urls>'];
@@ -325,7 +325,7 @@ test('the recording page saves a seekable WebM and an MP4 made on the device', a
   const mp4Btn = page.getByRole('button', { name: 'Download MP4' });
   await expect(mp4Btn).toBeVisible();
   const [dl2] = await Promise.all([page.waitForEvent('download', { timeout: 60_000 }), mp4Btn.click()]);
-  expect(dl2.suggestedFilename()).toMatch(/^gwt-recording-.*\.mp4$/);
+  expect(dl2.suggestedFilename()).toMatch(/^tt-recording-.*\.mp4$/);
   const mp4 = fs.readFileSync(await dl2.path());
   expect(mp4.subarray(4, 8).toString('latin1')).toBe('ftyp');
   expect(mp4.includes(Buffer.from('avc1'))).toBe(true);

@@ -78,7 +78,7 @@ pub fn start_recording(options: RecordOptions) -> Result<RecordingHandle, String
 
     // Start audio capture if requested
     let audio_recorder = if include_audio || system_audio {
-        let audio_path = std::env::temp_dir().join(format!("gwt_audio_{}.aac", handle.id));
+        let audio_path = std::env::temp_dir().join(format!("tt_audio_{}.aac", handle.id));
         match crate::audio::AudioRecorder::start(audio_path, include_audio, system_audio) {
             Ok(recorder) => {
                 println!("[Recording] Audio capture started");
@@ -412,7 +412,7 @@ pub fn stop_recording(handle_id: String) -> Result<Vec<u8>, String> {
     // Mux audio if we captured any
     if let Some(ref audio_file) = audio_path {
         let video_temp = std::env::temp_dir()
-            .join(format!("gwt_video_{}.{}", handle_id, format));
+            .join(format!("tt_video_{}.{}", handle_id, format));
         std::fs::write(&video_temp, &video_bytes)
             .map_err(|e| format!("Failed to write temp video: {}", e))?;
 
@@ -437,7 +437,7 @@ fn encode_frames_to_video(frames: &[Vec<u8>], fps: f64, format: &str) -> Result<
     println!("[Recording] Encoding {} frames to {} at {:.2}fps", frames.len(), format, fps);
 
     // Create temp directory for frames
-    let temp_dir = std::env::temp_dir().join(format!("gwt_recording_{}", chrono::Utc::now().timestamp_millis()));
+    let temp_dir = std::env::temp_dir().join(format!("tt_recording_{}", chrono::Utc::now().timestamp_millis()));
     fs::create_dir_all(&temp_dir).map_err(|e| format!("Failed to create temp dir: {}", e))?;
 
     println!("[Recording] Writing frames to: {}", temp_dir.display());

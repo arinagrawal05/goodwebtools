@@ -55,16 +55,16 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
   const tr = TR[lang] ?? TR.en;
   // No saved choice: the free cloud keys (OpenRouter first) — no download first.
   // Chrome's built-in model is offered as its own tab where the browser has it.
-  const [source, setSource] = useState<Source>(() => { const v = ls('gwt-agent-source'); return v === 'chrome' || v === 'ondevice' || v === 'cloud' ? v : 'cloud'; });
+  const [source, setSource] = useState<Source>(() => { const v = ls('tt-agent-source'); return v === 'chrome' || v === 'ondevice' || v === 'cloud' ? v : 'cloud'; });
   const [chromeState, setChromeState] = useState<ChromeAiState>('unsupported');
   const [freeKeys, setFreeKeys] = useState(() => ({ openrouter: ls(FREE_CLOUD.openrouter.storage) || '', groq: ls(FREE_CLOUD.groq.storage) || '' }));
   const [note, setNote] = useState('');
   const [ondeviceModel, setOndeviceModel] = useState(ONDEVICE_MODELS[0].id);
-  const initPreset = (() => { const s = ls('gwt-agent-cloud-preset'); return s && (s === FREE || CLOUD_PRESETS[s]) ? s : FREE; })();
+  const initPreset = (() => { const s = ls('tt-agent-cloud-preset'); return s && (s === FREE || CLOUD_PRESETS[s]) ? s : FREE; })();
   const [cloudPreset, setCloudPreset] = useState(initPreset);
-  const [cloudModel, setCloudModel] = useState(() => ls('gwt-agent-cloud-model') || CLOUD_PRESETS[initPreset]?.model || '');
-  const [useProxy, setUseProxy] = useState(() => { const v = ls('gwt-agent-cloud-proxy'); return v == null ? !!CLOUD_PRESETS[initPreset]?.proxied : v === '1'; });
-  const [apiKey, setApiKey] = useState(() => (typeof localStorage !== 'undefined' ? localStorage.getItem('gwt-agent-key') || '' : ''));
+  const [cloudModel, setCloudModel] = useState(() => ls('tt-agent-cloud-model') || CLOUD_PRESETS[initPreset]?.model || '');
+  const [useProxy, setUseProxy] = useState(() => { const v = ls('tt-agent-cloud-proxy'); return v == null ? !!CLOUD_PRESETS[initPreset]?.proxied : v === '1'; });
+  const [apiKey, setApiKey] = useState(() => (typeof localStorage !== 'undefined' ? localStorage.getItem('tt-agent-key') || '' : ''));
   const [provider, setProvider] = useState<AgentProvider | null>(null);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -156,7 +156,7 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
   const useCloud = () => {
     if (cloudPreset === FREE) { connectFree(); return; }
     if (!apiKey.trim()) { setProgressText('Enter an API key.'); return; }
-    localStorage.setItem('gwt-agent-key', apiKey);
+    localStorage.setItem('tt-agent-key', apiKey);
     const p = CLOUD_PRESETS[cloudPreset];
     setProvider(createCloudProvider({ kind: p.kind, baseUrl: p.baseUrl, model: cloudModel, apiKey, proxy: useProxy }));
     setProgressText('');
@@ -175,7 +175,7 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
       <div className="space-y-3 border-2 border-border bg-muted p-4">
         <div className="flex gap-1 text-sm">
           {(chromeState === 'unsupported' ? ['ondevice', 'cloud'] as const : ['chrome', 'ondevice', 'cloud'] as const).map(s => (
-            <button key={s} onClick={() => { setSource(s); save('gwt-agent-source', s); setProvider(null); setProgressText(''); setNote(''); }} aria-pressed={source === s}
+            <button key={s} onClick={() => { setSource(s); save('tt-agent-source', s); setProvider(null); setProgressText(''); setNote(''); }} aria-pressed={source === s}
               className={`border-2 px-3 py-1 font-bold uppercase ${source === s ? 'border-border bg-accent text-accent-foreground' : 'border-border'}`}>
               {s === 'chrome' ? tr.builtin : s === 'ondevice' ? 'On-device' : 'Cloud (API key)'}
             </button>
@@ -221,13 +221,13 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
                 : '⚠ Cloud mode sends your conversation to the provider using your key (direct from your browser, no thetools.site server). On-device keeps everything private.'}
             </p>
             <div className="flex flex-wrap items-center gap-2">
-              <select data-testid="cloud-preset" value={cloudPreset} onChange={e => { const k = e.target.value; const pr = CLOUD_PRESETS[k]; setCloudPreset(k); setCloudModel(pr?.model ?? ''); setUseProxy(!!pr?.proxied); save('gwt-agent-cloud-preset', k); save('gwt-agent-cloud-model', pr?.model ?? ''); save('gwt-agent-cloud-proxy', pr?.proxied ? '1' : '0'); setProvider(null); setNote(''); }} className={inputCls}>
+              <select data-testid="cloud-preset" value={cloudPreset} onChange={e => { const k = e.target.value; const pr = CLOUD_PRESETS[k]; setCloudPreset(k); setCloudModel(pr?.model ?? ''); setUseProxy(!!pr?.proxied); save('tt-agent-cloud-preset', k); save('tt-agent-cloud-model', pr?.model ?? ''); save('tt-agent-cloud-proxy', pr?.proxied ? '1' : '0'); setProvider(null); setNote(''); }} className={inputCls}>
                 <option value={FREE}>{tr.freeLabel}</option>
                 {Object.entries(CLOUD_PRESETS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
               </select>
               {cloudPreset !== FREE && (
                 <>
-                  <input value={cloudModel} onChange={e => { setCloudModel(e.target.value); save('gwt-agent-cloud-model', e.target.value); }} placeholder="model" className={`${inputCls} w-48`} />
+                  <input value={cloudModel} onChange={e => { setCloudModel(e.target.value); save('tt-agent-cloud-model', e.target.value); }} placeholder="model" className={`${inputCls} w-48`} />
                   <input value={apiKey} onChange={e => setApiKey(e.target.value)} type="password" placeholder="API key" className={`${inputCls} w-56`} />
                 </>
               )}
@@ -245,7 +245,7 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
               </div>
             )}
             {cloudPreset !== FREE && <label className="flex items-center gap-2 text-xs text-muted-foreground">
-              <input type="checkbox" checked={useProxy} onChange={e => { setUseProxy(e.target.checked); save('gwt-agent-cloud-proxy', e.target.checked ? '1' : '0'); setProvider(null); }} className="h-3.5 w-3.5" />
+              <input type="checkbox" checked={useProxy} onChange={e => { setUseProxy(e.target.checked); save('tt-agent-cloud-proxy', e.target.checked ? '1' : '0'); setProvider(null); }} className="h-3.5 w-3.5" />
               Route through thetools.site (needed for providers that block direct browser calls, e.g. OpenCode)
             </label>}
             {note && <p data-testid="agent-provider-note" className="text-xs text-muted-foreground">{note}</p>}

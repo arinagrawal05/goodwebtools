@@ -25,10 +25,10 @@ export function formatDuration(ms) {
   return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
 }
 
-/** gwt-recording-2026-11-05-1430.webm (local time). */
+/** tt-recording-2026-11-05-1430.webm (local time). */
 export function recordingFileName(date = new Date(), ext = 'webm') {
   const p = (n) => String(n).padStart(2, '0');
-  return `gwt-recording-${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}-${p(date.getHours())}${p(date.getMinutes())}.${ext}`;
+  return `tt-recording-${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}-${p(date.getHours())}${p(date.getMinutes())}.${ext}`;
 }
 
 export function canHandOff(bytes) {

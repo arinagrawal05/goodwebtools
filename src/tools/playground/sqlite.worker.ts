@@ -55,7 +55,7 @@ async function ensure(): Promise<void> {
   const init = (mod as any).default;
   sqlite3 = await init({ locateFile: () => new URL('/sqlite/sqlite3.wasm', location.origin).href });
   try {
-    pool = await sqlite3.installOpfsSAHPoolVfs({ name: 'gwt-playground' });
+    pool = await sqlite3.installOpfsSAHPoolVfs({ name: 'tt-playground' });
     db = new pool.OpfsSAHPoolDb(DB_PATH);
     persisted = true;
   } catch {

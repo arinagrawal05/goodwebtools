@@ -50,11 +50,11 @@ describe('content.js (web-app bridge)', () => {
   it('answers "not available" instead of throwing when the extension is gone', async () => {
     globalThis.chrome = { runtime: { id: 'abc', getManifest: () => ({ version: '1' }), sendMessage: vi.fn() } };
     const posted = [];
-    window.addEventListener('message', (e) => { if (e.data?.source === 'gwt-ext') posted.push(e.data); });
+    window.addEventListener('message', (e) => { if (e.data?.source === 'tt-ext') posted.push(e.data); });
     load('content.js');
     globalThis.chrome = {}; // extension reloaded
     // (jsdom's postMessage leaves event.source empty, which content.js requires to be the window)
-    const fromPage = (data) => window.dispatchEvent(new MessageEvent('message', { data: { source: 'gwt-page', ...data }, source: window }));
+    const fromPage = (data) => window.dispatchEvent(new MessageEvent('message', { data: { source: 'tt-page', ...data }, source: window }));
     fromPage({ type: 'handoff-get', id: 7, handoffId: 'x' });
     fromPage({ type: 'capture', id: 8 });
     fromPage({ type: 'ping', id: 9 });

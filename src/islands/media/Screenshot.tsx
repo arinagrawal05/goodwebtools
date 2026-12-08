@@ -164,8 +164,8 @@ export default function Screenshot({ lang = 'en' }: { lang?: Lang }) {
 
     // Check for pending screenshot on mount
     const checkPendingScreenshot = () => {
-      const dataUrl = localStorage.getItem('gwt-global-screenshot');
-      const timestamp = localStorage.getItem('gwt-global-screenshot-timestamp');
+      const dataUrl = localStorage.getItem('tt-global-screenshot');
+      const timestamp = localStorage.getItem('tt-global-screenshot-timestamp');
 
       if (dataUrl && timestamp) {
         // Only load if it's recent (within 30 seconds)
@@ -177,14 +177,14 @@ export default function Screenshot({ lang = 'en' }: { lang?: Lang }) {
           img.onload = () => {
             loadDataUrl(dataUrl, img.width, img.height);
             // Clear from localStorage
-            localStorage.removeItem('gwt-global-screenshot');
-            localStorage.removeItem('gwt-global-screenshot-timestamp');
+            localStorage.removeItem('tt-global-screenshot');
+            localStorage.removeItem('tt-global-screenshot-timestamp');
           };
           img.src = dataUrl;
         } else {
           // Clear stale screenshot
-          localStorage.removeItem('gwt-global-screenshot');
-          localStorage.removeItem('gwt-global-screenshot-timestamp');
+          localStorage.removeItem('tt-global-screenshot');
+          localStorage.removeItem('tt-global-screenshot-timestamp');
         }
       }
     };
@@ -197,10 +197,10 @@ export default function Screenshot({ lang = 'en' }: { lang?: Lang }) {
       checkPendingScreenshot();
     };
 
-    window.addEventListener('gwt:global-screenshot-ready', handleGlobalScreenshot);
+    window.addEventListener('tt:global-screenshot-ready', handleGlobalScreenshot);
 
     return () => {
-      window.removeEventListener('gwt:global-screenshot-ready', handleGlobalScreenshot);
+      window.removeEventListener('tt:global-screenshot-ready', handleGlobalScreenshot);
     };
   }, []);
 

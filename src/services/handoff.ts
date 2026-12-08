@@ -8,7 +8,7 @@ interface PendingRecord {
   ts: number;
 }
 
-const DB_NAME = 'gwt-handoff';
+const DB_NAME = 'tt-handoff';
 const STORE = 'image';
 const KEY = 'pending';
 const DEFAULT_MAX_AGE = 60_000; // 1 minute

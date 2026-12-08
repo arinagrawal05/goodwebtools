@@ -88,7 +88,7 @@ export function exportInsomnia(c: Collection, envs: Environment[] = []): string 
     resources.push({ _id: `env_${env.id}`, _type: 'environment', name: env.name, parentId: wrkId, data: env.vars, modified: Date.now(), created: Date.now() });
   });
 
-  return JSON.stringify({ __export_format: 4, __export_date: new Date().toISOString(), __export_source: 'goodwebtools', resources }, null, 2);
+  return JSON.stringify({ __export_format: 4, __export_date: new Date().toISOString(), __export_source: 'thetools.site', resources }, null, 2);
 }
 
 // ---- OpenAPI 2 ----
@@ -135,7 +135,7 @@ export function exportOpenApi3(c: Collection): string {
   return JSON.stringify({ openapi: '3.1.0', info: { title: c.name, version: '1.0.0' }, servers: [{ url: base }], paths }, null, 2);
 }
 
-// ---- GWT Workspace ----
+// ---- thetools.site Workspace ----
 
 export function exportWorkspace(w: Workspace): string {
   return JSON.stringify(w, null, 2);

@@ -142,7 +142,7 @@ export default function BackgroundRemove({ lang = 'en' }: { lang?: Lang }) {
             <span className="text-muted-foreground">{t.transparentPng}</span>
           </div>
           {/* Checkerboard makes the transparency obvious. */}
-          <div className="gwt-checkerboard inline-block max-w-full border-2 border-border p-1">
+          <div className="tt-checkerboard inline-block max-w-full border-2 border-border p-1">
             <img src={resultUrl} alt={t.altRemoved} className="block max-h-[70vh] w-auto max-w-full" />
           </div>
           <div className="flex flex-wrap gap-2">

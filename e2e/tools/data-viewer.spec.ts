@@ -42,7 +42,7 @@ test('YAML viewer reads multi-document YAML and TOML viewer reads tables', async
   await expect(row(page, '$[1].kind')).toContainText('"Deployment"');
 
   await openViewer(page, '/tools/toml-viewer');
-  await page.locator('textarea').fill('[package]\nname = "gwt"\n[[bin]]\nname = "a"\n[[bin]]\nname = "b"\n');
+  await page.locator('textarea').fill('[package]\nname = "tt"\n[[bin]]\nname = "a"\n[[bin]]\nname = "b"\n');
   await page.getByRole('button', { name: 'Expand all' }).click();
   await expect(row(page, '$.bin[1].name')).toContainText('"b"');
 });

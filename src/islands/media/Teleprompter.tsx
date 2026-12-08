@@ -18,7 +18,7 @@ interface RecognitionLike {
   onend: (() => void) | null;
 }
 
-const STORE_KEY = 'gwt-teleprompter';
+const STORE_KEY = 'tt-teleprompter';
 const DEFAULT_SCRIPT = 'Paste your script here.\n\nPress Start, then use Space to play or pause and the arrow keys to change speed. Turn on voice-tracking and the words will follow as you read them aloud.';
 
 const TR: Record<Lang, Record<string, string>> = {

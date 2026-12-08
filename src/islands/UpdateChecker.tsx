@@ -1,3 +1,4 @@
+import { track } from '@/lib/analytics';
 import { useState, useEffect } from 'react';
 import { isTauri } from '@tauri-apps/api/core';
 
@@ -29,6 +30,7 @@ export default function UpdateChecker() {
       // Dynamic import so the web build doesn't bundle Tauri APIs
       const { check: checkUpdate } = await import('@tauri-apps/plugin-updater');
       const update = await checkUpdate();
+      track('Desktop Update Checked', { update_available: !!update?.available, new_version: update?.version });
       if (update?.available) {
         setState({
           status: 'available',
@@ -53,6 +55,7 @@ export default function UpdateChecker() {
       const { check: checkUpdate } = await import('@tauri-apps/plugin-updater');
       const update = await checkUpdate();
       if (update?.available) {
+        track('Desktop Update Installed', { new_version: update.version });
         await update.downloadAndInstall();
         // App will relaunch after install
       }

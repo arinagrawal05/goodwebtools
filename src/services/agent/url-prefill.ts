@@ -2,6 +2,7 @@
 // tool's main text box (and ?text2=… into the second, e.g. Text Diff). Delivered
 // the same way as the Companion extension's hand-off, once the tool has loaded.
 import type { HandoffPayload } from '@/services/companion';
+import { track } from '@/lib/analytics';
 
 /** Longest text taken from a URL. */
 export const MAX_URL_TEXT = 10_000;
@@ -16,9 +17,10 @@ export function urlPrefillPayload(search: string): HandoffPayload | null {
 
 /** On a tool page: fill the text box(es) from ?text= / ?text2=. */
 export async function runUrlPrefill(): Promise<void> {
-  if (typeof window === 'undefined' || /#gwt-handoff=/.test(window.location.hash)) return;
+  if (typeof window === 'undefined' || /#tt-handoff=/.test(window.location.hash)) return;
   const payload = urlPrefillPayload(window.location.search);
   if (!payload) return;
   const { deliverHandoff } = await import('@/services/companion-handoff');
-  await deliverHandoff(document, payload);
+  const delivered = await deliverHandoff(document, payload);
+  track('URL Prefill Applied', { payload_kind: payload.kind, delivered });
 }

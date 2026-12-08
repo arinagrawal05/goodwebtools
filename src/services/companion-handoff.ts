@@ -5,10 +5,11 @@
 // Delivery is generic: the first file input gets the file, the first editable
 // text box gets the text. That covers almost every tool without per-tool code.
 import { requestHandoff, type HandoffPayload } from './companion';
+import { track } from '@/lib/analytics';
 
-const HASH_KEY = 'gwt-handoff';
+const HASH_KEY = 'tt-handoff';
 
-/** The handoff id from a `#gwt-handoff=<id>` hash, or null. */
+/** The handoff id from a `#tt-handoff=<id>` hash, or null. */
 export function handoffIdFromHash(hash: string): string | null {
   const m = new RegExp(`^#${HASH_KEY}=([A-Za-z0-9-]{8,64})$`).exec(hash);
   return m ? m[1] : null;
@@ -92,5 +93,6 @@ export async function runHandoff(): Promise<void> {
   // Drop the id from the URL straight away: it's single-use and shouldn't be bookmarked or shared.
   history.replaceState(history.state, '', window.location.pathname + window.location.search);
   const payload = await requestHandoff(id);
-  if (payload) await deliverHandoff(document, payload);
+  const delivered = payload ? await deliverHandoff(document, payload) : false;
+  track('Extension Handoff Received', { payload_kind: payload?.kind ?? 'none', received: !!payload, delivered });
 }

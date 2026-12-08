@@ -46,7 +46,7 @@ if (process.env.WORKERS_CI === '1') {
   // live site — the same failure that once blanked Google Analytics, which we
   // fixed by not trusting the branch env). So pages are index,follow by default
   // and only noindex when PUBLIC_NOINDEX is explicitly set to "1"/"true".
-  // Non-production Workers (e.g. goodwebtools-staging) set PUBLIC_NOINDEX=1 as a
+  // Non-production Workers (e.g. thetools-site-staging) set PUBLIC_NOINDEX=1 as a
   // build var so preview deploys stay out of the index.
 }
 
@@ -62,7 +62,7 @@ export default defineConfig({
       // cloud LLM providers (OpenCode Go/Zen) would 404 in `npm run dev` without
       // this. Mirrors the worker's host-allowlist + header-forward behavior.
       {
-        name: 'gwt-llm-proxy-dev',
+        name: 'tt-llm-proxy-dev',
         configureServer(server) {
           const ALLOWED = new Set([
             'api.openai.com', 'api.deepseek.com', 'openrouter.ai', 'opencode.ai',

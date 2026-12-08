@@ -1,4 +1,19 @@
 import { announceDownload } from '@/services/agent/agent-status';
+import { track, getToolContext } from '@/lib/analytics';
+import { fileExt, sizeBucket } from '@/lib/analytics-utils';
+
+/** Report a finished download: extension + size bucket only — never the file name or contents. */
+function trackDownload(blob: Blob, filename: string, method: string): void {
+  track('File Downloaded', {
+    tool_id: getToolContext()?.id,
+    tool_category: getToolContext()?.category,
+    file_extension: fileExt(filename) || undefined,
+    mime_type: blob.type || undefined,
+    size_bucket: sizeBucket(blob.size),
+    size_bytes: blob.size,
+    method,
+  });
+}
 
 export interface BlobFile {
   blob: Blob;
@@ -17,6 +32,7 @@ export class DownloadService {
         await writable.write(blob);
         await writable.close();
         announceDownload(blob, filename);
+        trackDownload(blob, filename, 'save_picker');
         return;
       } catch (error) {
         // User cancelled or API not available, fall through to blob URL
@@ -38,6 +54,7 @@ export class DownloadService {
     document.body.appendChild(link);
     link.click();
     announceDownload(blob, filename);
+    trackDownload(blob, filename, 'blob_link');
 
     // Keep the object URL alive well past the click. Mobile browsers and large
     // blobs (e.g. a compressed video) hand off to the download manager

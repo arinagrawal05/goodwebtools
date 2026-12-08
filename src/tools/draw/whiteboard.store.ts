@@ -9,7 +9,7 @@ export interface WhiteboardScene {
   files?: Record<string, unknown>;
 }
 
-const DB_NAME = 'gwt-whiteboard';
+const DB_NAME = 'tt-whiteboard';
 const STORE = 'scene';
 const KEY = 'current';
 

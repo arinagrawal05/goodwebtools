@@ -139,9 +139,9 @@ export function detectSurface(i: SurfaceInput): Surface {
   if (i.tauri) return 'desktop_app';
   const embed = /(^|[?&])embed=1(&|$)/.test(i.search);
   if (i.inIframe || embed) {
-    return (i.parentOrigin || '').startsWith('chrome-extension://') ? 'extension_sidepanel' : embed || i.inIframe ? (/chrome-extension:/.test(i.parentOrigin || '') ? 'extension_sidepanel' : 'embedded_iframe') : 'web';
+    return (i.parentOrigin || '').startsWith('chrome-extension://') ? 'extension_sidepanel' : 'embedded_iframe';
   }
-  if (/(^|[?&])utm_source=extension(&|$)/.test(i.search) || /#gwt-handoff=/.test(i.hash)) return 'extension_launched';
+  if (/(^|[?&])utm_source=extension(&|$)/.test(i.search) || /#tt-handoff=/.test(i.hash)) return 'extension_launched';
   if (i.standalone) return 'pwa';
   return 'web';
 }

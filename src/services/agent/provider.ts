@@ -75,8 +75,8 @@ export const CLOUD_PRESETS: Record<string, CloudPreset> = {
  * OpenRouter's free limit is reached. Either key alone also works.
  */
 export const FREE_CLOUD = {
-  openrouter: { label: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', model: 'openrouter/free', keyUrl: 'https://openrouter.ai/settings/keys', storage: 'gwt-agent-key-openrouter' },
-  groq: { label: 'Groq', baseUrl: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-120b', keyUrl: 'https://console.groq.com/keys', storage: 'gwt-agent-key-groq' },
+  openrouter: { label: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', model: 'openrouter/free', keyUrl: 'https://openrouter.ai/settings/keys', storage: 'tt-agent-key-openrouter' },
+  groq: { label: 'Groq', baseUrl: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-120b', keyUrl: 'https://console.groq.com/keys', storage: 'tt-agent-key-groq' },
 } as const;
 
 /** Worth trying the next provider: rate limit / quota (429, 402) or the provider is down (5xx, network). Not a bad key. */

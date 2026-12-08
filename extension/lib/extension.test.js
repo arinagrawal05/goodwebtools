@@ -16,9 +16,11 @@ describe('menus', () => {
     expect(findMenuItem('nope')).toBeNull();
   });
   it('builds tool URLs with locale and handoff id', () => {
-    expect(toolUrl('https://thetools.site', 'json-viewer', 'en', 'abc-12345')).toBe('https://thetools.site/tools/json-viewer/#gwt-handoff=abc-12345');
+    expect(toolUrl('https://thetools.site', 'json-viewer', 'en', 'abc-12345')).toBe('https://thetools.site/tools/json-viewer/#tt-handoff=abc-12345');
     expect(toolUrl('http://localhost:4321/', 'qr-gen', 'id')).toBe('http://localhost:4321/id/tools/qr-gen/');
     expect(toolUrl(undefined, 'base64', 'en')).toBe('https://thetools.site/tools/base64/');
+    expect(toolUrl('https://thetools.site', 'base64', 'id', undefined, 'popup')).toBe('https://thetools.site/id/tools/base64/?utm_source=extension&utm_medium=popup');
+    expect(toolUrl('https://thetools.site', 'json-viewer', 'en', 'abc-12345', 'context_menu')).toBe('https://thetools.site/tools/json-viewer/?utm_source=extension&utm_medium=context_menu#tt-handoff=abc-12345');
   });
   it('builds embed URLs for the side panel', () => {
     expect(embedUrl('https://thetools.site', 'music-player', 'en')).toBe('https://thetools.site/tools/music-player/?embed=1');
@@ -115,7 +117,7 @@ describe('recording helpers', () => {
     expect(formatDuration(3_723_000)).toBe('1:02:03');
   });
   it('names recordings by local date and time', () => {
-    expect(recordingFileName(new Date(2026, 10, 5, 14, 3))).toBe('gwt-recording-2026-11-05-1403.webm');
+    expect(recordingFileName(new Date(2026, 10, 5, 14, 3))).toBe('tt-recording-2026-11-05-1403.webm');
   });
   it('hands off only reasonably small recordings', () => {
     expect(canHandOff(0)).toBe(false);

@@ -1,3 +1,6 @@
+import { track, getToolContext } from '@/lib/analytics';
+import { sizeBucket } from '@/lib/analytics-utils';
+
 /** Writes images to the system clipboard, entirely client-side. */
 export class ClipboardService {
   /** Whether the async Clipboard API with image support is available. */
@@ -20,6 +23,7 @@ export class ClipboardService {
       return blob.type === 'image/png' ? blob : await toPng(blob);
     })();
     await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+    track('Result Copied', { tool_id: getToolContext()?.id, kind: 'image', size_bucket: sizeBucket((await png).size) });
   }
 }
 

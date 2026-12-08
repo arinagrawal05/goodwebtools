@@ -108,7 +108,7 @@ const TR: Record<Lang, {
 };
 
 const STARTER = 'SELECT name FROM sqlite_master;\n';
-const SQL_KEY = 'gwt-sqlite-playground-sql';
+const SQL_KEY = 'tt-sqlite-playground-sql';
 
 export default function SqlitePlayground({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
@@ -203,7 +203,7 @@ export default function SqlitePlayground({ lang = 'en' }: { lang?: Lang }) {
     editorRef.current = editor;
     // Cmd/Ctrl+Enter runs the script (or selection). 2048 = KeyMod.CtrlCmd, 3 = KeyCode.Enter.
     editor.addAction({
-      id: 'gwt-run-sql',
+      id: 'tt-run-sql',
       label: t.runSql,
       keybindings: [2048 | 3],
       run: () => { void run(); },

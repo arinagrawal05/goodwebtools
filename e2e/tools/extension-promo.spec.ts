@@ -6,8 +6,8 @@ const STORE = 'https://chrome.google.com/webstore/detail/lpmlplhainfelpnahbjfhjm
 async function fakeInstalledExtension(page: Page) {
   await page.addInitScript(() => {
     window.addEventListener('message', e => {
-      if (e.source === window && e.data?.source === 'gwt-page' && e.data.type === 'ping') {
-        window.postMessage({ source: 'gwt-ext', type: 'pong', id: e.data.id, version: '2.3.2' }, location.origin);
+      if (e.source === window && e.data?.source === 'tt-page' && e.data.type === 'ping') {
+        window.postMessage({ source: 'tt-ext', type: 'pong', id: e.data.id, version: '2.3.2' }, location.origin);
       }
     });
   });

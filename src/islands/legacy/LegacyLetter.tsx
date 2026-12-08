@@ -502,7 +502,7 @@ function OpenView({ onBack, lang }: { onBack: () => void; lang: Lang }) {
             <div className="space-y-2 border-2 border-border p-3">
               <p className="flex items-center gap-2 font-bold uppercase tracking-wide"><Users className="h-4 w-4" /> {f.openWithShares}</p>
               <p className="text-sm text-muted-foreground">{f.pasteShares(caps.shares.k, caps.shares.n)}</p>
-              <textarea value={sharesText} onChange={e => setSharesText(e.target.value)} rows={caps.shares.k + 1} placeholder={'gwt-wasiat.v1.…\ngwt-wasiat.v1.…'} className={input} />
+              <textarea value={sharesText} onChange={e => setSharesText(e.target.value)} rows={caps.shares.k + 1} placeholder={'tt-wasiat.v1.…\ngwt-wasiat.v1.…'} className={input} />
               <Button onClick={openShares}>{f.combineOpen}</Button>
             </div>
           )}

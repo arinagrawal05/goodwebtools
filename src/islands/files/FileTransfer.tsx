@@ -16,8 +16,8 @@ import type { Lang } from '@/i18n/config';
 type Signaling = 'auto' | 'manual';
 type ManualRole = 'send' | 'receive';
 
-const ICE_KEY = 'gwt.webrtc.ice';
-const SIGNALING_KEY = 'gwt.webrtc.signaling';
+const ICE_KEY = 'tt.webrtc.ice';
+const SIGNALING_KEY = 'tt.webrtc.signaling';
 
 const TR: Record<Lang, {
   beforeConnect: string;

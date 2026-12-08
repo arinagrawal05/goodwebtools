@@ -91,7 +91,7 @@ test('page tool runs on the files the user added and saves the result', async ({
   const [dl, out] = await Promise.all([page.waitForEvent('download'), call(page, 'run_pdf_merge')]);
   expect(dl.suggestedFilename()).toMatch(/\.pdf$/);
   expect(out).toMatch(/Saved .*\.pdf/);
-  await expect(page.locator('#gwt-agent-status')).toHaveAttribute('data-state', 'done');
-  await expect(page.locator('#gwt-agent-status')).toContainText(/Done: Downloaded .*\.pdf/);
-  await expect(page.locator('html')).toHaveAttribute('data-gwt-status', 'done');
+  await expect(page.locator('#tt-agent-status')).toHaveAttribute('data-state', 'done');
+  await expect(page.locator('#tt-agent-status')).toContainText(/Done: Downloaded .*\.pdf/);
+  await expect(page.locator('html')).toHaveAttribute('data-tt-status', 'done');
 });

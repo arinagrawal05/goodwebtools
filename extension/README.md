@@ -85,7 +85,7 @@ string in both `_locales`. `file://` files need "Allow access to file URLs" on
 ```
 menu click ─▶ background.js reads the image / selection / URL
             ─▶ stores it under a random single-use id (lib/handoff-store.js, 5 min TTL)
-            ─▶ opens https://thetools.site/tools/<tool>/#gwt-handoff=<id>
+            ─▶ opens https://thetools.site/tools/<tool>/#tt-handoff=<id>
 tool page  ─▶ postMessage handoff-get ─▶ content.js ─▶ background ─▶ payload
             ─▶ src/services/companion-handoff.ts loads it into the tool's file input / text box
 ```
@@ -130,11 +130,11 @@ privacy policy is the "Browser extension" section of https://thetools.site/priva
 
 ```bash
 npm run build                    # refreshes dist/tools-index.json
-node scripts/pack-extension.mjs  # → dist-extension/goodwebtools-companion-<version>.zip
+node scripts/pack-extension.mjs  # → dist-extension/thetools-site-companion-<version>.zip
 ```
 
 For local development, point the extension at the dev server from the service
-worker console: `chrome.storage.local.set({ gwtBase: 'http://localhost:4321' })`.
+worker console: `chrome.storage.local.set({ ttBase: 'http://localhost:4321' })`.
 
 Upload the zip to the Chrome Web Store / Edge Add-ons dashboard. When published,
 add the store origin nothing else is needed — the content-script bridge already

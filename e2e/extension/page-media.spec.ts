@@ -51,7 +51,7 @@ const test = base.extend<{ server: string; ctx: BrowserContext; extId: string; s
   },
   // eslint-disable-next-line no-empty-pattern
   ctx: async ({}, use) => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gwt-ext-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tt-ext-'));
     fs.cpSync(EXT, dir, { recursive: true });
     const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
     manifest.host_permissions = ['<all_urls>'];
@@ -70,7 +70,7 @@ const test = base.extend<{ server: string; ctx: BrowserContext; extId: string; s
     const isExt = (w: Worker) => w.url().startsWith('chrome-extension://');
     const sw = ctx.serviceWorkers().find(isExt) ?? (await ctx.waitForEvent('serviceworker', { predicate: isExt }));
     await expect.poll(() => sw.evaluate(() => typeof chrome !== 'undefined' && !!chrome.storage?.local), { timeout: 15_000 }).toBe(true);
-    await sw.evaluate(() => chrome.storage.local.set({ gwtBase: 'http://localhost:4321', gwtLang: 'en' }));
+    await sw.evaluate(() => chrome.storage.local.set({ ttBase: 'http://localhost:4321', ttLang: 'en' }));
     await use(sw);
   },
   extId: async ({ sw }, use) => { await use(new URL(sw.url()).host); },
@@ -153,7 +153,7 @@ test('the picker lists video and audio, downloads a file and joins an HLS stream
   await expect(hls.locator('.status')).toContainText('HLS / TS to MP4');
   // A stream kept as .ts is handed to the HLS / TS to MP4 tool.
   const [tool] = await Promise.all([ctx.waitForEvent('page', p => p.url().includes('/tools/hls-to-mp4/')), hls.getByRole('button', { name: 'Convert' }).click()]);
-  expect(tool.url()).toContain('#gwt-handoff=');
+  expect(tool.url()).toContain('#tt-handoff=');
   await tool.close();
 
   await page.getByRole('tab', { name: 'Audio (1)' }).click();

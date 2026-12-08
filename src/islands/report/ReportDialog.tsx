@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
 import { TURNSTILE_SITE_KEY } from '@/config';
+import { track } from '@/lib/analytics';
 import { onOpen, getCurrentFile, getContext, takeLastError } from '@/services/report/reporter';
 import { collectDiagnostics } from '@/services/report/diagnostics';
 import { sniffFileMeta } from '@/services/report/fileMeta';
@@ -113,7 +114,9 @@ export default function ReportDialog({ lang = 'en', toolId }: { lang?: Lang; too
       const finalDiag = { ...diag, user: message ? { message } : undefined };
       const { id } = await submitReport(finalDiag, attach ? fileRef.current : null, tokenRef.current);
       setDoneId(id);
+      track('Report Submitted', { tool_id: getContext()?.toolId, attached_file: attach || undefined, had_message: !!message });
     } catch {
+      track('Report Failed', { tool_id: getContext()?.toolId });
       setError(t.failed);
     } finally { setBusy(false); }
   };

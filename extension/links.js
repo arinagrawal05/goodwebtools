@@ -7,8 +7,8 @@ const T = {
   id: { title: 'Tautan di halaman ini', from: (n, u) => `${n} tautan dari ${u}`, filter: 'Saring menurut teks atau URL…', external: 'Hanya situs lain', copy: (n) => `Salin ${n} URL`, csv: 'Unduh CSV', copied: 'Tersalin.', hText: 'Teks', hUrl: 'URL', empty: 'Tidak ada tautan di halaman ini.' },
 };
 const $ = (id) => document.getElementById(id);
-const { gwtLang } = await chrome.storage.local.get('gwtLang');
-const t = T[pickLang(gwtLang, chrome.i18n.getUILanguage())];
+const { ttLang } = await chrome.storage.local.get('ttLang');
+const t = T[pickLang(ttLang, chrome.i18n.getUILanguage())];
 const { pageLinks } = await chrome.storage.session.get('pageLinks');
 const links = pageLinks?.links || [];
 let host = '';

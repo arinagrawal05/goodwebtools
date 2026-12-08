@@ -2,7 +2,7 @@
 // reload — e.g. when a phone locks during a long transcription and the browser
 // discards the tab. Blobs can't go in localStorage, hence IndexedDB.
 
-const DB_NAME = 'gwt-voice';
+const DB_NAME = 'tt-voice';
 const STORE = 'recordings';
 const KEY = 'last';
 

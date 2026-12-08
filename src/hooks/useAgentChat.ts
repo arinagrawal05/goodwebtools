@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react';
+import { track } from '@/lib/analytics';
+import { lengthBucket } from '@/lib/analytics-utils';
 import { classifyIntent } from '@/tools/agent/intent';
 import { executorFor, AGENT_EXECUTORS } from '@/tools/agent/executors';
 import { buildSystemPrompt, parseAction, recoverContentAction, type LoopTool } from '@/tools/agent/loop.lib';
@@ -136,6 +138,7 @@ export function useAgentChat(provider: AgentProvider | null) {
     const q = text.trim();
     if (!q || !provider || busy) return;
     attachedRef.current = [...attached];
+    track('Agent Message Sent', { length_bucket: lengthBucket(q.length), attachment_count: attached.length, active_tool_id: sessionRef.current.activeToolId ?? undefined });
     push({ role: 'user', text: q + (attached.length ? ` 📎 ${attached.map(f => f.name).join(', ')}` : '') });
     sessionRef.current = recordUser(sessionRef.current, q);
     setBusy(true);

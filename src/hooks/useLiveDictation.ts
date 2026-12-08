@@ -12,14 +12,14 @@ const MAX_PENDING_SEC = 29;
 
 // Captures mic frames on the audio thread and posts copies to the main thread.
 const WORKLET = `
-class GwtCapture extends AudioWorkletProcessor {
+class TtCapture extends AudioWorkletProcessor {
   process(inputs) {
     const ch = inputs[0] && inputs[0][0];
     if (ch) this.port.postMessage(ch.slice(0));
     return true;
   }
 }
-registerProcessor('gwt-capture', GwtCapture);
+registerProcessor('tt-capture', TtCapture);
 `;
 
 /**
@@ -110,7 +110,7 @@ export function useLiveDictation() {
       const url = URL.createObjectURL(new Blob([WORKLET], { type: 'text/javascript' }));
       try { await ctx.audioWorklet.addModule(url); } finally { URL.revokeObjectURL(url); }
       const source = ctx.createMediaStreamSource(stream);
-      const node = new AudioWorkletNode(ctx, 'gwt-capture');
+      const node = new AudioWorkletNode(ctx, 'tt-capture');
       const mute = ctx.createGain();
       mute.gain.value = 0;
       source.connect(node).connect(mute).connect(ctx.destination);

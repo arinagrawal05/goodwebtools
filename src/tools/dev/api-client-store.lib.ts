@@ -1,7 +1,7 @@
 import type { RequestDef, Workspace, ResponseSnapshot, HistoryEntry } from './api-client.types';
 import { MAX_REQUEST_RESPONSES, MAX_HISTORY } from './api-client.types';
 
-export const STORAGE_KEY = 'gwt.api-client';
+export const STORAGE_KEY = 'tt.api-client';
 
 export function defaultRequestDef(): RequestDef {
   return {

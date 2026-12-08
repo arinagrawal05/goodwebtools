@@ -8,7 +8,7 @@ export interface DbDiagramDoc {
   updatedAt: number;
 }
 
-const DB_NAME = 'gwt-dbdiagram';
+const DB_NAME = 'tt-dbdiagram';
 const STORE = 'doc';
 const KEY = 'current';
 

@@ -137,12 +137,12 @@ export default function DbDiagram({ lang = 'en' }: { lang?: Lang }) {
   const positions = useRef<Record<string, { x: number; y: number }>>({});
   const loaded = useRef(false);
 
-  const setExpandedPersist = (v: boolean) => { setExpanded(v); try { localStorage.setItem('gwt-dbdiagram-expanded', v ? '1' : '0'); } catch { /* ignore */ } };
-  const setNavHiddenPersist = (v: boolean) => { setNavHidden(v); try { localStorage.setItem('gwt-dbdiagram-navhidden', v ? '1' : '0'); } catch { /* ignore */ } };
+  const setExpandedPersist = (v: boolean) => { setExpanded(v); try { localStorage.setItem('tt-dbdiagram-expanded', v ? '1' : '0'); } catch { /* ignore */ } };
+  const setNavHiddenPersist = (v: boolean) => { setNavHidden(v); try { localStorage.setItem('tt-dbdiagram-navhidden', v ? '1' : '0'); } catch { /* ignore */ } };
 
   useEffect(() => {
-    if (localStorage.getItem('gwt-dbdiagram-expanded') === '1') setExpanded(true);
-    if (localStorage.getItem('gwt-dbdiagram-navhidden') === '1') setNavHidden(true);
+    if (localStorage.getItem('tt-dbdiagram-expanded') === '1') setExpanded(true);
+    if (localStorage.getItem('tt-dbdiagram-navhidden') === '1') setNavHidden(true);
   }, []);
 
   useEffect(() => {

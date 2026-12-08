@@ -1,7 +1,7 @@
 // The last recording and full-page screenshot, kept in the extension's own
 // IndexedDB so the page that makes them and the page that shows them can share them.
 
-const DB = 'gwt-companion';
+const DB = 'tt-companion';
 const STORE = 'recordings';
 
 function open() {

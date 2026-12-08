@@ -11,7 +11,7 @@ const TR: Record<Lang, { install: string; ios: string; dismiss: string }> = {
 export default function InstallTool({ toolId, name, lang = 'en' }: { toolId: string; name: string; lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
   const { canPrompt, isIOS, isStandalone, installed, promptInstall } = useInstallPrompt();
-  const key = `gwt-install-dismissed:${toolId}`;
+  const key = `tt-install-dismissed:${toolId}`;
   const [dismissed, setDismissed] = useState(() => {
     try { return localStorage.getItem(key) === '1'; } catch { return false; }
   });

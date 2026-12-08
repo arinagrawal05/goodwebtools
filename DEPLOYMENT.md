@@ -8,7 +8,7 @@ Deploys are **push-to-deploy** via Cloudflare Workers Builds — Cloudflare watc
 the GitHub branches and builds + deploys on every push. **No GitHub Actions.**
 
 - Push to **`main`** → **production** (`thetools.site`)
-- Push to **`develop`** → **staging** (`goodwebtools-staging.workers.dev`)
+- Push to **`develop`** → **staging** (`thetools-site-staging.workers.dev`)
 
 ## Architecture
 
@@ -39,7 +39,7 @@ the GitHub branches and builds + deploys on every push. **No GitHub Actions.**
         └──────────────────────────────────────────────────────────┘
                                          ▲ read at runtime (NOT part of the git build)
         ┌──────────────────────────────────────────────────────────┐
-        │   R2 bucket "goodwebtools-models"  — uploaded ONCE, by hand │
+        │   R2 bucket "thetools-site-models"  — uploaded ONCE, by hand │
         │   /imgly /mediapipe /esrgan-slim /ort /lama /ffmpeg  (~540 MB)
         └──────────────────────────────────────────────────────────┘
 
@@ -67,11 +67,11 @@ each watching a different production branch:
 | Environment | Worker service | Branch | Deploy command | URL |
 |-------------|----------------|--------|----------------|-----|
 | Production | `goodwebtools` | `main` | `npx wrangler deploy` | `thetools.site` |
-| Staging | `goodwebtools-staging` | `develop` | `npx wrangler deploy --env staging` | `goodwebtools-staging.workers.dev` |
+| Staging | `thetools-site-staging` | `develop` | `npx wrangler deploy --env staging` | `thetools-site-staging.workers.dev` |
 
 The `staging` environment is defined in [`wrangler.jsonc`](./wrangler.jsonc)
 (`env.staging`). Each environment has its **own** R2 bucket
-(`goodwebtools-models` / `goodwebtools-models-staging`).
+(`thetools-site-models` / `thetools-site-models-staging`).
 
 ```
 git push origin main     ─▶ Workers Builds ─▶ wrangler deploy               ─▶ production
@@ -86,8 +86,8 @@ You need a Cloudflare account and the Wrangler CLI (pinned as a devDependency).
 
 ```bash
 npx wrangler login
-npx wrangler r2 bucket create goodwebtools-models           # production models
-npx wrangler r2 bucket create goodwebtools-models-staging   # staging models
+npx wrangler r2 bucket create thetools-site-models           # production models
+npx wrangler r2 bucket create thetools-site-models-staging   # staging models
 ```
 
 ### 2. Upload the ML model assets to R2
@@ -132,7 +132,7 @@ repository**, create **two** Workers from the same repo:
 
 | | Production | Staging |
 |--|-----------|---------|
-| **Worker name** | `goodwebtools` | `goodwebtools-staging` |
+| **Worker name** | `goodwebtools` | `thetools-site-staging` |
 | **Production branch** | `main` | `develop` |
 | **Build command** | `npm run build` | `npm run build` |
 | **Deploy command** | `npx wrangler deploy` | `npx wrangler deploy --env staging` |
@@ -208,7 +208,7 @@ Or push a revert commit to the branch to redeploy the previous state.
 ```bash
 # Production indexable, staging not:
 curl -s https://thetools.site/ | grep -o '<meta name="robots"[^>]*>'            # → index, follow
-curl -s https://goodwebtools-staging.workers.dev/ | grep -o '<meta name="robots"[^>]*>'  # → noindex, nofollow
+curl -s https://thetools-site-staging.workers.dev/ | grep -o '<meta name="robots"[^>]*>'  # → noindex, nofollow
 
 # Models serve from R2 (200):
 curl -sI https://thetools.site/models/lama/lama_fp32.onnx | head -1             # → HTTP/2 200
@@ -259,3 +259,15 @@ thetools.site is self-hostable on Cloudflare Workers. To run your own copy:
 7. **Connect Workers Builds** to your fork (production branch `main`) and push.
 
 Nothing sends data anywhere except your own Cloudflare account.
+
+## Mixpanel analytics
+
+Product analytics (page views, source/attribution, tool usage, extension traffic) go to a
+Mixpanel project. Set **`SITE_MIXPANEL_TOKEN`** (Mixpanel → Project Settings → Project Token) as a
+**build** variable on the production Worker, next to `SITE_GA_ID`. Non-`main` builds get no token, so
+staging/forks/localhost never report. Events are sent only after the visitor accepts the cookie
+banner and only from production hosts (`GA_ALLOWED_HOSTS` in `src/config.ts`) or the desktop app.
+For an EU-residency project also set `PUBLIC_MIXPANEL_API_HOST=https://api-eu.mixpanel.com`.
+Locally, `PUBLIC_MIXPANEL_DEBUG=1 npm run dev` logs every event to the console without sending.
+
+The event catalogue and property reference live in `docs/analytics.md`.

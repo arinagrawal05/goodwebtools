@@ -11,9 +11,9 @@ import {
 import { split, combine } from './shamir.lib';
 
 export const VAULT_EXT = 'gwtvault';
-const APP = 'gwt-legacy';
+const APP = 'tt-legacy';
 const VERSION = 1;
-const SHARE_PREFIX = 'gwt-wasiat.v1.';
+const SHARE_PREFIX = 'tt-wasiat.v1.';
 
 export interface Account {
   service: string;

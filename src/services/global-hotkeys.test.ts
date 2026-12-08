@@ -202,7 +202,7 @@ describe('continueScreenshotWorkflow', () => {
     const { continueScreenshotWorkflow } = await import('./global-hotkeys');
     await continueScreenshotWorkflow(1);
 
-    expect(localStorageMock.getItem('gwt-global-screenshot')).toContain('data:');
+    expect(localStorageMock.getItem('tt-global-screenshot')).toContain('data:');
   });
 
   it('shows main window after successful capture', async () => {
@@ -268,8 +268,8 @@ describe('handleGlobalScreenshot (single display)', () => {
     const callback = mockHotkeyRegister.mock.calls[0][1];
     await callback();
 
-    expect(localStorageMock.getItem('gwt-global-screenshot')).toContain('data:');
-    expect(localStorageMock.getItem('gwt-global-screenshot-timestamp')).toBeTruthy();
+    expect(localStorageMock.getItem('tt-global-screenshot')).toContain('data:');
+    expect(localStorageMock.getItem('tt-global-screenshot-timestamp')).toBeTruthy();
   });
 });
 
@@ -297,7 +297,7 @@ describe('handleGlobalScreenshot (multi-display)', () => {
     const callback = mockHotkeyRegister.mock.calls[0][1];
     await callback();
 
-    const stored = localStorageMock.getItem('gwt-screen-thumbnails');
+    const stored = localStorageMock.getItem('tt-screen-thumbnails');
     expect(stored).toBeTruthy();
     const parsed = JSON.parse(stored!);
     expect(parsed).toHaveLength(2);

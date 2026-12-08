@@ -7,7 +7,7 @@ import { countText } from '@/tools/dev/text.lib';
 import { downloadService } from '@/services/download';
 import type { Lang } from '@/i18n/config';
 
-const KEY = 'gwt-notepad';
+const KEY = 'tt-notepad';
 
 const TR: Record<Lang, { intro: string; placeholder: string; saved: string; saving: string; words: string; chars: string; download: string; clear: string; confirmClear: string }> = {
   en: {

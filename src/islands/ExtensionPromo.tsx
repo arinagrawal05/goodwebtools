@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Puzzle, X, ExternalLink } from 'lucide-react';
 import { CHROME_EXTENSION_URL } from '@/config';
 import { detectCompanion } from '@/services/companion';
+import { track } from '@/lib/analytics';
 import { localizePath, type Lang } from '@/i18n/config';
 import { canInstallExtension, isSnoozed, promoAngle, PROMO_DISMISS_KEY, type PromoAngle } from '@/lib/extension-promo';
 
@@ -55,7 +56,10 @@ export default function ExtensionPromo({ lang = 'en', variant = 'tool', toolId, 
       try { dismissedAt = Number(localStorage.getItem(PROMO_DISMISS_KEY)) || null; } catch { /* storage blocked */ }
       if (isSnoozed(dismissedAt)) return;
       if (await detectCompanion(800)) return; // already installed
-      if (!cancelled) setShow(true);
+      if (!cancelled) {
+        setShow(true);
+        track('Extension Promo Shown', { variant, angle: variant === 'home' ? 'general' : promoAngle(category, toolId), promo_tool_id: toolId });
+      }
     })();
     return () => { cancelled = true; };
   }, []);
@@ -63,6 +67,7 @@ export default function ExtensionPromo({ lang = 'en', variant = 'tool', toolId, 
   if (!show) return null;
 
   const dismiss = () => {
+    track('Extension Promo Dismissed', { variant, promo_tool_id: toolId });
     setShow(false);
     try { localStorage.setItem(PROMO_DISMISS_KEY, String(Date.now())); } catch { /* storage blocked */ }
   };

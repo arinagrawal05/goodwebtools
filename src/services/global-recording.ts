@@ -9,7 +9,7 @@ import { captureService } from './capture';
 import type { RecordingHandle, Rectangle, DisplayInfo } from './capture';
 import { isTauri } from './platform';
 
-const SETTINGS_KEY = 'gwt-recorder-settings';
+const SETTINGS_KEY = 'tt-recorder-settings';
 const RECORDER_ROUTE = '/tools/screen-recorder';
 
 export interface RecorderSettings {
@@ -64,7 +64,7 @@ export function getRecordingStartedAt(): number | null {
 function emitState(): void {
   if (typeof window === 'undefined') return;
   window.dispatchEvent(
-    new CustomEvent('gwt:recording-state', { detail: { recording: isRecording() } }),
+    new CustomEvent('tt:recording-state', { detail: { recording: isRecording() } }),
   );
 }
 
@@ -197,7 +197,7 @@ export async function stopManaged(): Promise<Blob | null> {
       ? await import('@/tools/media/recording-finish.lib').then(m => m.finishRecording(raw)).catch(() => raw)
       : raw;
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('gwt:recording-result', { detail: { blob } }));
+      window.dispatchEvent(new CustomEvent('tt:recording-result', { detail: { blob } }));
     }
     return blob;
   } catch (e) {
@@ -242,7 +242,7 @@ async function showScreenPicker(displays: DisplayInfo[]): Promise<void> {
     }),
   );
   try {
-    localStorage.setItem('gwt-screen-thumbnails', JSON.stringify(thumbnails.filter(Boolean)));
+    localStorage.setItem('tt-screen-thumbnails', JSON.stringify(thumbnails.filter(Boolean)));
   } catch {
     /* ignore quota */
   }
@@ -290,7 +290,7 @@ export async function toggleGlobalRecording(): Promise<void> {
     const onRecorderPage =
       typeof window !== 'undefined' && window.location.pathname.startsWith(RECORDER_ROUTE);
     if (onRecorderPage) {
-      // The mounted component already received `gwt:recording-result`.
+      // The mounted component already received `tt:recording-result`.
       return;
     }
     // No recorder UI here — hand the file straight to the user.

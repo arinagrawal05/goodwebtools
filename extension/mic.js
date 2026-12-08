@@ -7,8 +7,8 @@ const T = {
   id: { title: 'Mikrofon untuk rekaman', text: 'Izinkan mikrofon agar rekaman Anda bisa menyertakan suara Anda. Hanya dipakai saat merekam, dan tidak ada yang diunggah.', grant: 'Izinkan mikrofon', ok: 'Mikrofon diizinkan — Anda bisa menutup tab ini.', no: 'Mikrofon diblokir. Anda bisa mengizinkannya nanti dari pengaturan situs ekstensi ini.' },
 };
 const $ = (id) => document.getElementById(id);
-const { gwtLang } = await chrome.storage.local.get('gwtLang');
-const t = T[pickLang(gwtLang, chrome.i18n.getUILanguage())];
+const { ttLang } = await chrome.storage.local.get('ttLang');
+const t = T[pickLang(ttLang, chrome.i18n.getUILanguage())];
 $('title').textContent = t.title;
 $('text').textContent = t.text;
 $('grant').textContent = t.grant;

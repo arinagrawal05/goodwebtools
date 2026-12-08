@@ -132,15 +132,15 @@ export default function Whiteboard({ lang = 'en' }: { lang?: Lang }) {
   // Remember whether the board was expanded / navbar hidden, so they persist.
   const setExpandedPersist = (v: boolean) => {
     setExpanded(v);
-    try { localStorage.setItem('gwt-whiteboard-expanded', v ? '1' : '0'); } catch { /* ignore */ }
+    try { localStorage.setItem('tt-whiteboard-expanded', v ? '1' : '0'); } catch { /* ignore */ }
   };
   const setNavHiddenPersist = (v: boolean) => {
     setNavHidden(v);
-    try { localStorage.setItem('gwt-whiteboard-navhidden', v ? '1' : '0'); } catch { /* ignore */ }
+    try { localStorage.setItem('tt-whiteboard-navhidden', v ? '1' : '0'); } catch { /* ignore */ }
   };
   useEffect(() => {
-    if (localStorage.getItem('gwt-whiteboard-expanded') === '1') setExpanded(true);
-    if (localStorage.getItem('gwt-whiteboard-navhidden') === '1') setNavHidden(true);
+    if (localStorage.getItem('tt-whiteboard-expanded') === '1') setExpanded(true);
+    if (localStorage.getItem('tt-whiteboard-navhidden') === '1') setNavHidden(true);
   }, []);
 
   // Restore the last scene (client-only). Excalidraw accepts a Promise for

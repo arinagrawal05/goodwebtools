@@ -1965,7 +1965,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "goodwebtools"
+name = "thetools-site"
 version = "1.0.0-beta.7"
 dependencies = [
  "chrono",

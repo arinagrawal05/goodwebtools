@@ -7,9 +7,9 @@ async function fakeExtension(page: Page, payloads: Record<string, unknown>) {
   await page.addInitScript((data: Record<string, unknown>) => {
     window.addEventListener('message', e => {
       const d = e.data;
-      if (e.source !== window || !d || d.source !== 'gwt-page' || d.type !== 'handoff-get') return;
+      if (e.source !== window || !d || d.source !== 'tt-page' || d.type !== 'handoff-get') return;
       const payload = data[d.handoffId];
-      window.postMessage({ source: 'gwt-ext', type: 'handoff-result', id: d.id, ok: !!payload, payload }, window.location.origin);
+      window.postMessage({ source: 'tt-ext', type: 'handoff-result', id: d.id, ok: !!payload, payload }, window.location.origin);
     });
   }, payloads);
 }
@@ -25,7 +25,7 @@ function tinyPng(): string {
 
 test('an image handed over by the extension loads into Image Compress', async ({ page }) => {
   await fakeExtension(page, { 'img-0001-abcd': { kind: 'file', name: 'from-web.png', type: 'image/png', base64: tinyPng() } });
-  await page.goto('/tools/image-compress#gwt-handoff=img-0001-abcd');
+  await page.goto('/tools/image-compress#tt-handoff=img-0001-abcd');
   await expect(page.getByText('from-web.png')).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole('button', { name: 'Compress', exact: true })).toBeEnabled();
   // The single-use id is removed from the address bar.
@@ -34,13 +34,13 @@ test('an image handed over by the extension loads into Image Compress', async ({
 
 test('selected text handed over by the extension opens in the JSON Viewer', async ({ page }) => {
   await fakeExtension(page, { 'txt-0002-abcd': { kind: 'text', text: '{"from":"selection","n":[1,2]}' } });
-  await page.goto('/tools/json-viewer#gwt-handoff=txt-0002-abcd');
+  await page.goto('/tools/json-viewer#tt-handoff=txt-0002-abcd');
   await expect(page.locator("[data-path='$.from']")).toContainText('"selection"', { timeout: 30_000 });
 });
 
 test('an unknown or expired handoff leaves the tool as normal', async ({ page }) => {
   await fakeExtension(page, {});
-  await page.goto('/tools/json-viewer#gwt-handoff=gone-0003-abcd');
+  await page.goto('/tools/json-viewer#tt-handoff=gone-0003-abcd');
   await page.waitForFunction(() => { const el = document.querySelector('textarea'); return !!el && Object.keys(el).some(k => k.startsWith('__react')); });
   await expect(page.locator('textarea')).toHaveValue('');
   expect(new URL(page.url()).hash).toBe('');

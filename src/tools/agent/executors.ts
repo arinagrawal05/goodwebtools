@@ -1,6 +1,6 @@
 /**
  * Executor registry for the model-backed agent (Sub-project B). Each entry maps
- * a GWT tool to a headless `execute()` that wraps the tool's existing (tested)
+ * a thetools.site tool to a headless `execute()` that wraps the tool's existing (tested)
  * pure lib, plus a `match()` used to scope which tools the model may call for a
  * request — so a tiny model can't mis-pick. Tools without an executor are
  * "open-mode" (the agent opens their page pre-filled instead).

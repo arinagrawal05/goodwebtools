@@ -34,14 +34,14 @@ If you ever need to regenerate it:
 
 ```bash
 # Generate a Tauri updater keypair (empty password → set the CI secret to "")
-npm run tauri -- signer generate --password "" -w ~/.tauri/gwt-updater.key --force
+npm run tauri -- signer generate --password "" -w ~/.tauri/tt-updater.key --force
 
 # Files produced:
-#   ~/.tauri/gwt-updater.key      → the PRIVATE key (goes in TAURI_SIGNING_PRIVATE_KEY)
-#   ~/.tauri/gwt-updater.key.pub  → the PUBLIC key
+#   ~/.tauri/tt-updater.key      → the PRIVATE key (goes in TAURI_SIGNING_PRIVATE_KEY)
+#   ~/.tauri/tt-updater.key.pub  → the PUBLIC key
 
 # Put the .pub file's contents into tauri.conf.json → plugins.updater.pubkey:
-cat ~/.tauri/gwt-updater.key.pub
+cat ~/.tauri/tt-updater.key.pub
 ```
 
 ### Adding the private key to GitHub Actions
@@ -52,7 +52,7 @@ platform artifact. Store it as a GitHub Actions secret:
 1. The private key is just the contents of the generated key file:
 
    ```bash
-   gh secret set TAURI_SIGNING_PRIVATE_KEY --repo <owner>/<repo> < ~/.tauri/gwt-updater.key
+   gh secret set TAURI_SIGNING_PRIVATE_KEY --repo <owner>/<repo> < ~/.tauri/tt-updater.key
    printf '' | gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD --repo <owner>/<repo>
    ```
 
@@ -60,7 +60,7 @@ platform artifact. Store it as a GitHub Actions secret:
 
    | Secret name                        | Value                                      |
    |------------------------------------|--------------------------------------------|
-   | `TAURI_SIGNING_PRIVATE_KEY`        | Full contents of `~/.tauri/gwt-updater.key`|
+   | `TAURI_SIGNING_PRIVATE_KEY`        | Full contents of `~/.tauri/tt-updater.key`|
    | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Empty (the key was generated without one)|
 
 2. The `release.yml` workflow already reads these via:
@@ -80,7 +80,7 @@ usable release; the **Apple** secrets are optional but recommended for macOS
 
 | Secret | Required | Purpose | How to obtain |
 |--------|----------|---------|---------------|
-| `TAURI_SIGNING_PRIVATE_KEY` | **Yes** | Signs each artifact so the auto-updater can verify it | `openssl pkey -in ~/.tauri/goodwebtools_priv.pem -traditional \| openssl base64 -A` |
+| `TAURI_SIGNING_PRIVATE_KEY` | **Yes** | Signs each artifact so the auto-updater can verify it | `openssl pkey -in ~/.tauri/thetools-site_priv.pem -traditional \| openssl base64 -A` |
 | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | **Yes** (may be empty) | Password for the signing key | Empty string if the key has no password |
 | `APPLE_CERTIFICATE` | macOS only | Base64 of the Developer ID Application `.p12` | `base64 -i cert.p12 \| pbcopy` |
 | `APPLE_CERTIFICATE_PASSWORD` | macOS only | Password for the `.p12` | Set when exporting the cert |
@@ -102,7 +102,7 @@ Release should contain per-platform installers **and** a `latest.json` (the
 updater manifest, signed with `TAURI_SIGNING_PRIVATE_KEY`). If `latest.json` is
 missing, the signing secrets weren't set.
 
-> **Keep the private key safe.** Never commit `~/.tauri/goodwebtools_priv.pem`
+> **Keep the private key safe.** Never commit `~/.tauri/thetools-site_priv.pem`
 > to the repository. It is already covered by `.gitignore` via `src-tauri/bin/`
 > exclusion, but store an offline backup in a password manager.
 
@@ -200,7 +200,7 @@ npm run tauri:build
 To sign manually, set the env vars before building:
 
 ```bash
-export TAURI_SIGNING_PRIVATE_KEY="$(openssl pkey -in ~/.tauri/goodwebtools_priv.pem -traditional | openssl base64 -A)"
+export TAURI_SIGNING_PRIVATE_KEY="$(openssl pkey -in ~/.tauri/thetools-site_priv.pem -traditional | openssl base64 -A)"
 export TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
 npm run tauri:build
 ```

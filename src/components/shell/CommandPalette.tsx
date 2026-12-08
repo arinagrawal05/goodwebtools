@@ -7,6 +7,8 @@ import { isTauri } from '@/services/platform';
 import { localizePath, type Lang } from '@/i18n/config';
 import { useLang } from '@/i18n/shared';
 import { routeQuery, prefillUrl } from '@/tools/agent/router.lib';
+import { track } from '@/lib/analytics';
+import { sanitizeLabel } from '@/lib/analytics-utils';
 
 const AGENT_COPY: Record<Lang, { heading: string; open: (name: string) => string; placeholder: string }> = {
   en: { heading: 'Agent suggestion', open: (n) => `Open ${n}`, placeholder: 'Ask the agent — e.g. compress my video to 8 MB…' },
@@ -38,23 +40,42 @@ export function CommandPalette() {
     const down = (e: KeyboardEvent) => {
       if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        setOpen(prev => !prev);
+        setOpen(prev => { if (!prev) track('Search Opened', { method: 'hotkey' }); return !prev; });
       }
     };
-    // Let any element open search by clicking (dispatch 'gwt:open-search'),
+    // Let any element open search by clicking (dispatch 'tt:open-search'),
     // so it works without a keyboard.
-    const openSearch = () => { setAgentMode(false); setOpen(true); };
-    const openAgent = () => { setAgentMode(true); setOpen(true); };
+    const openSearch = () => { setAgentMode(false); setOpen(true); track('Search Opened', { method: 'click', mode: 'search' }); };
+    const openAgent = () => { setAgentMode(true); setOpen(true); track('Search Opened', { method: 'click', mode: 'agent' }); };
     setIsDesktop(isTauri());
     document.addEventListener('keydown', down);
-    window.addEventListener('gwt:open-search', openSearch);
-    window.addEventListener('gwt:open-agent', openAgent);
+    window.addEventListener('tt:open-search', openSearch);
+    window.addEventListener('tt:open-agent', openAgent);
     return () => {
       document.removeEventListener('keydown', down);
-      window.removeEventListener('gwt:open-search', openSearch);
-      window.removeEventListener('gwt:open-agent', openAgent);
+      window.removeEventListener('tt:open-search', openSearch);
+      window.removeEventListener('tt:open-agent', openAgent);
     };
   }, []);
+
+  // Debounced: what people search for (tool-name queries only) and whether it found anything.
+  useEffect(() => {
+    const q = search.trim();
+    if (!open || q.length < 2) return;
+    const timer = window.setTimeout(() => {
+      track('Search Performed', {
+        mode: agentMode ? 'agent' : 'search',
+        query_length: q.length,
+        // Free-form agent requests may contain personal text, so only tool searches record the words.
+        query: agentMode || q.split(/\s+/).length > 1 && agent ? undefined : sanitizeLabel(q.toLowerCase()),
+        results_count: results.length,
+        had_results: results.length > 0,
+        agent_suggested_tool_id: agent?.id,
+      });
+    }, 900);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search, open]);
 
   useEffect(() => {
     if (open) {
@@ -94,7 +115,7 @@ export function CommandPalette() {
               >
                 <Command.Item
                   value={`__agent__ ${search}`}
-                  onSelect={() => { window.location.href = agentHref; }}
+                  onSelect={() => { track('Agent Suggestion Selected', { tool_id: agent.id, query_length: search.trim().length }); window.location.href = agentHref; }}
                   className="flex cursor-pointer items-center gap-3 border-2 border-transparent px-3 py-2 data-[selected=true]:border-border data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground"
                 >
                   <span className="text-lg" aria-hidden="true">→</span>
@@ -122,6 +143,15 @@ export function CommandPalette() {
                       // Keep both names searchable so Bahasa users can type either.
                       value={`${label.name} ${tool.name}`}
                       onSelect={() => {
+                        track('Search Result Selected', {
+                          tool_id: tool.id,
+                          tool_category: tool.category,
+                          mode: agentMode ? 'agent' : 'search',
+                          query_length: search.trim().length,
+                          query: agentMode ? undefined : sanitizeLabel(search.trim().toLowerCase()),
+                          results_count: results.length,
+                        });
+                        try { sessionStorage.setItem('tt-last-click', JSON.stringify({ loc: 'search_palette', ts: Date.now(), to: tool.id })); } catch { /* ignore */ }
                         window.location.href = localizePath(tool.route, lang);
                       }}
                       className="flex cursor-pointer items-center gap-3 border-2 border-transparent px-3 py-2 data-[selected=true]:border-border data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground"

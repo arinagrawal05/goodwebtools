@@ -27,7 +27,7 @@ const TR: Record<Lang, Record<string, string>> = {
   },
 };
 
-const RESUME_PREFIX = 'gwt-music-pos:';
+const RESUME_PREFIX = 'tt-music-pos:';
 
 export default function MusicPlayer({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;

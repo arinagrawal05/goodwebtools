@@ -9,8 +9,8 @@ const T = {
   id: { title: 'Tangkapan layar satu halaman penuh', download: 'Unduh PNG', copy: 'Salin gambar', copied: 'Tersalin ke clipboard — tempel di mana saja.', copyFailed: 'Gambar ini tidak bisa disalin (mungkin terlalu besar) — unduh saja.', annotate: 'Anotasi', compress: 'Kompres', pdf: 'Simpan sebagai PDF', none: 'Tangkapan layar tidak ditemukan.', cut: 'Halaman sangat panjang — tangkapan layar berhenti di batas ukuran gambar browser.', big: 'Tangkapan layar ini besar — unduh dulu, lalu buka di tool-nya.', local: 'Hanya tersimpan di perangkat ini; tidak ada yang diunggah.' },
 };
 const $ = (id) => document.getElementById(id);
-const { gwtLang } = await chrome.storage.local.get('gwtLang');
-const t = T[pickLang(gwtLang, chrome.i18n.getUILanguage())];
+const { ttLang } = await chrome.storage.local.get('ttLang');
+const t = T[pickLang(ttLang, chrome.i18n.getUILanguage())];
 for (const k of ['title', 'download', 'copy', 'annotate', 'compress', 'pdf']) $(k).textContent = t[k];
 
 const shot = await loadShot().catch(() => null);

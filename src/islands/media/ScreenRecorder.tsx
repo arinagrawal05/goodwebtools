@@ -203,8 +203,8 @@ export default function ScreenRecorder({ lang = 'en' }: { lang?: Lang }) {
         return URL.createObjectURL(blob);
       });
     };
-    window.addEventListener('gwt:recording-state', onState);
-    window.addEventListener('gwt:recording-result', onResult);
+    window.addEventListener('tt:recording-state', onState);
+    window.addEventListener('tt:recording-result', onResult);
     // Reflect any recording already in progress (e.g. started via hotkey before
     // this page mounted) — and resume the ticking timer from its real start.
     if (isRecordingGlobal()) {
@@ -212,8 +212,8 @@ export default function ScreenRecorder({ lang = 'en' }: { lang?: Lang }) {
       startTimer();
     }
     return () => {
-      window.removeEventListener('gwt:recording-state', onState);
-      window.removeEventListener('gwt:recording-result', onResult);
+      window.removeEventListener('tt:recording-state', onState);
+      window.removeEventListener('tt:recording-result', onResult);
     };
   }, []);
 
@@ -248,7 +248,7 @@ export default function ScreenRecorder({ lang = 'en' }: { lang?: Lang }) {
 
       // The global recording manager owns state, the window (minimize/restore),
       // and the produced blob — recording state and the result come back to this
-      // component via the gwt:recording-* events wired above.
+      // component via the tt:recording-* events wired above.
       await startManaged({
         format: selectedFormat as 'webm' | 'mp4',
         fps,
@@ -269,7 +269,7 @@ export default function ScreenRecorder({ lang = 'en' }: { lang?: Lang }) {
     if (!isRecordingGlobal()) return;
     setStopping(true);
     try {
-      // Result + recording=false arrive via the gwt:recording-* events.
+      // Result + recording=false arrive via the tt:recording-* events.
       await stopManaged();
     } catch (e) {
       const message = e instanceof Error ? e.message : t.errStopFailed;

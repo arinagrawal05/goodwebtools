@@ -59,7 +59,7 @@ export function parseWebMenuId(menuItemId) {
 }
 
 /** Submenu ids: one "Do it here" and one "Open in tool" per (file kind, context). */
-export const groupId = (kind, type, ctx) => `gwt-${ctx}-${type}-${kind}`;
+export const groupId = (kind, type, ctx) => `tt-${ctx}-${type}-${kind}`;
 
 /** Where a file kind's menus show, with the URL patterns that restrict them. */
 export function typeSurfaces(type) {

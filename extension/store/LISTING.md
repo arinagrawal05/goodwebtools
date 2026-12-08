@@ -3,7 +3,7 @@
 Everything to paste into the Chrome Web Store developer dashboard
 (<https://chrome.google.com/webstore/devconsole>). Package:
 `npm run build && node scripts/pack-extension.mjs` →
-`dist-extension/goodwebtools-companion-<version>.zip`.
+`dist-extension/thetools-site-companion-<version>.zip`.
 
 Images in this folder: `screenshots/01…05-*.png` (1280×800) and
 `promo-440x280.png` (small promo tile). Store icon: `../icons/icon128.png`.

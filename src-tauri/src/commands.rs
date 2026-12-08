@@ -833,7 +833,7 @@ pub async fn check_permissions() -> Result<PermissionStatus, String> {
     let ffmpeg_available = crate::ffmpeg::is_available();
 
     // first_run: true if we've never completed the wizard
-    let first_run = !std::env::var("GWT_FIRST_RUN_DONE")
+    let first_run = !std::env::var("TT_FIRST_RUN_DONE")
         .map(|v| v == "1")
         .unwrap_or(false);
 
@@ -849,7 +849,7 @@ pub async fn check_permissions() -> Result<PermissionStatus, String> {
 pub async fn mark_first_run_complete() -> Result<(), String> {
     // In production this would persist to app config/store.
     // For now set an env var for the current process lifetime.
-    std::env::set_var("GWT_FIRST_RUN_DONE", "1");
+    std::env::set_var("TT_FIRST_RUN_DONE", "1");
     Ok(())
 }
 

@@ -8,7 +8,7 @@
  * than opening it straight from the popup.
  */
 export function colorPickerOverlay(t) {
-  const ID = 'gwt-color-picker';
+  const ID = 'tt-color-picker';
   document.getElementById(ID)?.remove();
   const host = document.createElement('div');
   host.id = ID;
@@ -128,8 +128,8 @@ export function scrollForCapture(y, hideFixed) {
   if (hideFixed) {
     for (const el of document.querySelectorAll('body *')) {
       const pos = getComputedStyle(el).position;
-      if ((pos === 'fixed' || pos === 'sticky') && !el.hasAttribute('data-gwt-hidden')) {
-        el.setAttribute('data-gwt-hidden', el.style.visibility || '');
+      if ((pos === 'fixed' || pos === 'sticky') && !el.hasAttribute('data-tt-hidden')) {
+        el.setAttribute('data-tt-hidden', el.style.visibility || '');
         el.style.visibility = 'hidden';
       }
     }
@@ -139,9 +139,9 @@ export function scrollForCapture(y, hideFixed) {
 
 /** Undo scrollForCapture: show hidden elements again and scroll back. */
 export function restoreAfterCapture(x, y) {
-  for (const el of document.querySelectorAll('[data-gwt-hidden]')) {
-    el.style.visibility = el.getAttribute('data-gwt-hidden');
-    el.removeAttribute('data-gwt-hidden');
+  for (const el of document.querySelectorAll('[data-tt-hidden]')) {
+    el.style.visibility = el.getAttribute('data-tt-hidden');
+    el.removeAttribute('data-tt-hidden');
   }
   window.scrollTo(x, y);
   return true;

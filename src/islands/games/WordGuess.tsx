@@ -56,14 +56,14 @@ const KEY_STYLE: Record<LetterState, string> = {
 };
 
 const KEYFRAMES = `
-@keyframes gwtwg-shake { 0%,100% { translate: 0; } 20% { translate: -4px 0; } 40% { translate: 4px 0; } 60% { translate: -3px 0; } 80% { translate: 3px 0; } }
-@keyframes gwtwg-pop { 0% { scale: 1; } 60% { scale: 1.12; } 100% { scale: 1; } }
-@keyframes gwtwg-flip { 0% { transform: rotateX(0); } 49% { transform: rotateX(90deg); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
-.gwtwg-shake { animation: gwtwg-shake 300ms ease-in-out; }
-.gwtwg-pop { animation: gwtwg-pop 140ms ease-out; }
-.gwtwg-flip { animation: gwtwg-flip 500ms ease; }
+@keyframes ttwg-shake { 0%,100% { translate: 0; } 20% { translate: -4px 0; } 40% { translate: 4px 0; } 60% { translate: -3px 0; } 80% { translate: 3px 0; } }
+@keyframes ttwg-pop { 0% { scale: 1; } 60% { scale: 1.12; } 100% { scale: 1; } }
+@keyframes ttwg-flip { 0% { transform: rotateX(0); } 49% { transform: rotateX(90deg); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+.ttwg-shake { animation: ttwg-shake 300ms ease-in-out; }
+.ttwg-pop { animation: ttwg-pop 140ms ease-out; }
+.ttwg-flip { animation: ttwg-flip 500ms ease; }
 @media (prefers-reduced-motion: reduce) {
-  .gwtwg-shake, .gwtwg-pop, .gwtwg-flip { animation: none; }
+  .ttwg-shake, .ttwg-pop, .ttwg-flip { animation: none; }
 }
 `;
 
@@ -79,8 +79,8 @@ interface PracticeState {
   status: 'playing' | 'won' | 'lost';
 }
 
-const statsKey = (lang: Lang) => `gwt-wordguess-stats-${lang}-v1`;
-const stateKey = (lang: Lang) => `gwt-wordguess-state-${lang}-v1`;
+const statsKey = (lang: Lang) => `tt-wordguess-stats-${lang}-v1`;
+const stateKey = (lang: Lang) => `tt-wordguess-state-${lang}-v1`;
 
 function fmtCountdown(ms: number): string {
   if (ms < 0) ms = 0;
@@ -253,9 +253,9 @@ export default function WordGuess({ lang = 'en' }: { lang?: Lang }) {
           {Array.from({ length: ROWS }, (_, r) => {
             const word = guesses[r] ?? (r === guesses.length ? draft.padEnd(5) : '     ');
             const revealed = r < guesses.length;
-            const flipClass = revealed && r === revealRow ? 'gwtwg-flip' : '';
+            const flipClass = revealed && r === revealRow ? 'ttwg-flip' : '';
             return (
-              <div key={r} className={`grid grid-cols-5 gap-1.5 ${shake && r === guesses.length ? 'gwtwg-shake' : ''}`}>
+              <div key={r} className={`grid grid-cols-5 gap-1.5 ${shake && r === guesses.length ? 'ttwg-shake' : ''}`}>
                 {Array.from({ length: 5 }, (_, c) => {
                   const ch = word[c];
                   const st: LetterState | 'empty' | 'pending' = revealed
@@ -264,7 +264,7 @@ export default function WordGuess({ lang = 'en' }: { lang?: Lang }) {
                   return (
                     <div
                       key={c}
-                      className={`flex aspect-square items-center justify-center border-2 text-2xl font-extrabold uppercase ${TILE_STYLE[st]} ${flipClass} ${!revealed && ch !== ' ' && c === draft.length - 1 ? 'gwtwg-pop' : ''}`}
+                      className={`flex aspect-square items-center justify-center border-2 text-2xl font-extrabold uppercase ${TILE_STYLE[st]} ${flipClass} ${!revealed && ch !== ' ' && c === draft.length - 1 ? 'ttwg-pop' : ''}`}
                       style={revealed ? { animationDelay: `${c * 90}ms` } : undefined}
                     >
                       {ch === ' ' ? '' : ch}

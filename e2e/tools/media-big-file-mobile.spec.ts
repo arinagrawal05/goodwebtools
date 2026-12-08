@@ -10,7 +10,7 @@ test.use({ userAgent: 'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537
 
 test('a big file the fast engine can’t read is explained, not sent to compatibility mode', async ({ page }) => {
   test.setTimeout(120_000);
-  const big = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'gwt-big-')), 'phone-video.mp4');
+  const big = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tt-big-')), 'phone-video.mp4');
   const fd = fs.openSync(big, 'w');
   fs.ftruncateSync(fd, 320 * 1024 * 1024); // 320 MB of zeros: not a real video, too big for compatibility mode
   fs.closeSync(fd);

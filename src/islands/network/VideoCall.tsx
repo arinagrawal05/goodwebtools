@@ -14,8 +14,8 @@ import type { Lang } from '@/i18n/config';
 type Signaling = 'auto' | 'manual';
 type ManualRole = 'call' | 'answer';
 
-const ICE_KEY = 'gwt.webrtc.ice';
-const SIGNALING_KEY = 'gwt.webrtc.signaling';
+const ICE_KEY = 'tt.webrtc.ice';
+const SIGNALING_KEY = 'tt.webrtc.signaling';
 const ROUTE = '/tools/video-call';
 
 const TR: Record<Lang, {

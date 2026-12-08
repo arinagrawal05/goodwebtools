@@ -7,7 +7,7 @@ export interface ScratchFile {
   content: string;
 }
 
-const DB_NAME = 'gwt-scratchpad';
+const DB_NAME = 'tt-scratchpad';
 const STORE = 'files';
 
 let dbPromise: Promise<IDBPDatabase> | null = null;

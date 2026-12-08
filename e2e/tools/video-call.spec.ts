@@ -10,7 +10,7 @@ test.use({
 
 async function openPeer(browser: Browser): Promise<Page> {
   const ctx = await browser.newContext({ permissions: ['camera', 'microphone'] });
-  await ctx.addInitScript(() => localStorage.setItem('gwt.webrtc.signaling', 'manual'));
+  await ctx.addInitScript(() => localStorage.setItem('tt.webrtc.signaling', 'manual'));
   const page = await ctx.newPage();
   await page.goto('/tools/video-call');
   await page.waitForFunction(

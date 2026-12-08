@@ -17,9 +17,9 @@ test('shows the install button when a beforeinstallprompt is available', async (
   const install = page.getByRole('button', { name: 'Install this tool' });
   await expect(async () => {
     await page.evaluate(() => {
-      const w = window as unknown as { __gwtInstall: { evt: unknown } };
-      w.__gwtInstall = { evt: { prompt: async () => {}, userChoice: Promise.resolve({ outcome: 'dismissed' }) } };
-      window.dispatchEvent(new Event('gwt-installable'));
+      const w = window as unknown as { __ttInstall: { evt: unknown } };
+      w.__ttInstall = { evt: { prompt: async () => {}, userChoice: Promise.resolve({ outcome: 'dismissed' }) } };
+      window.dispatchEvent(new Event('tt-installable'));
     });
     await expect(install).toBeVisible({ timeout: 2000 });
   }).toPass({ timeout: 30_000 });

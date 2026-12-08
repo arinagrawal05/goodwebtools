@@ -256,7 +256,7 @@ export default function ImageMerge({ lang = 'en' }: { lang?: Lang }) {
                     role="dialog"
                     aria-label={t.chooseGridColumns}
                     className="absolute left-0 bottom-full z-30 mb-2 origin-bottom border-2 border-border bg-background p-3 shadow-brutal"
-                    style={{ animation: 'gwtDropup 150ms ease-out' }}
+                    style={{ animation: 'ttDropup 150ms ease-out' }}
                   >
                     <ColumnPicker
                       count={items.length}

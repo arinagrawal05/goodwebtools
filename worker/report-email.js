@@ -7,7 +7,7 @@
 // and any attached file stay in the private R2 bucket — the email says where.
 
 const MAX_LINE = 300;
-const R2_BUCKET = 'goodwebtools-reports';
+const R2_BUCKET = 'thetools-site-reports';
 /** Cloudflare's account-agnostic deep link (no account id in public code). */
 const R2_DASHBOARD = `https://dash.cloudflare.com/?to=/:account/r2/default/buckets/${R2_BUCKET}`;
 
@@ -110,7 +110,7 @@ export function reportSummary({ id, prefix, report, file, site = 'https://thetoo
     `             ${R2_DASHBOARD}`,
     '',
     'Triage it in the Cloudflare dashboard, or ask Claude with the',
-    'gwt-resolve-tool-issue skill.',
+    'tt-resolve-tool-issue skill.',
     '',
     '—',
     'The user\'s message and file are not included in this email, so',
@@ -139,7 +139,7 @@ ${toolUrl ? btn(toolUrl, 'Open the tool', true) : ''}${btn(R2_DASHBOARD, 'Open i
 <div style="font-size:12px;color:#666666;margin-top:4px">Report files: <span style="font-family:Menlo,Consolas,monospace">${e(R2_BUCKET)}/${e(path)}</span></div>
 </td></tr>
 <tr><td style="padding:12px 20px 18px;border-top:2px solid #141413;font-size:12px;color:#666666;line-height:1.5">
-The user's message and file aren't included in this email, so personal data stays in one private place. Triage the report in Cloudflare, or ask Claude with the gwt-resolve-tool-issue skill.
+The user's message and file aren't included in this email, so personal data stays in one private place. Triage the report in Cloudflare, or ask Claude with the tt-resolve-tool-issue skill.
 ${ua ? `<div style="margin-top:8px;color:#999999;word-break:break-all">User agent: ${e(ua)}</div>` : ''}
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -160,7 +160,7 @@ export function buildReportEmail({ from, to, subject, text, html, now = new Date
   ];
   const part = (type, body) => [`Content-Type: ${type}; charset=utf-8`, 'Content-Transfer-Encoding: base64', '', base64Body(body)];
   if (!html) return [...head, ...part('text/plain', text), ''].join('\r\n');
-  const b = boundary || `gwt-${crypto.randomUUID()}`;
+  const b = boundary || `tt-${crypto.randomUUID()}`;
   return [
     ...head,
     `Content-Type: multipart/alternative; boundary="${b}"`,

@@ -29,7 +29,7 @@ const TR: Record<Lang, Record<string, string>> = {
   },
 };
 
-const BEST_KEY = 'gwt-fruitmerge-best-v1';
+const BEST_KEY = 'tt-fruitmerge-best-v1';
 const DROP_COOLDOWN_MS = 500;
 const DT = 1 / 60;
 const SUBSTEPS = 2;

@@ -32,7 +32,7 @@ const TR: Record<Lang, Record<string, string>> = {
   },
 };
 
-const RESUME_PREFIX = 'gwt-video-pos:';
+const RESUME_PREFIX = 'tt-video-pos:';
 
 export default function VideoPlayer({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;

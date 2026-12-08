@@ -24,9 +24,9 @@ import { startManaged, stopManaged, isRecording } from './global-recording';
 describe('stopManaged', () => {
   it('reports "not recording" before the file is re-packed, then hands over the re-packed file', async () => {
     const states: boolean[] = [];
-    window.addEventListener('gwt:recording-state', e => states.push(!!(e as CustomEvent).detail?.recording));
+    window.addEventListener('tt:recording-state', e => states.push(!!(e as CustomEvent).detail?.recording));
     let result: Blob | null = null;
-    window.addEventListener('gwt:recording-result', e => { result = (e as CustomEvent).detail.blob; });
+    window.addEventListener('tt:recording-result', e => { result = (e as CustomEvent).detail.blob; });
 
     await startManaged({ format: 'webm', fps: 30, includeAudio: false, manageWindow: false });
     expect(isRecording()).toBe(true);

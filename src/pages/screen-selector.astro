@@ -136,7 +136,7 @@
         const screensContainer = document.getElementById('screens')!;
 
         // Load thumbnails from localStorage
-        const thumbnailsData = localStorage.getItem('gwt-screen-thumbnails');
+        const thumbnailsData = localStorage.getItem('tt-screen-thumbnails');
         console.log('[ScreenSelector] Thumbnails data:', thumbnailsData ? 'found' : 'not found');
 
         if (!thumbnailsData) {
@@ -183,7 +183,7 @@
           document.body.style.display = 'none';
 
           // Clean up thumbnails
-          localStorage.removeItem('gwt-screen-thumbnails');
+          localStorage.removeItem('tt-screen-thumbnails');
 
           // Call Tauri command to emit event and close window (from Rust side, no permission issues)
           console.log('[ScreenSelector] Calling select_display command:', displayId);
@@ -201,7 +201,7 @@
       // ESC to cancel
       document.addEventListener('keydown', async (e) => {
         if (e.key === 'Escape') {
-          localStorage.removeItem('gwt-screen-thumbnails');
+          localStorage.removeItem('tt-screen-thumbnails');
           await invoke('show_main_window');
           window.close();
         }

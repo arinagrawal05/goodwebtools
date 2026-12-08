@@ -41,7 +41,7 @@ describe('reportSummary', () => {
     }
     expect(html).toContain('href="https://thetools.site/tools/image-compress/"');
     expect(html).toContain('Open in Cloudflare R2');
-    expect(html).toContain('https://dash.cloudflare.com/?to=/:account/r2/default/buckets/goodwebtools-reports');
+    expect(html).toContain('https://dash.cloudflare.com/?to=/:account/r2/default/buckets/thetools-site-reports');
   });
 
   it('escapes report values in the HTML', () => {

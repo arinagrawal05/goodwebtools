@@ -11,7 +11,7 @@ import { ddToDms, ddToUtm, encodeGeohash, formatDd, type LatLng } from '@/tools/
 import type { Lang } from '@/i18n/config';
 
 
-const STYLE_KEY = 'gwt.map.style';
+const STYLE_KEY = 'tt.map.style';
 type SearchHit = { name: string; lat: number; lng: number };
 
 const TR: Record<Lang, {

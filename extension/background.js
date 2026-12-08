@@ -25,7 +25,7 @@ import { runLocalAction } from './lib/local-actions.js';
 const handoffs = createHandoffStore(chrome.storage.session);
 const MAX_HANDOFF_BYTES = 50 * 1024 * 1024;
 /** Notification that leads to the popup page, where site access can be granted. */
-const NEED_ACCESS = 'gwt-need-access';
+const NEED_ACCESS = 'tt-need-access';
 
 const OFFSCREEN_PATH = 'offscreen.html';
 
@@ -65,7 +65,7 @@ async function capture() {
   return res;
 }
 
-const CAPTURE_WAIT = 'gwt-capture-wait';
+const CAPTURE_WAIT = 'tt-capture-wait';
 
 function notify(title, message, id = '') {
   try {
@@ -232,8 +232,8 @@ chrome.runtime.onStartup.addListener(() => { void syncJsonTabs(); });
 
 /** Site base URL (overridable for local development) and language. */
 async function siteSettings() {
-  const { gwtBase, gwtLang } = await chrome.storage.local.get(['gwtBase', 'gwtLang']);
-  return { base: gwtBase || DEFAULT_BASE, lang: pickLang(gwtLang, chrome.i18n.getUILanguage()) };
+  const { ttBase, ttLang } = await chrome.storage.local.get(['ttBase', 'ttLang']);
+  return { base: ttBase || DEFAULT_BASE, lang: pickLang(ttLang, chrome.i18n.getUILanguage()) };
 }
 
 /** Open a tool, handing it a payload when given. */
@@ -241,9 +241,9 @@ async function openTool(toolId, payload, openerTab, replace = false) {
   const { base, lang } = await siteSettings();
   const id = payload ? await handoffs.put(payload) : undefined;
   // "Open data files automatically": the viewer takes the file's place in the same tab.
-  if (replace && openerTab?.id) { await chrome.tabs.update(openerTab.id, { url: toolUrl(base, toolId, lang, id) }); return; }
+  if (replace && openerTab?.id) { await chrome.tabs.update(openerTab.id, { url: toolUrl(base, toolId, lang, id, 'auto_open') }); return; }
   await chrome.tabs.create({
-    url: toolUrl(base, toolId, lang, id),
+    url: toolUrl(base, toolId, lang, id, 'context_menu'),
     index: openerTab ? openerTab.index + 1 : undefined,
     openerTabId: openerTab?.id,
   });
@@ -351,7 +351,7 @@ async function rememberDownload(notifId, downloadId) {
 
 /** Run a job with a "Working…" notification, then swap it for the result (or the error). */
 async function withProgress(title, fileName, work) {
-  const id = `gwt-job-${Date.now()}`;
+  const id = `tt-job-${Date.now()}`;
   const base = { iconUrl: 'icons/icon128.png', title };
   try { await chrome.notifications.create(id, { ...base, type: 'progress', progress: 35, message: `${msg('notifyWorking')} ${fileName}` }); } catch { /* best-effort */ }
   try {
@@ -527,7 +527,7 @@ chrome.runtime.onMessage.addListener((m, sender, sendResponse) => {
 
 // "Can't read that image" → open the launcher page, which has the allow button.
 chrome.notifications.onClicked.addListener(async (id) => {
-  if (id.startsWith('gwt-job-')) {
+  if (id.startsWith('tt-job-')) {
     const { [JOBS_KEY]: jobs = {} } = await chrome.storage.session.get(JOBS_KEY);
     if (jobs[id] != null) chrome.downloads.show(jobs[id]);
     chrome.notifications.clear(id);
@@ -650,8 +650,8 @@ async function fullPageShot(tab) {
 }
 
 // --- JSON tabs: offer the JSON Viewer on pages that are JSON ------------------
-const JSON_SCRIPT = 'gwt-json-tabs';
-const SELECTION_SCRIPT = 'gwt-selection-watch';
+const JSON_SCRIPT = 'tt-json-tabs';
+const SELECTION_SCRIPT = 'tt-selection-watch';
 
 /** Register the JSON detector when the setting is on and site access is granted. */
 async function syncJsonTabs(enabled) {

@@ -126,7 +126,7 @@ export default function SignaturePad({ lang = 'en' }: { lang?: Lang }) {
         </label>
       </div>
 
-      <div className={`inline-block w-full max-w-2xl border-2 border-border ${transparent ? 'gwt-checkerboard' : 'bg-white'}`}>
+      <div className={`inline-block w-full max-w-2xl border-2 border-border ${transparent ? 'tt-checkerboard' : 'bg-white'}`}>
         <canvas ref={canvasRef} className="block h-64 w-full touch-none" style={{ cursor: 'crosshair' }} />
       </div>
       <p className="text-xs text-muted-foreground">{t.hint}</p>

@@ -23,7 +23,7 @@ const test = base.extend<{ ctx: BrowserContext; sw: Worker; extId: string }>({
     const sw = ctx.serviceWorkers().find(isExt) ?? (await ctx.waitForEvent('serviceworker', { predicate: isExt }));
     // Right after start-up the worker's chrome.* APIs can still be undefined; wait for them.
     await expect.poll(() => sw.evaluate(() => typeof chrome !== 'undefined' && !!chrome.storage?.local), { timeout: 15_000 }).toBe(true);
-    await sw.evaluate(() => chrome.storage.local.set({ gwtBase: 'http://localhost:4321', gwtLang: 'en' }));
+    await sw.evaluate(() => chrome.storage.local.set({ ttBase: 'http://localhost:4321', ttLang: 'en' }));
     await use(sw);
   },
   extId: async ({ sw }, use) => { await use(new URL(sw.url()).host); },
@@ -119,13 +119,13 @@ test('a recording is saved and shown with download and tool handoff', async ({ c
 
   const result = await ctx.newPage();
   await result.goto(`chrome-extension://${extId}/recording.html`);
-  await expect(result.locator('#meta')).toContainText(/gwt-recording-.*\.webm · 0:0[2-4] · /);
+  await expect(result.locator('#meta')).toContainText(/tt-recording-.*\.webm · 0:0[2-4] · /);
   await expect.poll(() => result.locator('#video').evaluate((v: HTMLVideoElement) => v.videoWidth), { timeout: 15_000 }).toBe(320);
   await expect(result.locator('#download')).toHaveAttribute('download', /\.webm$/);
 
   // Hand the recording to the site's Video Converter.
   const [tool] = await Promise.all([ctx.waitForEvent('page', p => p.url().includes('/tools/video-convert/')), result.locator('#toMp4').click()]);
-  await expect(tool.getByText(/gwt-recording-.*\.webm/).first()).toBeVisible({ timeout: 45_000 });
+  await expect(tool.getByText(/tt-recording-.*\.webm/).first()).toBeVisible({ timeout: 45_000 });
 });
 
 test('recording without a tab or picker choice reports why, and nothing is left running', async ({ ctx, sw, extId }) => {

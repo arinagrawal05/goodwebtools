@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Share2, Mail, Link2, Check, Smartphone } from 'lucide-react';
+import { track } from '@/lib/analytics';
 import { shareIntentUrl, canNativeShare, type ShareChannel } from '@/tools/share/share.lib';
 
 interface ShareButtonProps {
@@ -58,6 +59,7 @@ export default function ShareButton({ url, title, text, className = '' }: ShareB
   }, [open]);
 
   const openIntent = (channel: Exclude<ShareChannel, 'copy'>) => {
+    track('Share Clicked', { channel });
     const href = shareIntentUrl(channel, { url, title, text });
     if (channel === 'email') { window.location.href = href; return; }
     window.open(href, '_blank', 'noopener,noreferrer,width=600,height=520');
@@ -66,13 +68,14 @@ export default function ShareButton({ url, title, text, className = '' }: ShareB
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
+      track('Share Clicked', { channel: 'copy_link' });
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch { /* clipboard blocked — ignore */ }
   };
 
   const nativeShare = async () => {
-    try { await navigator.share({ title, text: text ?? title, url }); setOpen(false); }
+    try { await navigator.share({ title, text: text ?? title, url }); track('Share Clicked', { channel: 'native' }); setOpen(false); }
     catch { /* user cancelled — ignore */ }
   };
 

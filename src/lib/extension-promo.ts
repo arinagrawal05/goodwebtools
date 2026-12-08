@@ -2,7 +2,7 @@
 // Shown only where it can be installed (desktop Chromium browsers), never when
 // it's already installed, and not again for a while after it's dismissed.
 
-export const PROMO_DISMISS_KEY = 'gwt.extPromo.dismissedAt';
+export const PROMO_DISMISS_KEY = 'tt.extPromo.dismissedAt';
 /** How long a dismissal lasts. */
 export const PROMO_SNOOZE_MS = 30 * 24 * 3600 * 1000;
 

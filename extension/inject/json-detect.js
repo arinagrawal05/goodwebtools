@@ -3,7 +3,7 @@
 // .json/.jsonl file), YAML, TOML or Markdown shown as plain text — offer to open
 // it in the matching viewer, or open it straight away when "automatically" is on.
 (async () => {
-  if (window.top !== window || document.getElementById('gwt-json-bar')) return;
+  if (window.top !== window || document.getElementById('tt-json-bar')) return;
   const type = (document.contentType || '').toLowerCase();
   const path = location.pathname.toLowerCase();
   const pre = document.body?.children.length === 1 && document.body.firstElementChild.tagName === 'PRE' ? document.body.firstElementChild : null;
@@ -41,7 +41,7 @@
 
   const t = (k, sub) => chrome.i18n.getMessage(k, sub);
   const host = document.createElement('div');
-  host.id = 'gwt-json-bar';
+  host.id = 'tt-json-bar';
   host.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:2147483647;';
   const root = host.attachShadow({ mode: 'open' });
   root.innerHTML = `<style>

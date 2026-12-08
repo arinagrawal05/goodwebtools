@@ -50,7 +50,7 @@ export default function MonacoEditor({
         value: valueRef.current,
         language: languageRef.current,
         readOnly,
-        theme: isDark() ? 'gwt-dark' : 'gwt-light',
+        theme: isDark() ? 'tt-dark' : 'tt-light',
         automaticLayout: true,
         minimap: { enabled: true },
         fontSize: 13,
@@ -66,7 +66,7 @@ export default function MonacoEditor({
       // VS Code-style Save / Open shortcuts to the host's file handlers.
       const kb = editorKeybindings(monaco);
       editor.addAction({
-        id: 'gwt.selectAllOccurrences',
+        id: 'tt.selectAllOccurrences',
         label: 'Select All Occurrences',
         keybindings: [kb.selectAllOccurrences],
         contextMenuGroupId: '9_cutcopypaste',
@@ -83,7 +83,7 @@ export default function MonacoEditor({
       onMount?.(editor);
 
       observer = new MutationObserver(() =>
-        monaco.editor.setTheme(isDark() ? 'gwt-dark' : 'gwt-light')
+        monaco.editor.setTheme(isDark() ? 'tt-dark' : 'tt-light')
       );
       observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     })();

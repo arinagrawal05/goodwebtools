@@ -1,4 +1,5 @@
 import { atom } from 'nanostores';
+import { track } from '@/lib/analytics';
 
 export type Theme = 'light' | 'dark';
 
@@ -17,6 +18,7 @@ export function toggleTheme(): void {
   themeAtom.set(next);
   applyTheme(next);
   localStorage.setItem('theme', next);
+  track('Theme Changed', { from: current, to: next });
 }
 
 function applyTheme(theme: Theme): void {

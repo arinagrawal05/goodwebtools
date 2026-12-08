@@ -3,18 +3,18 @@ export class PersistenceService {
   private navigationGuards = new Set<string>();
 
   async autoSave(toolId: string, data: any): Promise<void> {
-    const key = `gwt-autosave-${toolId}`;
+    const key = `tt-autosave-${toolId}`;
     localStorage.setItem(key, JSON.stringify(data));
   }
 
   async loadAutoSave(toolId: string): Promise<any | null> {
-    const key = `gwt-autosave-${toolId}`;
+    const key = `tt-autosave-${toolId}`;
     const stored = localStorage.getItem(key);
     return stored ? JSON.parse(stored) : null;
   }
 
   async clearAutoSave(toolId: string): Promise<void> {
-    const key = `gwt-autosave-${toolId}`;
+    const key = `tt-autosave-${toolId}`;
     localStorage.removeItem(key);
   }
 

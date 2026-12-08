@@ -24,7 +24,7 @@ const TR: Record<Lang, Record<string, string>> = {
   },
 };
 
-const BEST_KEY = 'gwt-snake-best';
+const BEST_KEY = 'tt-snake-best';
 const CELL = 20; // logical px per cell (canvas is GRID*CELL square)
 const SIZE = GRID * CELL;
 

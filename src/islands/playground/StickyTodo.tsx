@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { addTodo, toggleTodo, removeTodo, clearDone, moveTodo, activeCount, type Todo } from '@/tools/playground/todo.lib';
 import type { Lang } from '@/i18n/config';
 
-const KEY = 'gwt-todo';
+const KEY = 'tt-todo';
 
 const TR: Record<Lang, { intro: string; placeholder: string; add: string; left: string; clearDone: string; empty: string }> = {
   en: {

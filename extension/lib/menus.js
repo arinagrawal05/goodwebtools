@@ -50,7 +50,7 @@ export const MENU_ITEMS = [
 export const MENU_GROUPS = { dev: 'menuGroupDev', web: 'menuGroupWeb' };
 
 /** Parent menu id per context ("thetools.site ▸ …"). */
-export const PARENT_ID = 'gwt';
+export const PARENT_ID = 'tt';
 
 export const DEFAULT_BASE = 'https://thetools.site';
 
@@ -60,11 +60,17 @@ export function pickLang(saved, uiLanguage) {
   return /^(id|in)\b/i.test(uiLanguage || '') ? 'id' : 'en';
 }
 
-/** URL of a tool page, optionally carrying a single-use handoff id. */
-export function toolUrl(base, toolId, lang, handoffId) {
+/**
+ * URL of a tool page, optionally carrying a single-use handoff id.
+ * `via` (popup | panel_popout | context_menu | …) adds `?utm_source=extension&utm_medium=<via>` so the
+ * website's own (consent-gated) analytics can attribute the visit to the extension. The extension itself
+ * collects and sends nothing — this is only a label on the link it opens.
+ */
+export function toolUrl(base, toolId, lang, handoffId, via) {
   const root = (base || DEFAULT_BASE).replace(/\/+$/, '');
   const prefix = lang === 'id' ? '/id' : '';
-  return `${root}${prefix}/tools/${toolId}/${handoffId ? `#gwt-handoff=${handoffId}` : ''}`;
+  const query = via ? `?utm_source=extension&utm_medium=${encodeURIComponent(via)}` : '';
+  return `${root}${prefix}/tools/${toolId}/${query}${handoffId ? `#tt-handoff=${handoffId}` : ''}`;
 }
 
 export function findMenuItem(id) {

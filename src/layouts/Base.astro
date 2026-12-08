@@ -136,15 +136,15 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
     <script is:inline>
       // Capture the install prompt before any island hydrates so the
       // "Install this tool" button can fire it later. Inert where unsupported.
-      window.__gwtInstall = window.__gwtInstall || { evt: null };
+      window.__ttInstall = window.__ttInstall || { evt: null };
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
-        window.__gwtInstall.evt = e;
-        window.dispatchEvent(new Event('gwt-installable'));
+        window.__ttInstall.evt = e;
+        window.dispatchEvent(new Event('tt-installable'));
       });
       window.addEventListener('appinstalled', () => {
-        window.__gwtInstall.evt = null;
-        window.dispatchEvent(new Event('gwt-installed'));
+        window.__ttInstall.evt = null;
+        window.dispatchEvent(new Event('tt-installed'));
       });
     </script>
     <meta name="mobile-web-app-capable" content="yes" />
@@ -178,7 +178,7 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
       // "search tools" hint keeps working after client-side navigations.
       document.addEventListener('click', function (e) {
         if (!e.target || !e.target.closest) return;
-        if (e.target.closest('#home-search')) window.dispatchEvent(new CustomEvent('gwt:open-search'));
+        if (e.target.closest('#home-search')) window.dispatchEvent(new CustomEvent('tt:open-search'));
         else if (e.target.closest('#home-agent')) window.location.href = /^\/id(\/|$)/.test(location.pathname) ? '/id/ask-agent/' : '/ask-agent/';
       });
 
@@ -215,8 +215,8 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
           // from registering a conversion per SPA route change.
           function fireConversion() {
             try {
-              if (sessionStorage.getItem('gwt-ads-conv')) return;
-              sessionStorage.setItem('gwt-ads-conv', '1');
+              if (sessionStorage.getItem('tt-ads-conv')) return;
+              sessionStorage.setItem('tt-ads-conv', '1');
             } catch (e) { /* private mode: fall through and fire */ }
             window.gtag('event', 'conversion', { send_to: 'AW-18373579775/4BVPCOXG99wcEP-nmrlE' });
           }
@@ -240,6 +240,12 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
       </script>
     )}
 
+    <!-- Mixpanel product analytics (first-party client, consent-gated; see src/lib/analytics.ts). -->
+    <script>
+      import { initAnalytics } from '@/lib/analytics';
+      initAnalytics();
+    </script>
+
     <!-- Google Analytics (GDPR): loads only when configured AND consent granted. -->
     <script is:inline define:vars={{ gaId: GA_ID, gaHosts: GA_ALLOWED_HOSTS }}>
       (function () {
@@ -259,8 +265,8 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
           window.gtag('js', new Date());
           window.gtag('config', gaId, { anonymize_ip: true });
         }
-        if (localStorage.getItem('gwt-consent') === 'granted') loadGA();
-        window.addEventListener('gwt:consent', function (e) {
+        if (localStorage.getItem('tt-consent') === 'granted') loadGA();
+        window.addEventListener('tt:consent', function (e) {
           if (e.detail === 'granted') loadGA();
         });
         document.addEventListener('astro:page-load', function () {

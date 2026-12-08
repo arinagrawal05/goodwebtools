@@ -12,7 +12,7 @@ import { parseGeoFile, computeBbox } from '@/tools/geo/geo-parse.lib';
 import { ExpandableViewer } from '@/components/ui/ExpandableViewer';
 import type { Lang } from '@/i18n/config';
 
-const STYLE_KEY = 'gwt.map.style';
+const STYLE_KEY = 'tt.map.style';
 const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] };
 
 const TR: Record<Lang, {

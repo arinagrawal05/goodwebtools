@@ -24,7 +24,7 @@ const TR: Record<Lang, Record<string, string>> = {
 };
 
 const BASE_W = 640, H = 260;
-const BEST_KEY = 'gwt-dino-best';
+const BEST_KEY = 'tt-dino-best';
 /** Score interval at which day flips to night. */
 const NIGHT_EVERY = 25;
 

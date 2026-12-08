@@ -98,9 +98,9 @@ function pick(id) {
 }
 
 async function init() {
-  const saved = await chrome.storage.local.get(['gwtBase', 'gwtLang', 'panelTools', 'panelTool']);
-  state.base = saved.gwtBase || DEFAULT_BASE;
-  state.lang = pickLang(saved.gwtLang, chrome.i18n.getUILanguage());
+  const saved = await chrome.storage.local.get(['ttBase', 'ttLang', 'panelTools', 'panelTool']);
+  state.base = saved.ttBase || DEFAULT_BASE;
+  state.lang = pickLang(saved.ttLang, chrome.i18n.getUILanguage());
   state.pinned = saved.panelTools?.length ? saved.panelTools : DEFAULT_PANEL_TOOLS;
   state.tools = await loadTools();
   show(saved.panelTool && byId(saved.panelTool) ? saved.panelTool : state.pinned[0]);
@@ -112,7 +112,7 @@ async function init() {
     renderHeader();
   });
   $('find').addEventListener('click', () => toggleSearch());
-  $('popout').addEventListener('click', () => chrome.tabs.create({ url: toolUrl(state.base, state.current, state.lang) }));
+  $('popout').addEventListener('click', () => chrome.tabs.create({ url: toolUrl(state.base, state.current, state.lang, undefined, 'panel_popout') }));
   $('q').addEventListener('input', () => { state.sel = 0; renderResults(); });
   $('q').addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { state.sel = Math.min(state.sel + 1, state.shown.length - 1); renderResults(); e.preventDefault(); }
@@ -123,7 +123,7 @@ async function init() {
   // The launcher can ask the panel to switch tools.
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && changes.panelTool?.newValue && changes.panelTool.newValue !== state.current) show(changes.panelTool.newValue);
-    if (area === 'local' && changes.gwtLang?.newValue) { state.lang = changes.gwtLang.newValue; $('frame').src = embedUrl(state.base, state.current, state.lang); renderHeader(); }
+    if (area === 'local' && changes.ttLang?.newValue) { state.lang = changes.ttLang.newValue; $('frame').src = embedUrl(state.base, state.current, state.lang); renderHeader(); }
   });
 }
 

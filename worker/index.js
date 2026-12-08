@@ -120,7 +120,7 @@ export default {
       }
       const upstream = 'https://huggingface.co/' + url.pathname.slice('/hf/'.length) + url.search;
       const res = await fetch(upstream, {
-        headers: { 'user-agent': 'goodwebtools-proxy' },
+        headers: { 'user-agent': 'thetools-site-proxy' },
         cf: { cacheEverything: true, cacheTtl: 31536000 },
       });
       if (!res.ok && res.status !== 206) {
@@ -152,7 +152,7 @@ export default {
       // (driven by the cache-control header we set below) handles client-side
       // caching without touching the broken edge entries.
       const res = await fetch(upstream, {
-        headers: { 'user-agent': 'goodwebtools-ofm-proxy' },
+        headers: { 'user-agent': 'thetools-site-ofm-proxy' },
       });
       if (!res.ok) {
         return new Response('Upstream OFM fetch failed', { status: res.status || 502 });
@@ -183,14 +183,14 @@ export default {
 
     // Geo language hint: send first-time Indonesian visitors to the Bahasa (/id/)
     // version of localized public pages. Humans only — crawlers must see both trees,
-    // and a manual choice (gwt.lang cookie, set by the header switcher) always wins.
+    // and a manual choice (tt.lang cookie, set by the header switcher) always wins.
     if (request.method === 'GET') {
       const accept = request.headers.get('accept') || '';
       const p = url.pathname;
       const isLocalized = p === '/' || p.startsWith('/tools/') || p.startsWith('/category/') || p === '/about' || p.startsWith('/about/') || p === '/privacy' || p.startsWith('/privacy/');
       const alreadyId = p === '/id' || p.startsWith('/id/');
       const cookie = request.headers.get('cookie') || '';
-      const hasChoice = /(?:^|;\s*)gwt\.lang=/.test(cookie);
+      const hasChoice = /(?:^|;\s*)tt\.lang=/.test(cookie);
       const ua = request.headers.get('user-agent') || '';
       const isBot = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|preview|whatsapp|telegram|discord/i.test(ua);
       const country = request.cf && request.cf.country;

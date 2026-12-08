@@ -2,22 +2,22 @@ import { useEffect, useState } from 'react';
 
 // Small GDPR cookie-consent ribbon. Analytics (if configured) only loads after
 // the visitor accepts — see the GA loader in Base.astro, which listens for the
-// 'gwt:consent' event dispatched here.
+// 'tt:consent' event dispatched here.
 export function ConsentRibbon() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const c = localStorage.getItem('gwt-consent');
+    const c = localStorage.getItem('tt-consent');
     if (c !== 'granted' && c !== 'denied') setVisible(true);
   }, []);
 
   const choose = (value: 'granted' | 'denied') => {
     try {
-      localStorage.setItem('gwt-consent', value);
+      localStorage.setItem('tt-consent', value);
     } catch {
       /* storage blocked — still hide the banner for this session */
     }
-    window.dispatchEvent(new CustomEvent('gwt:consent', { detail: value }));
+    window.dispatchEvent(new CustomEvent('tt:consent', { detail: value }));
     setVisible(false);
   };
 
@@ -27,7 +27,7 @@ export function ConsentRibbon() {
     <div className="fixed inset-x-0 bottom-0 z-[60] border-t-[3px] border-border bg-background">
       <div className="page-container flex flex-col items-start gap-3 py-3 sm:flex-row sm:items-center">
         <p className="text-sm text-muted-foreground">
-          We use a privacy-friendly analytics cookie to understand which tools are useful. Your files
+          We use privacy-friendly analytics to understand which tools are useful and how people find us. Your files
           never leave your browser.{' '}
           <a href="/privacy/" className="font-bold text-foreground underline underline-offset-2 hover:text-accent">
             Learn more

@@ -24,14 +24,14 @@ const COLORS: Record<number, string> = {
 };
 
 const KEYFRAMES = `
-@keyframes gwtblocks-clear { 0% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.4; } }
-.gwtblocks-clear { animation: gwtblocks-clear 220ms ease-in both; }
-@keyframes gwtblocks-place { 0% { scale: 0.7; } 100% { scale: 1; } }
-.gwtblocks-place { animation: gwtblocks-place 120ms ease-out both; }
-@media (prefers-reduced-motion: reduce) { .gwtblocks-clear, .gwtblocks-place { animation: none; } }
+@keyframes ttblocks-clear { 0% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 0.4; } }
+.ttblocks-clear { animation: ttblocks-clear 220ms ease-in both; }
+@keyframes ttblocks-place { 0% { scale: 0.7; } 100% { scale: 1; } }
+.ttblocks-place { animation: ttblocks-place 120ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .ttblocks-clear, .ttblocks-place { animation: none; } }
 `;
 
-const BEST_KEY = 'gwt-blocks-best';
+const BEST_KEY = 'tt-blocks-best';
 /** How far the dragged piece floats above the finger (px) so it stays visible. */
 const LIFT = 28;
 
@@ -199,8 +199,8 @@ export default function BlockPuzzle({ lang = 'en' }: { lang?: Lang }) {
                 return (
                   <div key={i} className="p-[1.5px]">
                     <div className={`h-full w-full border border-border ${
-                      flashSet.has(key) ? `gwtblocks-clear ${COLORS[1]}`
-                      : v ? `${COLORS[v]} ${placedSet.has(key) ? 'gwtblocks-place' : ''}`
+                      flashSet.has(key) ? `ttblocks-clear ${COLORS[1]}`
+                      : v ? `${COLORS[v]} ${placedSet.has(key) ? 'ttblocks-place' : ''}`
                       : preview ? 'bg-accent/40'
                       : 'bg-background'}`} />
                   </div>

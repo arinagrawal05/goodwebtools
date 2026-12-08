@@ -12,7 +12,7 @@ import type { Lang } from '@/i18n/config';
 
 /** Opens the command palette from a click (works without a keyboard). */
 export function openSearch() {
-  window.dispatchEvent(new CustomEvent('gwt:open-search'));
+  window.dispatchEvent(new CustomEvent('tt:open-search'));
 }
 
 export function openAgent() {

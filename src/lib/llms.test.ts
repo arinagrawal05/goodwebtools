@@ -34,7 +34,7 @@ describe('llmsIndex (llms.txt)', () => {
   it('tells browser agents about fill-in links, the status signal and WebMCP', () => {
     expect(txt).toContain('## For agents');
     expect(txt).toContain('?text2=');
-    expect(txt).toContain('#gwt-agent-status');
+    expect(txt).toContain('#tt-agent-status');
     expect(txt).toContain('run_<tool_id>');
     expect(txt.indexOf('## For agents')).toBeLessThan(txt.indexOf('## Optional'));
   });

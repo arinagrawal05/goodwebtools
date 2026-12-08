@@ -5,9 +5,9 @@
   // Deploys the static Astro build (dist/) plus a small Worker that streams ML
   // model files from R2 at /models/*. Build first (`npm run build`), then
   // `npx wrangler deploy`. The R2 bucket must exist:
-  //   npx wrangler r2 bucket create goodwebtools-models
+  //   npx wrangler r2 bucket create thetools-site-models
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "goodwebtools",
+  "name": "thetools-site",
   "compatibility_date": "2026-07-13",
   "main": "worker/index.js",
   "assets": {
@@ -16,8 +16,8 @@
     "not_found_handling": "404-page"
   },
   "r2_buckets": [
-    { "binding": "MODELS", "bucket_name": "goodwebtools-models" },
-    { "binding": "REPORTS", "bucket_name": "goodwebtools-reports" }
+    { "binding": "MODELS", "bucket_name": "thetools-site-models" },
+    { "binding": "REPORTS", "bucket_name": "thetools-site-reports" }
   ],
 
   // WebRTC signaling rendezvous for the P2P tools (file transfer, video call).
@@ -65,15 +65,15 @@
   // See DEPLOYMENT.md.
   "env": {
     "staging": {
-      "name": "goodwebtools-staging",
+      "name": "thetools-site-staging",
       "assets": {
         "directory": "./dist",
         "binding": "ASSETS",
         "not_found_handling": "404-page"
       },
       "r2_buckets": [
-        { "binding": "MODELS", "bucket_name": "goodwebtools-models-staging" },
-        { "binding": "REPORTS", "bucket_name": "goodwebtools-reports-staging" }
+        { "binding": "MODELS", "bucket_name": "thetools-site-models-staging" },
+        { "binding": "REPORTS", "bucket_name": "thetools-site-reports-staging" }
       ],
       "durable_objects": {
         "bindings": [

@@ -51,7 +51,7 @@ test('"Record screen…" records through the picker and shows the result', async
       ctx.waitForEvent('page', p => p.url().endsWith('/recording.html')),
       popup.evaluate(() => chrome.runtime.sendMessage({ type: 'rec-stop' })),
     ]);
-    await expect(result.locator('#meta')).toContainText(/gwt-recording-.*\.webm · 0:0[2-4] · /);
+    await expect(result.locator('#meta')).toContainText(/tt-recording-.*\.webm · 0:0[2-4] · /);
     await expect.poll(() => result.locator('#video').evaluate((v: HTMLVideoElement) => v.videoWidth), { timeout: 15_000 }).toBeGreaterThan(0);
   } finally {
     await ctx.close();

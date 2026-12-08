@@ -1,12 +1,12 @@
 // A status signal for AI agents (and screen readers) driving a tool page: a
-// visually hidden live region #gwt-agent-status, <html data-gwt-status> and a
-// `gwt:status` event say whether the tool is working, done (and what it saved)
+// visually hidden live region #tt-agent-status, <html data-tt-status> and a
+// `tt:status` event say whether the tool is working, done (and what it saved)
 // or failed — so an agent knows when its result is ready instead of guessing.
 
 export type AgentState = 'idle' | 'working' | 'done' | 'error';
 export interface AgentStatus { state: AgentState; message: string; detail?: Record<string, unknown>; at: number }
 
-export const STATUS_ID = 'gwt-agent-status';
+export const STATUS_ID = 'tt-agent-status';
 const LABEL: Record<AgentState, string> = { idle: 'Ready', working: 'Working', done: 'Done', error: 'Error' };
 
 let last: AgentStatus = { state: 'idle', message: '', at: 0 };
@@ -46,8 +46,8 @@ export function announce(state: AgentState, message: string, detail?: Record<str
       : state === 'working' ? `Working${/\d+%$/.test(message) ? ` ${message.match(/\d+%$/)![0]}` : ''}`
       : `${LABEL[state]}: ${message}`;
   }
-  document.documentElement.dataset.gwtStatus = state;
-  window.dispatchEvent(new CustomEvent('gwt:status', { detail: last }));
+  document.documentElement.dataset.ttStatus = state;
+  window.dispatchEvent(new CustomEvent('tt:status', { detail: last }));
 }
 
 const human = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);

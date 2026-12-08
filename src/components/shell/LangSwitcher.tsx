@@ -1,4 +1,5 @@
 import { useEffect, useState, type MouseEvent } from 'react';
+import { track } from '@/lib/analytics';
 import { LOCALES, LOCALE_LABEL, LOCALE_NAME, localizePath, stripLocale, type Lang } from '@/i18n/config';
 
 // Public sections that exist in every locale. Other paths (about, settings…) fall
@@ -32,7 +33,8 @@ export function LangSwitcher() {
   const pick = (l: Lang) => (e: MouseEvent) => {
     // Remember the choice, then navigate to the freshly-computed target for the
     // page the user is actually on (belt-and-suspenders against any stale href).
-    document.cookie = `gwt.lang=${l};path=/;max-age=31536000;samesite=lax`;
+    track('Language Changed', { from: current, to: l });
+    document.cookie = `tt.lang=${l};path=/;max-age=31536000;samesite=lax`;
     e.preventDefault();
     location.href = targetFor(l);
   };

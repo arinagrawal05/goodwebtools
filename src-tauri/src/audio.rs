@@ -317,7 +317,7 @@ mod tests {
     fn start_with_no_sources_is_noop() {
         // When neither mic nor system audio is requested, start() must succeed
         // without spawning FFmpeg and must not error even if FFmpeg is absent.
-        let path = std::env::temp_dir().join("gwt_test_noop.aac");
+        let path = std::env::temp_dir().join("tt_test_noop.aac");
         let recorder = AudioRecorder::start(path.clone(), false, false)
             .expect("no-op recorder should always start");
         assert_eq!(recorder.output_path, path);
@@ -327,7 +327,7 @@ mod tests {
     fn noop_recorder_stop_returns_none() {
         // A no-op recorder captured nothing, so stop() must return None
         // rather than pointing at a non-existent file.
-        let path = std::env::temp_dir().join("gwt_test_noop_stop.aac");
+        let path = std::env::temp_dir().join("tt_test_noop_stop.aac");
         let recorder = AudioRecorder::start(path, false, false).unwrap();
         assert_eq!(recorder.stop(), None);
     }
@@ -335,7 +335,7 @@ mod tests {
     #[test]
     fn noop_recorder_stop_is_idempotent() {
         // Calling stop() twice on a no-op recorder must stay None and not panic.
-        let path = std::env::temp_dir().join("gwt_test_noop_twice.aac");
+        let path = std::env::temp_dir().join("tt_test_noop_twice.aac");
         let recorder = AudioRecorder::start(path, false, false).unwrap();
         assert_eq!(recorder.stop(), None);
         assert_eq!(recorder.stop(), None);
@@ -344,7 +344,7 @@ mod tests {
     #[test]
     fn output_path_is_preserved() {
         // The recorder must remember exactly the path it was given.
-        let path = std::env::temp_dir().join("gwt_test_custom_name.aac");
+        let path = std::env::temp_dir().join("tt_test_custom_name.aac");
         let recorder = AudioRecorder::start(path.clone(), false, false).unwrap();
         assert_eq!(recorder.output_path, path);
         assert_eq!(recorder.output_path.extension().unwrap(), "aac");

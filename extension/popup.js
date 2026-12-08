@@ -174,21 +174,21 @@ async function startRec(source) {
 async function open(id) {
   state.recents = pushRecent(state.recents, id);
   await chrome.storage.local.set({ recents: state.recents });
-  await chrome.tabs.create({ url: toolUrl(state.base, id, state.lang) });
+  await chrome.tabs.create({ url: toolUrl(state.base, id, state.lang, undefined, 'popup') });
   window.close();
 }
 
 async function init() {
   // The window id is needed synchronously when opening the side panel (it must stay inside the click).
   chrome.windows.getCurrent().then((w) => { state.windowId = w.id; });
-  const saved = await chrome.storage.local.get(['gwtBase', 'gwtLang', 'favs', 'recents', 'recMic', 'jsonTabs', 'dataAuto']);
+  const saved = await chrome.storage.local.get(['ttBase', 'ttLang', 'favs', 'recents', 'recMic', 'jsonTabs', 'dataAuto']);
   $('jsonTabs').checked = !!saved.jsonTabs;
   $('dataAuto').checked = !!saved.dataAuto;
   $('dataAutoRow').hidden = !saved.jsonTabs;
   state.rec = (await chrome.runtime.sendMessage({ type: 'rec-state' }).catch(() => null))?.state || null;
   $('recMic').checked = !!saved.recMic;
-  state.base = saved.gwtBase || DEFAULT_BASE;
-  state.lang = pickLang(saved.gwtLang, chrome.i18n.getUILanguage());
+  state.base = saved.ttBase || DEFAULT_BASE;
+  state.lang = pickLang(saved.ttLang, chrome.i18n.getUILanguage());
   state.favs = saved.favs || [];
   state.recents = saved.recents || [];
   state.tools = await loadTools();
@@ -203,7 +203,7 @@ async function init() {
   });
   document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', async () => {
     state.lang = b.dataset.lang;
-    await chrome.storage.local.set({ gwtLang: state.lang });
+    await chrome.storage.local.set({ ttLang: state.lang });
     render();
   }));
 

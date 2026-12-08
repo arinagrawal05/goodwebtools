@@ -34,7 +34,7 @@ describe('parseJson', () => {
 
 describe('parseYaml', () => {
   it('parses a document', () => {
-    expect(parseYaml('name: gwt\ntags:\n  - a\n  - b\n')).toEqual({ ok: true, value: { name: 'gwt', tags: ['a', 'b'] } });
+    expect(parseYaml('name: tt\ntags:\n  - a\n  - b\n')).toEqual({ ok: true, value: { name: 'tt', tags: ['a', 'b'] } });
   });
   it('turns several documents into an array', () => {
     expect(parseYaml('a: 1\n---\nb: 2\n')).toEqual({ ok: true, value: [{ a: 1 }, { b: 2 }] });
@@ -161,7 +161,7 @@ describe('JSON family', () => {
   it('reads JSONC / JSON5: comments, trailing commas, unquoted keys, single quotes', () => {
     const jsonc = '{\n  // compiler options\n  "strict": true, /* on */\n  "paths": ["src",],\n}';
     expect(parseJsonFamily(jsonc, 'tsconfig.json')).toEqual({ ok: true, value: { strict: true, paths: ['src'] }, variant: 'json5' });
-    expect(parseJsonFamily("{name: 'gwt', hex: 0x10, n: Infinity}", 'cfg.json5')).toMatchObject({ ok: true, value: { name: 'gwt', hex: 16, n: Infinity } });
+    expect(parseJsonFamily("{name: 'tt', hex: 0x10, n: Infinity}", 'cfg.json5')).toMatchObject({ ok: true, value: { name: 'tt', hex: 16, n: Infinity } });
   });
   it('falls back to detection when text no longer matches the file extension', () => {
     expect(parseJsonFamily('{ // note\n "a": 1, }', 'old.jsonl')).toMatchObject({ ok: true, variant: 'json5', value: { a: 1 } });

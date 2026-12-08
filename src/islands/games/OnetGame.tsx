@@ -16,7 +16,7 @@ const TILES = [
   '🌸', '🌻', '🌵', '🍀', '⭐', '⚡', '🔔', '🎈',
 ];
 
-const BEST_KEY = 'gwt-onet-best';
+const BEST_KEY = 'tt-onet-best';
 const TIMED_SECONDS: Record<string, number> = { easy: 180, normal: 300, hard: 420 };
 
 const TR: Record<Lang, Record<string, string>> = {

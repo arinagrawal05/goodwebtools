@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { useInstallPrompt } from './useInstallPrompt';
 
 beforeEach(() => {
-  (window as unknown as { __gwtInstall?: unknown }).__gwtInstall = { evt: null };
+  (window as unknown as { __ttInstall?: unknown }).__ttInstall = { evt: null };
 });
 
 describe('useInstallPrompt', () => {
@@ -16,11 +16,11 @@ describe('useInstallPrompt', () => {
   it('reports canPrompt once a beforeinstallprompt is captured', () => {
     const { result } = renderHook(() => useInstallPrompt());
     act(() => {
-      (window as unknown as { __gwtInstall: { evt: unknown } }).__gwtInstall.evt = {
+      (window as unknown as { __ttInstall: { evt: unknown } }).__ttInstall.evt = {
         prompt: async () => {},
         userChoice: Promise.resolve({ outcome: 'accepted' }),
       };
-      window.dispatchEvent(new Event('gwt-installable'));
+      window.dispatchEvent(new Event('tt-installable'));
     });
     expect(result.current.canPrompt).toBe(true);
   });
@@ -28,11 +28,11 @@ describe('useInstallPrompt', () => {
   it('clears promptability once installed', () => {
     const { result } = renderHook(() => useInstallPrompt());
     act(() => {
-      (window as unknown as { __gwtInstall: { evt: unknown } }).__gwtInstall.evt = { prompt: async () => {}, userChoice: Promise.resolve({ outcome: 'accepted' }) };
-      window.dispatchEvent(new Event('gwt-installable'));
+      (window as unknown as { __ttInstall: { evt: unknown } }).__ttInstall.evt = { prompt: async () => {}, userChoice: Promise.resolve({ outcome: 'accepted' }) };
+      window.dispatchEvent(new Event('tt-installable'));
     });
     expect(result.current.canPrompt).toBe(true);
-    act(() => { window.dispatchEvent(new Event('gwt-installed')); });
+    act(() => { window.dispatchEvent(new Event('tt-installed')); });
     expect(result.current.installed).toBe(true);
     expect(result.current.canPrompt).toBe(false);
   });

@@ -165,7 +165,7 @@ describe('menu structure', () => {
         for (const s of specs) for (const c of s.contexts) expect(top.contexts).toContain(c);
       });
       it('never creates an empty submenu', () => {
-        for (const g of specs.filter((s) => s.id.startsWith('gwt-'))) expect(specs.some((s) => s.parentId === g.id)).toBe(true);
+        for (const g of specs.filter((s) => s.id.startsWith('tt-'))) expect(specs.some((s) => s.parentId === g.id)).toBe(true);
       });
     });
   }
@@ -184,24 +184,24 @@ describe('menu structure', () => {
   });
   it('lists "Do it here" above "Open in tool" in every context', () => {
     const at = (id) => both.findIndex((s) => s.id === id);
-    expect(at('gwt-image-image-local')).toBeLessThan(at('gwt-image-web'));
-    expect(at('gwt-link-pdf-local')).toBeLessThan(at('gwt-link-pdf-web'));
-    expect(at('gwt-page-pdf-local')).toBeLessThan(at('gwt-page-pdf-web'));
+    expect(at('tt-image-image-local')).toBeLessThan(at('tt-image-web'));
+    expect(at('tt-link-pdf-local')).toBeLessThan(at('tt-link-pdf-web'));
+    expect(at('tt-page-pdf-local')).toBeLessThan(at('tt-page-pdf-web'));
   });
   it('by default each file type gets "Do it here" and "Open in tool" submenus limited to its files', () => {
-    const g = both.find((s) => s.id === 'gwt-link-pdf-local');
+    const g = both.find((s) => s.id === 'tt-link-pdf-local');
     expect(g.targetUrlPatterns).toContain('*://*/*.pdf');
-    expect(both.find((s) => s.id === 'web:pdf-split:pdf:link').parentId).toBe('gwt-link-pdf-web');
-    expect(both.find((s) => s.id === 'gwt-link-pdf-web').title).toBe('menuGroupWeb');
-    expect(both.find((s) => s.id === 'gwt-link-pdf-local').title).toBe('menuGroupLocal');
+    expect(both.find((s) => s.id === 'web:pdf-split:pdf:link').parentId).toBe('tt-link-pdf-web');
+    expect(both.find((s) => s.id === 'tt-link-pdf-web').title).toBe('menuGroupWeb');
+    expect(both.find((s) => s.id === 'tt-link-pdf-local').title).toBe('menuGroupLocal');
     // a right-clicked <img> gets Do it here + Open in tool whatever its URL (many CDN images have no extension)
-    const img = both.find((s) => s.id === 'gwt-image-image-local');
+    const img = both.find((s) => s.id === 'tt-image-image-local');
     expect(img).toBeTruthy();
     expect(img.targetUrlPatterns).toBeUndefined();
-    expect(both.find((s) => s.id === 'gwt-image-web')).toBeTruthy(); // the 12 site tools
+    expect(both.find((s) => s.id === 'tt-image-web')).toBeTruthy(); // the 12 site tools
     expect(both.find((s) => s.id === 'loc:image-png:image').targetUrlPatterns).toBeUndefined();
     // a PDF's submenus are never offered on other file types
-    expect(both.find((s) => s.id === 'gwt-link-image-local').targetUrlPatterns).not.toContain('*://*/*.pdf');
-    expect(both.find((s) => s.id === 'loc:pdf-split:link').parentId).toBe('gwt-link-pdf-local');
+    expect(both.find((s) => s.id === 'tt-link-image-local').targetUrlPatterns).not.toContain('*://*/*.pdf');
+    expect(both.find((s) => s.id === 'loc:pdf-split:link').parentId).toBe('tt-link-pdf-local');
   });
 });

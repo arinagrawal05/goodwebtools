@@ -8,7 +8,7 @@ interface DesktopPrefs {
   screenshotQuality: number;
 }
 
-const STORAGE_KEY = 'gwt_desktop_prefs';
+const STORAGE_KEY = 'tt_desktop_prefs';
 
 function loadPrefs(): DesktopPrefs {
   try {

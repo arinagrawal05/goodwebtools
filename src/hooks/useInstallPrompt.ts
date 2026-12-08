@@ -6,13 +6,13 @@ interface BIPEvent extends Event {
 }
 
 interface InstallGlobal {
-  __gwtInstall?: { evt: BIPEvent | null };
+  __ttInstall?: { evt: BIPEvent | null };
 }
 
 /**
  * Surfaces the browser's install capability for the "Install this tool" button.
  * The `beforeinstallprompt` event is captured early by an inline script in
- * Base.astro (into `window.__gwtInstall`) so it is never missed before this
+ * Base.astro (into `window.__ttInstall`) so it is never missed before this
  * hook mounts. iOS Safari has no such event — callers show manual instructions.
  */
 export function useInstallPrompt() {
@@ -23,7 +23,7 @@ export function useInstallPrompt() {
 
   useEffect(() => {
     const w = window as unknown as InstallGlobal;
-    setCanPrompt(!!w.__gwtInstall?.evt);
+    setCanPrompt(!!w.__ttInstall?.evt);
 
     const ua = navigator.userAgent || '';
     setIOS(/iP(hone|ad|od)/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS/.test(ua));
@@ -35,23 +35,23 @@ export function useInstallPrompt() {
     const onInstallable = () => setCanPrompt(true);
     const onInstalled = () => { setInstalled(true); setCanPrompt(false); };
     const onMM = (e: MediaQueryListEvent) => setStandalone(e.matches);
-    window.addEventListener('gwt-installable', onInstallable);
-    window.addEventListener('gwt-installed', onInstalled);
+    window.addEventListener('tt-installable', onInstallable);
+    window.addEventListener('tt-installed', onInstalled);
     mm?.addEventListener?.('change', onMM);
     return () => {
-      window.removeEventListener('gwt-installable', onInstallable);
-      window.removeEventListener('gwt-installed', onInstalled);
+      window.removeEventListener('tt-installable', onInstallable);
+      window.removeEventListener('tt-installed', onInstalled);
       mm?.removeEventListener?.('change', onMM);
     };
   }, []);
 
   const promptInstall = useCallback(async () => {
     const w = window as unknown as InstallGlobal;
-    const evt = w.__gwtInstall?.evt;
+    const evt = w.__ttInstall?.evt;
     if (!evt) return;
     await evt.prompt();
     await evt.userChoice.catch(() => undefined);
-    if (w.__gwtInstall) w.__gwtInstall.evt = null;
+    if (w.__ttInstall) w.__ttInstall.evt = null;
     setCanPrompt(false);
   }, []);
 

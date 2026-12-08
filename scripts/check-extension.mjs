@@ -23,7 +23,7 @@ const { chromium } = require('playwright');
 const { PDFDocument } = require('pdf-lib');
 
 const srcDir = process.env.CHECK_EXT_DIR || join(root, 'extension');
-const work = mkdtempSync(join(tmpdir(), 'gwt-check-'));
+const work = mkdtempSync(join(tmpdir(), 'tt-check-'));
 const extDir = join(work, 'ext');
 cpSync(srcDir, extDir, { recursive: true });
 // Grant "site access" up front: the real extension asks for it from the popup, a script can't click that.
@@ -93,7 +93,7 @@ const waitVisible = async (worker, id, want) => { for (let i = 0; i < 20; i++) {
 console.log('\nStartup');
 check('extension loaded', (await sw.evaluate(() => chrome.runtime.getManifest().name)).length > 0);
 const scripts = await sw.evaluate(async () => (await chrome.scripting.getRegisteredContentScripts()).map((s) => s.id));
-check('selection watcher registered', scripts.includes('gwt-selection-watch'), JSON.stringify(scripts));
+check('selection watcher registered', scripts.includes('tt-selection-watch'), JSON.stringify(scripts));
 
 console.log('\nSelection → Developer menu');
 await trackMenus(sw);
@@ -101,17 +101,17 @@ const page = await ctx.newPage();
 await page.goto(base);
 await sleep(400);
 await page.click('#prose', { clickCount: 3 });
-check('prose selected: Developer stays hidden (no JSON/JWT/… tools offered)', !(await waitVisible(sw, 'gwt-selection-dev', true)) );
+check('prose selected: Developer stays hidden (no JSON/JWT/… tools offered)', !(await waitVisible(sw, 'tt-selection-dev', true)) );
 await page.click('#json', { clickCount: 3 });
-check('JSON selected: Developer shown', await waitVisible(sw, 'gwt-selection-dev', true));
+check('JSON selected: Developer shown', await waitVisible(sw, 'tt-selection-dev', true));
 check('JSON selected: JSON formatter offered', await waitVisible(sw, 'sel-json', true));
 check('JSON selected: JWT decoder not offered', (await lastVisible(sw, 'sel-jwt')) !== true);
 await page.click('#prose', { clickCount: 3 });
-check('prose again: Developer hidden again', await waitVisible(sw, 'gwt-selection-dev', false));
+check('prose again: Developer hidden again', await waitVisible(sw, 'tt-selection-dev', false));
 check('prose selected: basic text tools shown', await waitVisible(sw, 'sel-count', true));
 await page.evaluate(() => window.getSelection().selectAllChildren(document.getElementById('pdf')));
 check('PDF link text selected: text tools hidden', await waitVisible(sw, 'sel-count', false));
-check('PDF link text selected: Developer hidden', await waitVisible(sw, 'gwt-selection-dev', false));
+check('PDF link text selected: Developer hidden', await waitVisible(sw, 'tt-selection-dev', false));
 await page.click('#prose', { clickCount: 3 });
 check('plain text again: text tools back', await waitVisible(sw, 'sel-count', true));
 await page.click('#ta'); await page.keyboard.press('Meta+A'); await page.keyboard.press('Control+A');

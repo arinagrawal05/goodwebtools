@@ -15,7 +15,7 @@ const root = new URL('..', import.meta.url).pathname;
 const EXT = path.join(root, 'extension');
 const OUT = path.join(EXT, 'store');
 const exe = process.argv[2] || undefined;
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gwt-store-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tt-store-'));
 
 /** Colourful test card (stripes + circle) as a PNG buffer. */
 function card(w, h, hueShift = 0) {
@@ -39,7 +39,7 @@ function card(w, h, hueShift = 0) {
 const ctx = await chromium.launchPersistentContext('', { executablePath: exe, args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--autoplay-policy=no-user-gesture-required'], deviceScaleFactor: 1 });
 const sw = ctx.serviceWorkers().find((w) => w.url().startsWith('chrome-extension://')) ?? await ctx.waitForEvent('serviceworker');
 for (let i = 0; i < 40 && !(await sw.evaluate(() => !!globalThis.chrome?.storage?.local)); i++) await new Promise((r) => setTimeout(r, 250));
-await sw.evaluate(() => chrome.storage.local.set({ gwtLang: 'en', favs: ['image-compress', 'json-viewer', 'pdf-merge'], recents: ['qr-gen', 'unit-converter'] }));
+await sw.evaluate(() => chrome.storage.local.set({ ttLang: 'en', favs: ['image-compress', 'json-viewer', 'pdf-merge'], recents: ['qr-gen', 'unit-converter'] }));
 const id = new URL(sw.url()).host;
 const ext = (p) => `chrome-extension://${id}/${p}`;
 const shot = async (page, name, opts = {}) => { const f = path.join(tmp, `${name}.png`); await page.screenshot({ path: f, ...opts }); return f; };
@@ -148,7 +148,7 @@ h1{font-size:46px;line-height:1.05;margin:0 0 20px;font-weight:900;text-transfor
 .submenu{position:absolute;left:228px;top:-6px;background:#fff;border:1px solid #bbb;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:6px 0;width:260px}
 .browser{display:flex;width:700px;height:620px;border:3px solid #141413;box-shadow:8px 8px 0 #141413;background:#fff;overflow:hidden}.page{flex:1;padding:28px;font-size:13px;color:#555;overflow:hidden}.page h3{color:#111;font-size:24px;margin:0 0 12px}.panel{width:320px;height:620px;object-fit:cover;object-position:top;border-left:3px solid #141413}`;
 for (const s of slides) {
-  await page.setContent(`<style>${css}</style><div class="copy"><span class="brand">GOODWEBTOOLS</span><h1>${s.title}</h1><p class="t">${s.text}</p></div><div class="visual">${s.html}</div>`);
+  await page.setContent(`<style>${css}</style><div class="copy"><span class="brand">THETOOLS.SITE</span><h1>${s.title}</h1><p class="t">${s.text}</p></div><div class="visual">${s.html}</div>`);
   await page.waitForTimeout(200);
   await page.screenshot({ path: path.join(OUT, 'screenshots', s.file) });
 }

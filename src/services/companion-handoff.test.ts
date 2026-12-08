@@ -6,13 +6,13 @@ const hydrate = <T extends Element>(el: T) => Object.assign(el, { __reactProps$t
 
 describe('handoffIdFromHash', () => {
   it('reads a handoff id', () => {
-    expect(handoffIdFromHash('#gwt-handoff=3f2a9c1e-77b0-4d1e')).toBe('3f2a9c1e-77b0-4d1e');
+    expect(handoffIdFromHash('#tt-handoff=3f2a9c1e-77b0-4d1e')).toBe('3f2a9c1e-77b0-4d1e');
   });
   it('ignores other hashes and malformed ids', () => {
     expect(handoffIdFromHash('')).toBeNull();
     expect(handoffIdFromHash('#room123')).toBeNull();
-    expect(handoffIdFromHash('#gwt-handoff=short')).toBeNull();
-    expect(handoffIdFromHash('#gwt-handoff=<script>alert(1)</script>')).toBeNull();
+    expect(handoffIdFromHash('#tt-handoff=short')).toBeNull();
+    expect(handoffIdFromHash('#tt-handoff=<script>alert(1)</script>')).toBeNull();
   });
 });
 

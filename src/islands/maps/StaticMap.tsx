@@ -9,7 +9,7 @@ import { downloadService } from '@/services/download';
 import { resolveStyle, MAP_STYLES, type StyleChoice } from '@/tools/geo/map-styles.lib';
 import type { Lang } from '@/i18n/config';
 
-const STYLE_KEY = 'gwt.map.style';
+const STYLE_KEY = 'tt.map.style';
 type SearchHit = { name: string; lat: number; lng: number };
 
 const TR: Record<Lang, {

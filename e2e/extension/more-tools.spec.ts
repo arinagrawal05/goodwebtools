@@ -26,7 +26,7 @@ const test = base.extend<{ ctx: BrowserContext; sw: Worker; extId: string }>({
     const isExt = (w: Worker) => w.url().startsWith('chrome-extension://');
     const sw = ctx.serviceWorkers().find(isExt) ?? (await ctx.waitForEvent('serviceworker', { predicate: isExt }));
     await expect.poll(() => sw.evaluate(() => typeof chrome !== 'undefined' && !!chrome.storage?.local), { timeout: 15_000 }).toBe(true);
-    await sw.evaluate(() => chrome.storage.local.set({ gwtBase: 'http://localhost:4321', gwtLang: 'en' }));
+    await sw.evaluate(() => chrome.storage.local.set({ ttBase: 'http://localhost:4321', ttLang: 'en' }));
     await use(sw);
   },
   extId: async ({ sw }, use) => { await use(new URL(sw.url()).host); },

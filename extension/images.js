@@ -46,8 +46,8 @@ const T = {
   },
 };
 const $ = (id) => document.getElementById(id);
-const { gwtLang } = await chrome.storage.local.get('gwtLang');
-const t = T[pickLang(gwtLang, chrome.i18n.getUILanguage())];
+const { ttLang } = await chrome.storage.local.get('ttLang');
+const t = T[pickLang(ttLang, chrome.i18n.getUILanguage())];
 const { pageImages } = await chrome.storage.session.get('pageImages');
 const images = cleanImageList(pageImages?.images || []);
 const blocked = isMediaBlockedSite(pageImages?.url);

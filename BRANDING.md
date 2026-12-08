@@ -31,7 +31,7 @@ rule to `rebrand.mjs`. Never push to `upstream` (its push URL is disabled).
 
 ## Intentionally *not* rebranded
 `LICENSE` keeps upstream's MIT notice (ours is added next to it), `CHANGELOG.md`, `docs/`,
-Cloudflare worker/bucket names, and the `gwt-*` internal identifiers (avoids needless merge conflicts).
+Cloudflare worker/bucket names, and the `tt-*` internal identifiers (avoids needless merge conflicts).
 
 ## Needs your own accounts (not automatable)
 - Google Analytics: set `PUBLIC_GA_ID` at build time (upstream's ID was removed).

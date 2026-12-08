@@ -151,8 +151,8 @@ export async function continueScreenshotWorkflow(displayId: number) {
     }
 
     // Store screenshot
-    localStorage.setItem('gwt-global-screenshot', dataUrl);
-    localStorage.setItem('gwt-global-screenshot-timestamp', Date.now().toString());
+    localStorage.setItem('tt-global-screenshot', dataUrl);
+    localStorage.setItem('tt-global-screenshot-timestamp', Date.now().toString());
 
     console.log('[GlobalHotkeys] Screenshot stored, navigating to tool...');
 
@@ -163,7 +163,7 @@ export async function continueScreenshotWorkflow(displayId: number) {
     if (typeof window !== 'undefined') {
       const currentPath = window.location.pathname;
       if (currentPath === '/tools/screenshot') {
-        window.dispatchEvent(new CustomEvent('gwt:global-screenshot-ready'));
+        window.dispatchEvent(new CustomEvent('tt:global-screenshot-ready'));
       } else {
         window.location.href = '/tools/screenshot';
       }
@@ -249,7 +249,7 @@ export async function handleGlobalScreenshot() {
       console.log('[GlobalHotkeys] Storing thumbnails, size:', thumbnailsJson.length, 'bytes');
 
       try {
-        localStorage.setItem('gwt-screen-thumbnails', thumbnailsJson);
+        localStorage.setItem('tt-screen-thumbnails', thumbnailsJson);
         console.log('[GlobalHotkeys] Thumbnails stored successfully');
       } catch (err) {
         console.error('[GlobalHotkeys] Failed to store thumbnails:', err);
@@ -328,8 +328,8 @@ export async function handleGlobalScreenshot() {
     }
 
     // Store screenshot
-    localStorage.setItem('gwt-global-screenshot', dataUrl);
-    localStorage.setItem('gwt-global-screenshot-timestamp', Date.now().toString());
+    localStorage.setItem('tt-global-screenshot', dataUrl);
+    localStorage.setItem('tt-global-screenshot-timestamp', Date.now().toString());
 
     console.log('[GlobalHotkeys] Screenshot stored, navigating to tool...');
 
@@ -340,7 +340,7 @@ export async function handleGlobalScreenshot() {
     if (typeof window !== 'undefined') {
       const currentPath = window.location.pathname;
       if (currentPath === '/tools/screenshot') {
-        window.dispatchEvent(new CustomEvent('gwt:global-screenshot-ready'));
+        window.dispatchEvent(new CustomEvent('tt:global-screenshot-ready'));
       } else {
         window.location.href = '/tools/screenshot';
       }

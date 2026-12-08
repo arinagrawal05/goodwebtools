@@ -30,12 +30,12 @@ const TILE_COLORS: Record<number, string> = {
 // Slide 130ms ease-in-out (transform-only); pop/spawn keyframes fire after the
 // slide lands. All motion is disabled under prefers-reduced-motion.
 const KEYFRAMES = `
-@keyframes gwt2048-pop { 0% { scale: 1; } 55% { scale: 1.18; } 100% { scale: 1; } }
-@keyframes gwt2048-spawn { 0% { scale: 0.4; opacity: 0; } 100% { scale: 1; opacity: 1; } }
-.gwt2048-pop { animation: gwt2048-pop 170ms ease-out 120ms both; }
-.gwt2048-spawn { animation: gwt2048-spawn 160ms ease-out 110ms both; }
+@keyframes tt2048-pop { 0% { scale: 1; } 55% { scale: 1.18; } 100% { scale: 1; } }
+@keyframes tt2048-spawn { 0% { scale: 0.4; opacity: 0; } 100% { scale: 1; opacity: 1; } }
+.tt2048-pop { animation: tt2048-pop 170ms ease-out 120ms both; }
+.tt2048-spawn { animation: tt2048-spawn 160ms ease-out 110ms both; }
 @media (prefers-reduced-motion: reduce) {
-  .gwt2048-pop, .gwt2048-spawn { animation: none; }
+  .tt2048-pop, .tt2048-spawn { animation: none; }
 }
 `;
 
@@ -196,7 +196,7 @@ export default function Game2048({ lang = 'en' }: { lang?: Lang }) {
           <div className="pointer-events-none absolute inset-1">
             {tiles.map(tile => (
               <div key={tile.id} className="absolute left-0 top-0 h-1/4 w-1/4 transition-transform duration-[130ms] ease-in-out will-change-transform motion-reduce:transition-none" style={tileStyle(tile.r, tile.c)}>
-                <div className={`m-1 flex h-[calc(100%-0.5rem)] items-center justify-center border-2 border-border font-black tabular-nums ${fontFor(tile.value)} ${TILE_COLORS[tile.value] ?? 'bg-fuchsia-700 text-white'} ${tile.justMerged ? 'gwt2048-pop' : ''} ${tile.isNew ? 'gwt2048-spawn' : ''}`}>
+                <div className={`m-1 flex h-[calc(100%-0.5rem)] items-center justify-center border-2 border-border font-black tabular-nums ${fontFor(tile.value)} ${TILE_COLORS[tile.value] ?? 'bg-fuchsia-700 text-white'} ${tile.justMerged ? 'tt2048-pop' : ''} ${tile.isNew ? 'tt2048-spawn' : ''}`}>
                   {tile.value}
                 </div>
               </div>
