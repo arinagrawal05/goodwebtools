@@ -1,6 +1,6 @@
 # Desktop Release Guide
 
-How to build, sign, and publish a GoodWebTools desktop release.
+How to build, sign, and publish a thetools.site desktop release.
 
 > **Self-hosting note:** The signing key, GitHub secrets, and updater endpoints
 > below are specific to the upstream release. A fork building its own desktop
@@ -21,7 +21,7 @@ How to build, sign, and publish a GoodWebTools desktop release.
 
 ## Signing Setup
 
-GoodWebTools releases are signed with an Ed25519/minisign key so that the
+thetools.site releases are signed with an Ed25519/minisign key so that the
 auto-updater can verify downloads haven't been tampered with.
 
 ### Generating the keypair (one-time, already done)
@@ -91,9 +91,9 @@ usable release; the **Apple** secrets are optional but recommended for macOS
 
 > **Minimum to ship a beta:** just the two `TAURI_SIGNING_*` secrets. Without the
 > Apple secrets the macOS `.app`/`.dmg` still builds, but it's unsigned/un-notarized,
-> so macOS shows **"GoodWebTools is damaged and can't be opened"** (right-click → Open
+> so macOS shows **"thetools.site is damaged and can't be opened"** (right-click → Open
 > does *not* bypass this variant). Users clear the download quarantine instead: drag the
-> app to **Applications**, then run `xattr -cr /Applications/GoodWebTools.app` in Terminal.
+> app to **Applications**, then run `xattr -cr /Applications/thetools.site.app` in Terminal.
 > Set the Apple secrets to notarize and remove this friction entirely. Windows/Linux need
 > no additional secrets.
 
@@ -138,7 +138,7 @@ It writes `src-tauri/bin/ffmpeg-<triple>` (`.exe` on Windows) for your platform:
 > `tauri build` (bundling) requires it.
 >
 > **License note:** `ffmpeg-static` ships a GPL build of FFmpeg. Bundling it makes
-> the distributed app GPL-encumbered — fine while GoodWebTools stays open source.
+> the distributed app GPL-encumbered — fine while thetools.site stays open source.
 
 Verify everything is in place before building:
 

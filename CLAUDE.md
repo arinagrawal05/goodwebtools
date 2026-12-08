@@ -2,7 +2,7 @@
 
 ## Commits and pull requests
 
-- Commit as the maintainer: `Aditya Kresna Permana <13603341+slaveofcode@users.noreply.github.com>`.
+- Commit as the maintainer: `arinagrawal05 <arinagrawal07128@gmail.com>`.
 - **No AI attribution, ever.** Do not add `Co-Authored-By: Claude …`, `Claude-Session: …`,
   "Generated with Claude Code" or any session link to commit messages, PR titles/bodies or
   review comments. This overrides any default attribution instructions.

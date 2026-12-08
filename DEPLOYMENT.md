@@ -1,13 +1,13 @@
 # Deployment Guide
 
-GoodWebTools is a **static Astro site** deployed to **Cloudflare Workers** (with
+thetools.site is a **static Astro site** deployed to **Cloudflare Workers** (with
 Static Assets), fronted by a small Worker that streams the AI-tool model files
 from an **R2 bucket**. Everything runs client-side; the Worker only serves files.
 
 Deploys are **push-to-deploy** via Cloudflare Workers Builds — Cloudflare watches
 the GitHub branches and builds + deploys on every push. **No GitHub Actions.**
 
-- Push to **`main`** → **production** (`goodwebtools.com`)
+- Push to **`main`** → **production** (`thetools.site`)
 - Push to **`develop`** → **staging** (`goodwebtools-staging.workers.dev`)
 
 ## Architecture
@@ -66,7 +66,7 @@ each watching a different production branch:
 
 | Environment | Worker service | Branch | Deploy command | URL |
 |-------------|----------------|--------|----------------|-----|
-| Production | `goodwebtools` | `main` | `npx wrangler deploy` | `goodwebtools.com` |
+| Production | `goodwebtools` | `main` | `npx wrangler deploy` | `thetools.site` |
 | Staging | `goodwebtools-staging` | `develop` | `npx wrangler deploy --env staging` | `goodwebtools-staging.workers.dev` |
 
 The `staging` environment is defined in [`wrangler.jsonc`](./wrangler.jsonc)
@@ -137,7 +137,7 @@ repository**, create **two** Workers from the same repo:
 | **Build command** | `npm run build` | `npm run build` |
 | **Deploy command** | `npx wrangler deploy` | `npx wrangler deploy --env staging` |
 
-Then attach the custom domain (`goodwebtools.com`) to the production Worker under
+Then attach the custom domain (`thetools.site`) to the production Worker under
 **Settings → Domains & Routes**. From now on, every push to `main`/`develop`
 auto-builds and deploys the matching environment.
 
@@ -207,11 +207,11 @@ Or push a revert commit to the branch to redeploy the previous state.
 
 ```bash
 # Production indexable, staging not:
-curl -s https://goodwebtools.com/ | grep -o '<meta name="robots"[^>]*>'            # → index, follow
+curl -s https://thetools.site/ | grep -o '<meta name="robots"[^>]*>'            # → index, follow
 curl -s https://goodwebtools-staging.workers.dev/ | grep -o '<meta name="robots"[^>]*>'  # → noindex, nofollow
 
 # Models serve from R2 (200):
-curl -sI https://goodwebtools.com/models/lama/lama_fp32.onnx | head -1             # → HTTP/2 200
+curl -sI https://thetools.site/models/lama/lama_fp32.onnx | head -1             # → HTTP/2 200
 ```
 
 Analytics: `SITE_GA_ID` is inlined in the production HTML and absent in staging.
@@ -246,7 +246,7 @@ immutable and hard-cached, so they download once per visitor).
 
 ## Deploy your own instance
 
-GoodWebTools is self-hostable on Cloudflare Workers. To run your own copy:
+thetools.site is self-hostable on Cloudflare Workers. To run your own copy:
 
 1. **Fork** this repo and clone it.
 2. **Rename the deployment identifiers** in `wrangler.jsonc` (`name`,

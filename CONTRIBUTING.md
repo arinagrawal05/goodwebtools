@@ -1,13 +1,13 @@
-# Contributing to GoodWebTools
+# Contributing to thetools.site
 
-Thanks for wanting to help! GoodWebTools is a collection of privacy-first tools
+Thanks for wanting to help! thetools.site is a collection of privacy-first tools
 that run entirely in the browser. Contributions — new tools, fixes, docs — are
 welcome.
 
 ## Setup
 
 ```bash
-git clone https://github.com/slaveofcode/goodwebtools
+git clone https://github.com/arinagrawal05/goodwebtools
 cd goodwebtools
 npm install --legacy-peer-deps   # a peer-dep conflict (tfjs/upscaler) needs this
 npm run dev                      # http://localhost:4321
@@ -66,5 +66,5 @@ That's it — no routing or page files to touch.
 
 ## Reporting bugs / ideas
 
-Use the issue templates, or start a [Discussion](https://github.com/slaveofcode/goodwebtools/discussions).
+Use the issue templates, or start a [Discussion](https://github.com/arinagrawal05/goodwebtools/discussions).
 By contributing you agree to the [Code of Conduct](./CODE_OF_CONDUCT.md).

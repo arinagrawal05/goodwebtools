@@ -45,3 +45,4 @@ docs/superpowers/specs/2026-08-09-api-client-design.md
 /blob-report/
 /playwright/.cache/
 dist-extension/
+.vercel

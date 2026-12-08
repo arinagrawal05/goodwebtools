@@ -1,6 +1,6 @@
 # Security Policy
 
-GoodWebTools runs entirely in the browser — files never leave your device — so
+thetools.site runs entirely in the browser — files never leave your device — so
 the attack surface is small, but we take reports seriously.
 
 ## Reporting a vulnerability
