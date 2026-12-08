@@ -22,7 +22,7 @@ const BUY_ME_A_COFFEE = 'https://buymeacoffee.com/arinbuilds';
 const SKIP = [
   /^node_modules\//, /^\.git\//, /^\.astro\//, /^dist\//, /^docs\//, /^brand\//,
   /^CHANGELOG\.md$/, /^LICENSE$/, /package-lock\.json$/, /Cargo\.lock$/,
-  /^scripts\/rebrand\.mjs$/, /^scripts\/sync-upstream\.sh$/,
+  /^scripts\/rebrand\.mjs$/, /hash\.lib\.test\.ts$/, /^src\/vendor\//, /^extension\/vendor\//, /^scripts\/sync-upstream\.sh$/,
   // test fixtures whose bytes are generated from the old name
   /^scripts\/make-media-fixtures\.sh$/, /media-tags\.node\.test\.ts$/,
 ];
@@ -36,6 +36,22 @@ const GLOBAL_RULES = [
   [/GoodWebTools/g, NAME],
   [/com\.goodwebtools\.app/g, 'site.thetools.app'],
   [/goodwebtools\.com/g, DOMAIN],
+  [/contact \[at\] goodwebtools \[dot\] com/g, 'contact [at] thetools [dot] site'],
+  // identifiers / resource names (the GitHub repo name itself stays: it is the real repo)
+  [/goodwebtools_priv\.pem/g, 'thetools-site_priv.pem'],
+  [/goodwebtools_\$\{/g, 'thetools.site_${'],
+  [/goodwebtools-/g, 'thetools-site-'],
+  [/"name": "goodwebtools"/g, '"name": "thetools-site"'],
+  [/^name = "goodwebtools"/gm, 'name = "thetools-site"'],
+  [/'goodwebtools'/g, "'thetools.site'"],
+  [/GOODWEBTOOLS/g, 'THETOOLS.SITE'],
+  [/"name": "gwt",/g, '"name": "thetools-site",'],
+  [/GWT_FIRST_RUN_DONE/g, 'TT_FIRST_RUN_DONE'],
+  [/GWT Workspace/g, 'thetools.site Workspace'],
+  [/a GWT tool/g, 'a thetools.site tool'],
+  // internal id prefix gwt -> tt (keeps the .gwtenc/.gwtvault file formats and GWTENC magic)
+  [/(?<![A-Za-z0-9])gwt(?!enc|vault)/g, "tt"],
+  [/GwtCapture/g, 'TtCapture'],
 ];
 
 // ---- palette (explicit file list: user-data colours in tests/tools stay put) ---
@@ -125,6 +141,10 @@ for (const f of files.filter(wanted)) {
   if (FILE_RULES[f]) apply(f, FILE_RULES[f]);
   if (/^src\/islands\/media\/.*\.tsx$/.test(f)) apply(f, [[/accent-violet-600/g, 'accent-accent']]);
 }
+
+// Lockfiles: only our own package name.
+apply('package-lock.json', [[/"name": "gwt"/g, '"name": "thetools-site"']]);
+apply('src-tauri/Cargo.lock', [[/^name = "goodwebtools"/gm, 'name = "thetools-site"']]);
 
 // Text on the clay accent must be ink, not white (contrast).
 for (const f of ['extension/popup.css', 'extension/sidepanel.css']) {
