@@ -1,5 +1,5 @@
 /**
- * GoodWebTools edge Worker.
+ * thetools.site edge Worker.
  *
  * Serves ML model files from an R2 bucket at /models/* (no 25 MB asset limit,
  * same-origin so the privacy promise holds), and delegates every other request

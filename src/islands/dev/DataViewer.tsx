@@ -16,9 +16,9 @@ const PAGE = 100;
 const LARGE_TEXT = 300_000;
 
 const SAMPLES: Record<DataFormat, string> = {
-  json: '{\n  "name": "GoodWebTools",\n  "version": 2,\n  "free": true,\n  "tags": ["privacy", "offline", "fast"],\n  "owner": { "city": "Jakarta", "since": 2024, "site": null }\n}',
-  yaml: 'name: GoodWebTools\nversion: 2\nfree: true\ntags:\n  - privacy\n  - offline\n  - fast\nowner:\n  city: Jakarta\n  since: 2024\n  site: null\n',
-  toml: 'name = "GoodWebTools"\nversion = 2\nfree = true\ntags = ["privacy", "offline", "fast"]\n\n[owner]\ncity = "Jakarta"\nsince = 2024\n',
+  json: '{\n  "name": "thetools.site",\n  "version": 2,\n  "free": true,\n  "tags": ["privacy", "offline", "fast"],\n  "owner": { "city": "Jakarta", "since": 2024, "site": null }\n}',
+  yaml: 'name: thetools.site\nversion: 2\nfree: true\ntags:\n  - privacy\n  - offline\n  - fast\nowner:\n  city: Jakarta\n  since: 2024\n  site: null\n',
+  toml: 'name = "thetools.site"\nversion = 2\nfree = true\ntags = ["privacy", "offline", "fast"]\n\n[owner]\ncity = "Jakarta"\nsince = 2024\n',
 };
 
 const TR: Record<Lang, {

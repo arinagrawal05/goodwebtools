@@ -15,7 +15,7 @@ async function fakeInstalledExtension(page: Page) {
 
 test('the /extension page sells the extension with an Add to Chrome link (EN + ID)', async ({ page }) => {
   await page.goto('/extension');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('GoodWebTools for Chrome');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('thetools.site for Chrome');
   await expect(page.getByTestId('add-to-chrome')).toHaveAttribute('href', STORE);
   await expect(page.locator('img[src="/extension/04-recording.webp"]')).toHaveCount(1);
   await page.goto('/id/extension');

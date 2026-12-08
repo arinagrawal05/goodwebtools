@@ -50,7 +50,7 @@ export default function DesktopSettings() {
   if (!isDesktop) {
     return (
       <p className="text-sm text-muted-foreground">
-        Desktop settings are only available in the GoodWebTools desktop app.
+        Desktop settings are only available in the thetools.site desktop app.
       </p>
     );
   }
@@ -60,7 +60,7 @@ export default function DesktopSettings() {
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm font-medium">Show in system tray</p>
-          <p className="text-xs text-muted-foreground">Keep GoodWebTools accessible from the menu bar</p>
+          <p className="text-xs text-muted-foreground">Keep thetools.site accessible from the menu bar</p>
         </div>
         <button
           role="switch"
@@ -79,7 +79,7 @@ export default function DesktopSettings() {
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm font-medium">Launch at login</p>
-          <p className="text-xs text-muted-foreground">Start GoodWebTools when you log in</p>
+          <p className="text-xs text-muted-foreground">Start thetools.site when you log in</p>
         </div>
         <button
           role="switch"

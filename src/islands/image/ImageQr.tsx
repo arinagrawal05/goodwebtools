@@ -64,7 +64,7 @@ const TR: Record<Lang, {
 export default function ImageQr({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
   const [file, setFile] = useState<File | null>(null);
-  const [content, setContent] = useState('https://goodwebtools.com');
+  const [content, setContent] = useState('https://thetools.site');
   const [corner, setCorner] = useState<QrCorner>('bottom-right');
   const [sizePercent, setSizePercent] = useState(18);
   const [card, setCard] = useState(true);

@@ -59,7 +59,7 @@ for (const t of tools) {
   const glyph = glyphInner(t.icon);
   if (!glyph) missing.push(`${t.id}:${t.icon || '?'}`);
   const g = glyph || '<circle cx="12" cy="12" r="8"/><path d="M12 8v4"/><path d="M12 16h.01"/>';
-  const color = CAT_COLOR[t.category] || '#7c3aed';
+  const color = CAT_COLOR[t.category] || '#D97757';
   for (const [size, pad] of [[192, 44], [512, 120], [180, 30]]) {
     const png = await sharp(Buffer.from(tile(size, g, color, pad))).png().toBuffer();
     writeFileSync(`${OUT}/${t.id}-${size}.png`, png);

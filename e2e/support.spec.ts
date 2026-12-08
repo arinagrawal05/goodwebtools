@@ -3,10 +3,10 @@ import { test, expect } from '@playwright/test';
 test('support page renders with the Buy me a coffee button', async ({ page }) => {
   const res = await page.goto('/support');
   expect(res?.status()).toBe(200);
-  await expect(page.getByRole('heading', { name: /Support GoodWebTools/i })).toBeVisible();
-  // The CTA is a plain link that opens Polar's hosted checkout in a new tab
-  // (scoped by its Polar href — the header coffee icon shares the label).
-  const cta = page.locator('a[href*="buy.polar.sh"]');
+  await expect(page.getByRole('heading', { name: /Support thetools.site/i })).toBeVisible();
+  // The CTA is a plain link that opens the Buy Me a Coffee page in a new tab
+  // (scoped by its Buy Me a Coffee href — the header coffee icon shares the label).
+  const cta = page.locator('a[href*="buymeacoffee.com"]');
   await expect(cta).toBeVisible();
   await expect(cta).toHaveAttribute('target', '_blank');
   await expect(cta).toContainText('Buy me a coffee');

@@ -33,7 +33,7 @@ or, for an online purchase:
 Then:
 
 1. Open [Image Watermark](/tools/image-watermark/) and drop the cropped image. You can also paste it with ⌘V / Ctrl+V.
-2. Replace the default text in **Watermark text**. It starts as "© GoodWebTools", so delete that and type your own line. The field is a single line, so keep it short.
+2. Replace the default text in **Watermark text**. It starts as "© thetools.site", so delete that and type your own line. The field is a single line, so keep it short.
 3. Under **Layout**, choose **Tiled**. It repeats the text diagonally across the whole card, so cropping out one corner doesn't remove it. **Diagonal** puts a single line through the centre, and **Corner** puts one stamp in the bottom-right, which is easy to cut off. For an ID copy, Tiled is the strongest choice.
 4. Lower **Scale**. Text size is measured against the image's shorter side, so a long sentence at the default 30% will be large. Somewhere around 10–20% usually lets each line fit while staying readable.
 5. Set **Opacity** so the card underneath stays readable. The slider goes from 10% to 100%. Around 35–50% is usually enough to be obvious without hiding the details the recipient needs to check.

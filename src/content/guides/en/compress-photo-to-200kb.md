@@ -53,7 +53,7 @@ If you just need a file under a number, the [Compress to Size](/tools/compress-t
 - **Location data is removed.** Re-encoding writes a fresh file, so the EXIF metadata (including GPS location) from your phone is not carried over. This is a good thing for a file you are sending to strangers.
 - **Do not compress the same file over and over.** Each JPEG save loses a little more detail. Always start again from the original or the resized file and change the slider, rather than compressing the compressed output.
 
-Your photos are processed in your browser and are not uploaded to GoodWebTools, which matters when the file is an ID card, diploma or family card.
+Your photos are processed in your browser and are not uploaded to thetools.site, which matters when the file is an ID card, diploma or family card.
 
 ## FAQ
 

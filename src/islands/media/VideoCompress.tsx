@@ -244,7 +244,7 @@ export default function VideoCompress({ lang = 'en' }: { lang?: Lang }) {
         <label className="flex flex-col gap-1">
           <span className="flex h-4 items-center font-bold uppercase tracking-wide text-muted-foreground">Audio</span>
           <span className="flex h-9 items-center gap-2">
-            <input type="checkbox" checked={keepAudio} onChange={e => setKeepAudio(e.target.checked)} className="h-4 w-4 accent-violet-600" />
+            <input type="checkbox" checked={keepAudio} onChange={e => setKeepAudio(e.target.checked)} className="h-4 w-4 accent-accent" />
             <span className="font-bold uppercase tracking-wide text-muted-foreground">{t.keepAudio}</span>
           </span>
           <span className="h-4" />

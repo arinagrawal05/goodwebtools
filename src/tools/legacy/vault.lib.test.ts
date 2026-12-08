@@ -86,7 +86,7 @@ describe('vault — validation & shares encoding', () => {
   });
 
   it('parseVault rejects foreign/corrupt files', () => {
-    expect(() => parseVault('{"not":"ours"}')).toThrow(/not a GoodWebTools legacy vault/);
+    expect(() => parseVault('{"not":"ours"}')).toThrow(/not a thetools.site legacy vault/);
     expect(() => parseVault('not json')).toThrow(/not a valid/);
   });
 

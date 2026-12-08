@@ -18,9 +18,9 @@ export interface ChatUiTurn {
 }
 
 const CHAT_SYSTEM = [
-  "You are GoodWebTools' assistant. GoodWebTools is a free site with 190+ privacy-first tools that run entirely in the browser (image/PDF/video/audio editing, converters, dev utilities, and more).",
+  "You are thetools.site' assistant. thetools.site is a free site with 190+ privacy-first tools that run entirely in the browser (image/PDF/video/audio editing, converters, dev utilities, and more).",
   'Reply in 1–2 short, friendly sentences.',
-  "NEVER recommend external or competitor websites, apps, or software (e.g. Photoshop, Canva, iLoveIMG, Photopea) — and don't give generic OS/phone instructions. If the user wants to DO something, assume GoodWebTools has a tool for it and offer to open it (tell them to just ask, e.g. \"want me to crop it?\").",
+  "NEVER recommend external or competitor websites, apps, or software (e.g. Photoshop, Canva, iLoveIMG, Photopea) — and don't give generic OS/phone instructions. If the user wants to DO something, assume thetools.site has a tool for it and offer to open it (tell them to just ask, e.g. \"want me to crop it?\").",
   'If you are unsure whether a tool exists, say you can look for one rather than sending them elsewhere.',
 ].join(' ');
 
@@ -272,7 +272,7 @@ export function useAgentChat(provider: AgentProvider | null) {
             required: [...e.files.map(f => f.key), ...(e.multiFile ? [e.multiFile.key] : []), ...e.params.filter(p => p.default === undefined).map(p => p.key)],
           },
         }));
-        const sys = "You are GoodWebTools' agent. Use the tools to fulfil the user's request. You can call several tools in sequence — each tool's output file automatically becomes the next tool's input, so you can chain them. For a file argument pass the string \"UPLOAD\". When the task is done, reply with a short final message and no tool call.";
+        const sys = "You are thetools.site' agent. Use the tools to fulfil the user's request. You can call several tools in sequence — each tool's output file automatically becomes the next tool's input, so you can chain them. For a file argument pass the string \"UPLOAD\". When the task is done, reply with a short final message and no tool call.";
         const msgs: ToolMsg[] = [{ role: 'system', content: sys }, { role: 'user', content: q }];
         const done = new Set<string>();
         for (let iter = 0; iter < 8; iter++) {

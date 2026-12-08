@@ -423,7 +423,7 @@ export default function ScreenRecorder({ lang = 'en' }: { lang?: Lang }) {
                 setRegionMode(e.target.checked);
                 if (!e.target.checked) setSelectedRegion(null);
               }}
-              className="h-4 w-4 accent-violet-600"
+              className="h-4 w-4 accent-accent"
             />
             <span className="font-bold uppercase tracking-wide text-muted-foreground">Record specific region</span>
           </label>
@@ -444,13 +444,13 @@ export default function ScreenRecorder({ lang = 'en' }: { lang?: Lang }) {
       )}
 
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={withMic} disabled={recording || stopping} onChange={e => setWithMic(e.target.checked)} className="h-4 w-4 accent-violet-600" />
+        <input type="checkbox" checked={withMic} disabled={recording || stopping} onChange={e => setWithMic(e.target.checked)} className="h-4 w-4 accent-accent" />
         <span className="font-bold uppercase tracking-wide text-muted-foreground">{t.micLabel}</span>
       </label>
 
       {inTauriApp && (
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={hideWindow} disabled={recording || stopping} onChange={e => setHideWindow(e.target.checked)} className="h-4 w-4 accent-violet-600" />
+          <input type="checkbox" checked={hideWindow} disabled={recording || stopping} onChange={e => setHideWindow(e.target.checked)} className="h-4 w-4 accent-accent" />
           <span className="font-bold uppercase tracking-wide text-muted-foreground">Hide window during recording</span>
         </label>
       )}

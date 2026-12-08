@@ -5,7 +5,7 @@ import { categories, categoryDescriptions } from '@/registry/categories';
 import { guidesFor, splitGuideId } from '@/lib/guides';
 import type { LlmsData, LlmsTool } from './llms';
 
-export const ORIGIN = 'https://goodwebtools.com';
+export const ORIGIN = 'https://thetools.site';
 
 /** Tools that exist on the web site (desktop-only tools are left out). */
 export function webTools(): LlmsTool[] {

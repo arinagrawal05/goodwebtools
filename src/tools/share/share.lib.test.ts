@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { shareIntentUrl, canNativeShare, SHARE_CHANNELS } from './share.lib';
 
-const target = { url: 'https://goodwebtools.com/tools/json-format', title: 'JSON Formatter', text: 'Format & validate JSON' };
+const target = { url: 'https://thetools.site/tools/json-format', title: 'JSON Formatter', text: 'Format & validate JSON' };
 const encUrl = encodeURIComponent(target.url);
 const encText = encodeURIComponent(target.text);
 

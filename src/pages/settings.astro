@@ -7,7 +7,7 @@ import PermissionStatus from '@/islands/settings/PermissionStatus';
 import UpdateChecker from '@/islands/UpdateChecker';
 ---
 
-<Base title="Settings" description="Configure GoodWebTools preferences, global hotkeys, and desktop features." ads={false}>
+<Base title="Settings" description="Configure thetools.site preferences, global hotkeys, and desktop features." ads={false}>
   <main class="page-container py-8">
     <nav aria-label="Breadcrumb" class="mb-4">
       <ol class="flex items-center gap-1 text-sm font-bold uppercase tracking-wide text-muted-foreground">
@@ -30,7 +30,7 @@ import UpdateChecker from '@/islands/UpdateChecker';
         <div class="border-2 border-border bg-background p-6 shadow-brutal">
           <h2 class="mb-4 text-xl font-bold uppercase tracking-tight">Global Hotkeys</h2>
           <p class="mb-6 text-sm text-muted-foreground">
-            Configure system-wide keyboard shortcuts. These hotkeys work even when GoodWebTools is not focused.
+            Configure system-wide keyboard shortcuts. These hotkeys work even when thetools.site is not focused.
             <strong class="text-foreground">Desktop app only</strong> — not available in browser.
           </p>
           <HotkeySettings client:load />
@@ -71,7 +71,7 @@ import UpdateChecker from '@/islands/UpdateChecker';
         <div class="border-2 border-border bg-background p-6 shadow-brutal">
           <h2 class="mb-4 text-xl font-bold uppercase tracking-tight">Updates</h2>
           <p class="mb-6 text-sm text-muted-foreground">
-            Check for and install GoodWebTools updates.
+            Check for and install thetools.site updates.
             <strong class="text-foreground">Desktop app only.</strong>
           </p>
           <UpdateChecker client:load />

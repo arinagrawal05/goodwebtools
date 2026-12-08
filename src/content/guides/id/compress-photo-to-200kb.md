@@ -53,7 +53,7 @@ Kalau yang penting file pasti di bawah angka tertentu, coba tool [Kompres ke Uku
 - **Data lokasi ikut terhapus.** Karena file disusun ulang, metadata EXIF dari HP (termasuk lokasi GPS) tidak ikut terbawa. Ini bagus untuk dokumen yang dikirim ke pihak lain.
 - **Jangan kompres berulang-ulang.** Setiap kali disimpan ulang sebagai JPEG, detail foto berkurang sedikit. Mulailah selalu dari foto asli atau hasil resize, lalu geser slidernya. Jangan mengompres hasil kompresan.
 
-Foto Anda diproses di browser dan tidak diunggah ke server GoodWebTools. Ini penting kalau file itu berupa KTP, KK, atau ijazah.
+Foto Anda diproses di browser dan tidak diunggah ke server thetools.site. Ini penting kalau file itu berupa KTP, KK, atau ijazah.
 
 ## FAQ
 

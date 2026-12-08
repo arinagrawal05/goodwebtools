@@ -7,7 +7,7 @@ import { canInstallExtension, isSnoozed, promoAngle, PROMO_DISMISS_KEY, type Pro
 
 const TR: Record<Lang, { title: string; add: string; more: string; dismiss: string; pitch: Record<PromoAngle, string> }> = {
   en: {
-    title: 'Get the free GoodWebTools extension',
+    title: 'Get the free thetools.site extension',
     add: 'Add to Chrome — free',
     more: 'Learn more',
     dismiss: 'Hide for 30 days',
@@ -19,7 +19,7 @@ const TR: Record<Lang, { title: string; add: string; more: string; dismiss: stri
     },
   },
   id: {
-    title: 'Pasang ekstensi GoodWebTools gratis',
+    title: 'Pasang ekstensi thetools.site gratis',
     add: 'Tambahkan ke Chrome — gratis',
     more: 'Selengkapnya',
     dismiss: 'Sembunyikan 30 hari',

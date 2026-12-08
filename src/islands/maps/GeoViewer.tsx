@@ -75,8 +75,8 @@ export default function GeoViewer({ lang = 'en' }: { lang?: Lang }) {
     const existing = map.getSource('geo') as GeoJSONSource | undefined;
     if (existing) { existing.setData(fcRef.current); return; }
     map.addSource('geo', { type: 'geojson', data: fcRef.current });
-    map.addLayer({ id: 'geo-fill', type: 'fill', source: 'geo', paint: { 'fill-color': '#7c3aed', 'fill-opacity': 0.2 } });
-    map.addLayer({ id: 'geo-line', type: 'line', source: 'geo', paint: { 'line-color': '#7c3aed', 'line-width': 2.5 } });
+    map.addLayer({ id: 'geo-fill', type: 'fill', source: 'geo', paint: { 'fill-color': '#D97757', 'fill-opacity': 0.2 } });
+    map.addLayer({ id: 'geo-line', type: 'line', source: 'geo', paint: { 'line-color': '#D97757', 'line-width': 2.5 } });
     map.addLayer({ id: 'geo-point', type: 'circle', source: 'geo', paint: { 'circle-radius': 5, 'circle-color': '#dc2626', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
   };
 

@@ -22,7 +22,7 @@ export interface ToolFaq {
  * layer can go per-language later.
  */
 export interface ToolSeoContent {
-  /** Optimized <title> body ("| GoodWebTools" is appended). ~45-55 chars. */
+  /** Optimized <title> body ("| thetools.site" is appended). ~45-55 chars. */
   title?: string;
   /** Unique meta/OG description. ~150-160 chars. */
   description?: string;

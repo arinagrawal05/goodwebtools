@@ -74,7 +74,7 @@ export function formatWhen(iso) {
 }
 
 /** Subject, plain text and HTML for a stored report. */
-export function reportSummary({ id, prefix, report, file, site = 'https://goodwebtools.com' }) {
+export function reportSummary({ id, prefix, report, file, site = 'https://thetools.site' }) {
   const app = report?.app || {};
   const err = report?.error;
   const ua = clean(report?.browser?.userAgent, 400);
@@ -96,11 +96,11 @@ export function reportSummary({ id, prefix, report, file, site = 'https://goodwe
     ['User message', message ? `Yes — ${message.length} characters` : 'No'],
     ['Report ID', clean(id)],
   ];
-  const subject = `[GoodWebTools] New report: ${tool}${err?.message ? ` — ${clean(err.message, 70)}` : ''}`;
+  const subject = `[thetools.site] New report: ${tool}${err?.message ? ` — ${clean(err.message, 70)}` : ''}`;
 
   const pad = Math.max(...rows.map(([k]) => k.length)) + 2;
   const text = [
-    'New problem report on GoodWebTools',
+    'New problem report on thetools.site',
     '==================================',
     '',
     ...rows.map(([k, val]) => `${`${k}:`.padEnd(pad)}${val}`),
@@ -120,11 +120,11 @@ export function reportSummary({ id, prefix, report, file, site = 'https://goodwe
 
   const e = escapeHtml;
   const btn = (href, label, primary) =>
-    `<a href="${e(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border:2px solid #0a0a0a;background:${primary ? '#7c3aed' : '#ffffff'};color:${primary ? '#ffffff' : '#0a0a0a'};font-weight:700;text-decoration:none;font-size:14px">${e(label)}</a>`;
+    `<a href="${e(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border:2px solid #141413;background:${primary ? '#D97757' : '#ffffff'};color:${primary ? '#ffffff' : '#141413'};font-weight:700;text-decoration:none;font-size:14px">${e(label)}</a>`;
   const html = `<!doctype html><html><body style="margin:0;padding:0;background:#f4f1ea">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ea;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:3px solid #0a0a0a;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0a0a0a">
-<tr><td style="background:#7c3aed;color:#ffffff;padding:16px 20px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase">GoodWebTools · New problem report</td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:3px solid #141413;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#141413">
+<tr><td style="background:#D97757;color:#ffffff;padding:16px 20px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase">thetools.site · New problem report</td></tr>
 <tr><td style="padding:20px 20px 4px">
 <div style="font-size:22px;font-weight:800;line-height:1.25">${e(tool)}</div>
 <div style="margin-top:6px;font-size:15px;color:${err ? '#b91c1c' : '#555555'}">${e(errorText)}</div>
@@ -138,7 +138,7 @@ ${rows.slice(2).map(([k, val]) => `<tr><td style="padding:7px 12px 7px 0;color:#
 ${toolUrl ? btn(toolUrl, 'Open the tool', true) : ''}${btn(R2_DASHBOARD, 'Open in Cloudflare R2', !toolUrl)}
 <div style="font-size:12px;color:#666666;margin-top:4px">Report files: <span style="font-family:Menlo,Consolas,monospace">${e(R2_BUCKET)}/${e(path)}</span></div>
 </td></tr>
-<tr><td style="padding:12px 20px 18px;border-top:2px solid #0a0a0a;font-size:12px;color:#666666;line-height:1.5">
+<tr><td style="padding:12px 20px 18px;border-top:2px solid #141413;font-size:12px;color:#666666;line-height:1.5">
 The user's message and file aren't included in this email, so personal data stays in one private place. Triage the report in Cloudflare, or ask Claude with the gwt-resolve-tool-issue skill.
 ${ua ? `<div style="margin-top:8px;color:#999999;word-break:break-all">User agent: ${e(ua)}</div>` : ''}
 </td></tr>
@@ -149,9 +149,9 @@ ${ua ? `<div style="margin-top:8px;color:#999999;word-break:break-all">User agen
 
 /** A complete RFC 5322 message: multipart/alternative (plain text + HTML), UTF-8, base64 parts. */
 export function buildReportEmail({ from, to, subject, text, html, now = new Date(), messageId, boundary }) {
-  const domain = String(from).split('@')[1] || 'goodwebtools.com';
+  const domain = String(from).split('@')[1] || 'thetools.site';
   const head = [
-    `From: GoodWebTools Reports <${from}>`,
+    `From: thetools.site Reports <${from}>`,
     `To: <${to}>`,
     `Subject: ${encodeHeader(subject)}`,
     `Date: ${now.toUTCString().replace('GMT', '+0000')}`,
@@ -177,8 +177,8 @@ export function buildReportEmail({ from, to, subject, text, html, now = new Date
  */
 export async function notifyReportByEmail(env, details) {
   if (!env.REPORT_EMAIL) return false;
-  const from = env.REPORT_EMAIL_FROM || 'reports@goodwebtools.com';
-  const to = env.REPORT_EMAIL_TO || 'contact@goodwebtools.com';
+  const from = env.REPORT_EMAIL_FROM || 'reports@thetools.site';
+  const to = env.REPORT_EMAIL_TO || 'contact@thetools.site';
   try {
     const { subject, text, html } = reportSummary(details);
     const raw = buildReportEmail({ from, to, subject, text, html });

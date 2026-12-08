@@ -82,7 +82,7 @@ export default function MapExplorer({ lang = 'en' }: { lang?: Lang }) {
     const map = mapRef.current;
     if (!map || map.getSource('measure')) return;
     map.addSource('measure', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'LineString', coordinates: [] }, properties: {} } });
-    map.addLayer({ id: 'measure-line', type: 'line', source: 'measure', paint: { 'line-color': '#7c3aed', 'line-width': 3, 'line-dasharray': [2, 1] } });
+    map.addLayer({ id: 'measure-line', type: 'line', source: 'measure', paint: { 'line-color': '#D97757', 'line-width': 3, 'line-dasharray': [2, 1] } });
   };
 
   const refreshMeasureLine = () => {
@@ -97,7 +97,7 @@ export default function MapExplorer({ lang = 'en' }: { lang?: Lang }) {
     if (!ml || !map) return;
     if (measuringRef.current) {
       measureRef.current.push({ lat, lng });
-      const marker = new ml.Marker({ color: '#7c3aed', scale: 0.7 }).setLngLat([lng, lat]).addTo(map);
+      const marker = new ml.Marker({ color: '#D97757', scale: 0.7 }).setLngLat([lng, lat]).addTo(map);
       measureMarkersRef.current.push(marker);
       let total = 0;
       for (let i = 1; i < measureRef.current.length; i++) total += haversineMeters(measureRef.current[i - 1], measureRef.current[i]);

@@ -3,7 +3,7 @@
  * executors are written against `AgentProvider`, so the model source is
  * swappable: an on-device WebLLM engine (see the worker section) or any cloud
  * endpoint via the user's own API key. Cloud calls go directly browser→provider,
- * never through a GoodWebTools server.
+ * never through a thetools.site server.
  */
 
 export interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: string }
@@ -53,7 +53,7 @@ export interface CloudPreset {
   label: string; baseUrl: string; model: string; kind: 'openai' | 'anthropic';
   // Some providers don't send CORS headers, so a browser can't call them directly
   // (their preflight 404s). `proxied` routes the call through the same-origin
-  // GoodWebTools worker (/api/llm-proxy), which forwards it server-side. The
+  // thetools.site worker (/api/llm-proxy), which forwards it server-side. The
   // request + key then pass through our edge (forwarded, never stored) — a
   // deliberate privacy trade-off the user opts into per call.
   proxied?: boolean;

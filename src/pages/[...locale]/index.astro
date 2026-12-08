@@ -30,7 +30,7 @@ const homeKeywords = [
 const toolList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: lang === 'id' ? 'Katalog GoodWebTools' : 'GoodWebTools catalog',
+  name: lang === 'id' ? 'Katalog thetools.site' : 'thetools.site catalog',
   numberOfItems: tools.length,
   itemListElement: tools.map((tool, i) => {
     const label = localizedTool(tool, lang);
@@ -58,7 +58,7 @@ const toolList = {
   <main class="page-container py-10">
     <header class="mb-10">
       {/* Brand lives in the top navbar; keep an accessible heading without duplicating it. */}
-      <h1 class="sr-only">GoodWebTools</h1>
+      <h1 class="sr-only">thetools.site</h1>
       <p class="max-w-2xl text-lg font-medium text-foreground">
         {t(lang, 'home.lead', { n: tools.length })}
       </p>

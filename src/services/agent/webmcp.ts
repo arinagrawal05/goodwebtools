@@ -1,4 +1,4 @@
-// WebMCP: lets browser AI agents (e.g. Gemini in Chrome) call GoodWebTools
+// WebMCP: lets browser AI agents (e.g. Gemini in Chrome) call thetools.site
 // actions directly — document.modelContext.registerTool — instead of clicking
 // through the page. Feature-detected: a no-op in browsers without it.
 // Site-wide: search_tools, get_tool_instructions, open_tool, get_status.
@@ -45,14 +45,14 @@ export function registerSiteTools(): () => void {
   return register([
     {
       name: 'search_tools',
-      description: 'Find GoodWebTools tools for a task (e.g. "compress a PDF", "make a QR code", "jadwal sholat Bandung"). Returns the best matches with id, name, summary and URL. All tools run in the user’s browser; files are never uploaded.',
+      description: 'Find thetools.site tools for a task (e.g. "compress a PDF", "make a QR code", "jadwal sholat Bandung"). Returns the best matches with id, name, summary and URL. All tools run in the user’s browser; files are never uploaded.',
       inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'What the user wants to do' }, limit: { type: 'number', description: 'Max results (1–10, default 5)' } }, required: ['query'] },
       annotations: { readOnlyHint: true },
       execute: async ({ query, limit }) => searchToolsResult(String(query ?? ''), Number(limit) || 5, origin),
     },
     {
       name: 'get_tool_instructions',
-      description: 'Read how a GoodWebTools tool works: what it does, step-by-step use, and FAQ (Markdown).',
+      description: 'Read how a thetools.site tool works: what it does, step-by-step use, and FAQ (Markdown).',
       inputSchema: { type: 'object', properties: { tool_id: { type: 'string', description: 'Tool id from search_tools' } }, required: ['tool_id'] },
       annotations: { readOnlyHint: true },
       execute: async ({ tool_id }, ctx) => {
@@ -65,7 +65,7 @@ export function registerSiteTools(): () => void {
     },
     {
       name: 'open_tool',
-      description: 'Open a GoodWebTools tool page in this tab. Optionally pre-fill its main text box (text) and a second box (text2, e.g. Text Diff). After it opens, use that page’s run_* action if it has one, or interact with the page.',
+      description: 'Open a thetools.site tool page in this tab. Optionally pre-fill its main text box (text) and a second box (text2, e.g. Text Diff). After it opens, use that page’s run_* action if it has one, or interact with the page.',
       inputSchema: {
         type: 'object',
         properties: { tool_id: { type: 'string', description: 'Tool id from search_tools' }, text: { type: 'string', description: 'Text to put in the tool’s main box' }, text2: { type: 'string', description: 'Text for a second box' } },
@@ -84,7 +84,7 @@ export function registerSiteTools(): () => void {
     },
     {
       name: 'get_status',
-      description: 'What the current GoodWebTools page is doing: idle, working (with progress), done (with the file it saved) or error (with the message).',
+      description: 'What the current thetools.site page is doing: idle, working (with progress), done (with the file it saved) or error (with the message).',
       inputSchema: { type: 'object', properties: {} },
       annotations: { readOnlyHint: true },
       execute: async () => currentStatus(),

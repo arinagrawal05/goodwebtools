@@ -60,7 +60,7 @@ const TR: Record<Lang, {
 export default function ImageWatermark({ lang = 'en' }: { lang?: Lang }) {
   const t = TR[lang] ?? TR.en;
   const [file, setFile] = useState<File | null>(null);
-  const [text, setText] = useState('© GoodWebTools');
+  const [text, setText] = useState('© thetools.site');
   const [layout, setLayout] = useState<WatermarkLayout>('diagonal');
   const [scale, setScale] = useState(30);
   const [opacity, setOpacity] = useState(60);

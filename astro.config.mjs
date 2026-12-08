@@ -31,10 +31,15 @@ process.env.PUBLIC_BUILD_SHA = BUILD_SHA;
 // (SITE_GA_ID build var), not hard-coded — so forks never report to the
 // upstream Analytics property. Owner sets SITE_GA_ID on the production build.
 const PROD_GA_ID = process.env.SITE_GA_ID || '';
+// Mixpanel project token — same rule: production branch only, from a build var.
+const PROD_MIXPANEL_TOKEN = process.env.SITE_MIXPANEL_TOKEN || '';
 if (process.env.WORKERS_CI === '1') {
   const isProductionBranch = (process.env.WORKERS_CI_BRANCH || '') === 'main';
   if (process.env.PUBLIC_GA_ID === undefined) {
     process.env.PUBLIC_GA_ID = isProductionBranch ? PROD_GA_ID : '';
+  }
+  if (process.env.PUBLIC_MIXPANEL_TOKEN === undefined) {
+    process.env.PUBLIC_MIXPANEL_TOKEN = isProductionBranch ? PROD_MIXPANEL_TOKEN : '';
   }
   // Indexing is OPT-OUT, not auto-gated by branch: the WORKERS_CI_BRANCH check
   // proved unreliable in the production build (it silently noindex'd the whole
@@ -48,7 +53,7 @@ if (process.env.WORKERS_CI === '1') {
 export default defineConfig({
   output: 'static',
   // Canonical origin — powers <link rel="canonical">, OG URLs, and the sitemap.
-  site: 'https://goodwebtools.com',
+  site: 'https://thetools.site',
   trailingSlash: 'ignore',
   vite: {
     plugins: [

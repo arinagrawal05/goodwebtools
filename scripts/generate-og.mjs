@@ -40,27 +40,27 @@ function readTools() {
 const h = (type, style, children) => ({ type, props: { style, ...(children !== undefined ? { children } : {}) } });
 
 function template(tool) {
-  const color = CAT_COLOR[tool.category] || '#0a0a0a';
+  const color = CAT_COLOR[tool.category] || '#141413';
   return h('div', {
     width: 1200, height: 630, display: 'flex', flexDirection: 'column',
-    backgroundColor: '#fffdf5', fontFamily: 'Space Grotesk', color: '#0a0a0a',
+    backgroundColor: '#FAF9F5', fontFamily: 'Space Grotesk', color: '#141413',
   }, [
     h('div', { height: 20, backgroundColor: color, display: 'flex' }),
     h('div', { display: 'flex', flexDirection: 'column', flexGrow: 1, padding: 64, justifyContent: 'space-between' }, [
       h('div', { display: 'flex', flexDirection: 'column' }, [
         h('div', {
-          display: 'flex', alignSelf: 'flex-start', border: '4px solid #0a0a0a', backgroundColor: color,
+          display: 'flex', alignSelf: 'flex-start', border: '4px solid #141413', backgroundColor: color,
           padding: '4px 18px', fontSize: 26, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1,
         }, tool.category),
         h('div', { marginTop: 34, fontSize: 78, fontWeight: 700, lineHeight: 1.04, letterSpacing: -1 }, tool.name),
-        h('div', { marginTop: 26, fontSize: 32, fontWeight: 500, color: '#444444', maxWidth: 980 }, tool.summary),
+        h('div', { marginTop: 26, fontSize: 32, fontWeight: 500, color: '#5e5d59', maxWidth: 980 }, tool.summary),
       ]),
       h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between' }, [
         h('div', { display: 'flex', alignItems: 'center' }, [
-          h('div', { width: 28, height: 28, backgroundColor: '#0a0a0a', display: 'flex', marginRight: 14 }),
-          h('div', { fontSize: 34, fontWeight: 700 }, 'GoodWebTools'),
+          h('div', { width: 28, height: 28, backgroundColor: '#141413', display: 'flex', marginRight: 14 }),
+          h('div', { fontSize: 34, fontWeight: 700 }, 'thetools.site'),
         ]),
-        h('div', { fontSize: 26, fontWeight: 500, color: '#444444' }, 'Free · Private · In your browser'),
+        h('div', { fontSize: 26, fontWeight: 500, color: '#5e5d59' }, 'Free · Private · In your browser'),
       ]),
     ]),
   ]);

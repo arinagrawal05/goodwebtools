@@ -32,7 +32,7 @@ describe('container header', () => {
 
   it('rejects a file without the magic bytes', () => {
     const bogus = new Uint8Array(40); // all zeros, no magic
-    expect(() => parseHeader(bogus)).toThrow(/not a GoodWebTools/i);
+    expect(() => parseHeader(bogus)).toThrow(/not a thetools.site/i);
   });
 });
 

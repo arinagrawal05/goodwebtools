@@ -136,9 +136,9 @@ export function parseVault(file: string): Envelope {
   try {
     obj = JSON.parse(file);
   } catch {
-    throw new Error('This is not a valid GoodWebTools legacy vault file.');
+    throw new Error('This is not a valid thetools.site legacy vault file.');
   }
-  if (obj?.app !== APP) throw new Error('This is not a GoodWebTools legacy vault (.gwtvault) file.');
+  if (obj?.app !== APP) throw new Error('This is not a thetools.site legacy vault (.gwtvault) file.');
   if (obj.v !== VERSION) throw new Error(`Unsupported vault version (${obj.v}).`);
   if (!obj.content?.iv || !obj.content?.ct) throw new Error('This vault file is missing its contents.');
   return obj;

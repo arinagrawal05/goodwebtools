@@ -28,11 +28,11 @@ export function setupMonaco(): void {
     inherit: true,
     rules: [],
     colors: {
-      'editor.background': '#faf7f0',
-      'editor.foreground': '#0a0a0a',
+      'editor.background': '#FAF9F5',
+      'editor.foreground': '#141413',
       'editorLineNumber.foreground': '#9b9689',
       'editor.selectionBackground': '#c4b5fd',
-      'editorCursor.foreground': '#7c3aed',
+      'editorCursor.foreground': '#D97757',
     },
   });
   monaco.editor.defineTheme('gwt-dark', {
@@ -40,9 +40,9 @@ export function setupMonaco(): void {
     inherit: true,
     rules: [],
     colors: {
-      'editor.background': '#0a0a0a',
-      'editor.foreground': '#faf7f0',
-      'editorCursor.foreground': '#a78bfa',
+      'editor.background': '#141413',
+      'editor.foreground': '#FAF9F5',
+      'editorCursor.foreground': '#E8957A',
     },
   });
 }

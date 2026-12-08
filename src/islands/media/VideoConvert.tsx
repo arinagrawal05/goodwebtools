@@ -214,7 +214,7 @@ export default function VideoConvert({ lang = 'en' }: { lang?: Lang }) {
         </label>
         <label className="flex flex-col gap-1">
           <span className="flex h-4 items-center font-bold uppercase tracking-wide text-muted-foreground">{t.quality(crf)}</span>
-          <span className="flex h-9 items-center"><input type="range" min={18} max={40} value={crf} onChange={e => setCrf(Number(e.target.value))} className="w-40 accent-violet-600" /></span>
+          <span className="flex h-9 items-center"><input type="range" min={18} max={40} value={crf} onChange={e => setCrf(Number(e.target.value))} className="w-40 accent-accent" /></span>
           <span className="flex h-4 items-center text-[11px] text-muted-foreground">{t.qualityHelp}</span>
         </label>
         <label className="flex flex-col gap-1">
@@ -235,7 +235,7 @@ export default function VideoConvert({ lang = 'en' }: { lang?: Lang }) {
         <label className="flex flex-col gap-1">
           <span className="flex h-4 items-center font-bold uppercase tracking-wide text-muted-foreground">{t.audio}</span>
           <span className="flex h-9 items-center gap-2">
-            <input type="checkbox" checked={muted} onChange={e => setMuted(e.target.checked)} className="h-4 w-4 accent-violet-600" />
+            <input type="checkbox" checked={muted} onChange={e => setMuted(e.target.checked)} className="h-4 w-4 accent-accent" />
             <span className="font-bold uppercase tracking-wide text-muted-foreground">{t.dropAudio}</span>
           </span>
           <span className="h-4" />

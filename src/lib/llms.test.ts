@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { llmsIndex, llmsFull, toolMarkdown, type LlmsTool, type LlmsGuide } from './llms';
 
-const ORIGIN = 'https://goodwebtools.com';
+const ORIGIN = 'https://thetools.site';
 const tools: LlmsTool[] = [
   {
     id: 'json-format', name: 'JSON Formatter', category: 'Dev', summary: 'Format, minify, and validate JSON',
@@ -19,7 +19,7 @@ describe('toolMarkdown', () => {
   it('describes one tool for an AI model, with its URL, steps and FAQ', () => {
     const md = toolMarkdown(tools[0], ORIGIN);
     expect(md).toContain('# JSON Formatter — Beautify & Validate');
-    expect(md).toContain('URL: https://goodwebtools.com/tools/json-format/');
+    expect(md).toContain('URL: https://thetools.site/tools/json-format/');
     expect(md).toContain('## How to use\n\n1. Paste your JSON.\n2. Press Format.');
     expect(md).toContain('### Is my data uploaded?\n\nNo.');
     expect(md).toContain('runs entirely in the browser');
@@ -39,16 +39,16 @@ describe('llmsIndex (llms.txt)', () => {
     expect(txt.indexOf('## For agents')).toBeLessThan(txt.indexOf('## Optional'));
   });
   it('follows the llms.txt layout: title, summary, then link sections', () => {
-    expect(txt.startsWith('# GoodWebTools\n\n> ')).toBe(true);
-    expect(txt).toContain('## PDF\n\nPDF tools.\n\n- [Merge PDFs](https://goodwebtools.com/tools/merge-pdf.md): Combine PDFs into one');
+    expect(txt.startsWith('# thetools.site\n\n> ')).toBe(true);
+    expect(txt).toContain('## PDF\n\nPDF tools.\n\n- [Merge PDFs](https://thetools.site/tools/merge-pdf.md): Combine PDFs into one');
     expect(txt.indexOf('## PDF')).toBeLessThan(txt.indexOf('## Dev'));
     expect(txt).toContain('## Guides');
-    expect(txt).toContain('- [How to merge PDF files](https://goodwebtools.com/guides/merge-pdf-files/): Step by step.');
+    expect(txt).toContain('- [How to merge PDF files](https://thetools.site/guides/merge-pdf-files/): Step by step.');
     expect(txt).toContain('## Optional');
-    expect(txt).toContain('https://goodwebtools.com/llms-full.txt');
+    expect(txt).toContain('https://thetools.site/llms-full.txt');
   });
   it('says how to link to a tool and that nothing is uploaded', () => {
-    expect(txt).toContain('https://goodwebtools.com/tools/<id>/');
+    expect(txt).toContain('https://thetools.site/tools/<id>/');
     expect(txt).toMatch(/never uploaded|nothing is uploaded/i);
   });
 });

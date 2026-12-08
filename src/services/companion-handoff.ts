@@ -1,4 +1,4 @@
-// Receives data the GoodWebTools Companion extension hands to a tool page — an
+// Receives data the thetools.site Companion extension hands to a tool page — an
 // image or selected text from a right-click menu, a URL from the launcher — and
 // loads it into the tool as if the user had picked the file or pasted the text.
 //

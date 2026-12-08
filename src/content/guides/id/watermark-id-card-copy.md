@@ -33,7 +33,7 @@ atau, untuk transaksi online:
 Lalu:
 
 1. Buka [Watermark Gambar](/id/tools/image-watermark/) dan masukkan foto yang sudah dipotong. Anda juga bisa menempelnya dengan ⌘V / Ctrl+V.
-2. Ganti isi kolom **Teks watermark**. Isi awalnya "© GoodWebTools", jadi hapus dulu lalu ketik kalimat Anda. Kolom ini hanya satu baris, jadi buat teks yang ringkas.
+2. Ganti isi kolom **Teks watermark**. Isi awalnya "© thetools.site", jadi hapus dulu lalu ketik kalimat Anda. Kolom ini hanya satu baris, jadi buat teks yang ringkas.
 3. Di **Tata letak**, pilih **Ubin**. Teks diulang miring ke seluruh bagian kartu, sehingga memotong satu sudut foto tidak akan menghilangkannya. **Diagonal** hanya menaruh satu baris di tengah, sedangkan **Sudut** menaruh satu cap di kanan bawah yang gampang dipotong. Untuk salinan KTP, Ubin adalah pilihan paling kuat.
 4. Turunkan **Skala**. Ukuran huruf dihitung dari sisi gambar yang lebih pendek, jadi kalimat panjang pada nilai awal 30% akan terlihat besar sekali. Kisaran 10–20% biasanya membuat tiap baris muat tetapi tetap terbaca.
 5. Atur **Opasitas** agar isi KTP tetap terbaca. Slider bergerak dari 10% sampai 100%. Kisaran 35–50% biasanya sudah cukup mencolok tanpa menutupi data yang perlu dicek penerima.

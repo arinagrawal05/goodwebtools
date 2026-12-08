@@ -15,7 +15,7 @@ const TR: Record<Lang, Record<string, string>> = {
   en: {
     title: 'Report a problem', desc: 'Send us diagnostics so we can fix this. Runs only when you submit.',
     what: 'What were you doing when it failed? (optional)',
-    noPersonal: 'Describe the problem only — please don’t write personal data such as an ID number (NIK), full name or address. This form only reaches the GoodWebTools team; it can’t look anything up.',
+    noPersonal: 'Describe the problem only — please don’t write personal data such as an ID number (NIK), full name or address. This form only reaches the thetools.site team; it can’t look anything up.',
     seeData: 'See exactly what will be sent', consent: 'I agree to send the diagnostics and logs above to help fix this error.',
     attach: 'Also attach my file', attachWarn: 'Your file may contain personal or financial data. Only attach it if you are OK sending it to us.',
     noFile: 'No file is loaded for this tool.', send: 'Send report', sending: 'Sending…', cancel: 'Close',
@@ -26,7 +26,7 @@ const TR: Record<Lang, Record<string, string>> = {
   id: {
     title: 'Laporkan masalah', desc: 'Kirim diagnostik agar kami bisa memperbaikinya. Hanya berjalan saat Anda kirim.',
     what: 'Apa yang sedang Anda lakukan saat gagal? (opsional)',
-    noPersonal: 'Jelaskan masalahnya saja — mohon jangan menulis data pribadi seperti NIK, nama lengkap, atau alamat. Formulir ini hanya sampai ke tim GoodWebTools; tidak bisa mencari data apa pun.',
+    noPersonal: 'Jelaskan masalahnya saja — mohon jangan menulis data pribadi seperti NIK, nama lengkap, atau alamat. Formulir ini hanya sampai ke tim thetools.site; tidak bisa mencari data apa pun.',
     seeData: 'Lihat persis apa yang akan dikirim', consent: 'Saya setuju mengirim diagnostik dan log di atas untuk membantu memperbaiki error ini.',
     attach: 'Lampirkan juga file saya', attachWarn: 'File Anda mungkin berisi data pribadi atau finansial. Lampirkan hanya jika Anda bersedia mengirimkannya ke kami.',
     noFile: 'Tidak ada file yang dimuat untuk tool ini.', send: 'Kirim laporan', sending: 'Mengirim…', cancel: 'Tutup',

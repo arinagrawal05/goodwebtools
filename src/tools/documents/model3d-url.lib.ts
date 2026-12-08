@@ -1,6 +1,6 @@
 /**
  * 3D Model Viewer — "open from URL" helpers. Pure. The browser fetches the
- * model straight from its host (never via a GoodWebTools server), so the host
+ * model straight from its host (never via a thetools.site server), so the host
  * must allow CORS; these helpers tidy common share links into direct-download
  * URLs and turn fetch failures into an error kind the UI can explain.
  */

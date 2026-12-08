@@ -72,7 +72,7 @@ export default function HotkeySettings() {
     return (
       <Alert variant="info">
         <Info className="h-4 w-4" />
-        <span>Global hotkeys are only available in the desktop app. <a href="/download/" className="underline">Download GoodWebTools Desktop</a> to use this feature.</span>
+        <span>Global hotkeys are only available in the desktop app. <a href="/download/" className="underline">Download thetools.site Desktop</a> to use this feature.</span>
       </Alert>
     );
   }
@@ -85,7 +85,7 @@ export default function HotkeySettings() {
           <div className="text-sm text-muted-foreground">
             <p className="mb-2">
               Global hotkeys are automatically registered when you open the relevant tools.
-              They work system-wide, even when GoodWebTools is minimized or unfocused.
+              They work system-wide, even when thetools.site is minimized or unfocused.
             </p>
             <p className="text-xs">
               <strong className="text-foreground">Note:</strong> Hotkeys are registered when you visit the tool page and unregistered when you leave.

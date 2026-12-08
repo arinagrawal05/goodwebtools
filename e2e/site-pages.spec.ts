@@ -35,11 +35,11 @@ test('terms, contact and changelog pages render in both languages', async ({ pag
   await expect(page.getByRole('heading', { level: 1, name: 'Ketentuan Penggunaan' })).toBeVisible();
 
   await page.goto('/contact/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Contact GoodWebTools' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Contact thetools.site' })).toBeVisible();
   // The address is assembled by script, never in the static HTML.
-  await expect(page.getByTestId('contact-email')).toHaveAttribute('href', 'mailto:contact@goodwebtools.com');
+  await expect(page.getByTestId('contact-email')).toHaveAttribute('href', 'mailto:contact@thetools.site');
   await page.goto('/id/contact/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Hubungi GoodWebTools' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Hubungi thetools.site' })).toBeVisible();
 
   await page.goto('/changelog/');
   await expect(page.getByTestId('changelog').locator('h2').first()).toContainText('Website & extension');
@@ -55,7 +55,7 @@ test('guides: list, article with its tool, and a link back from the tool page', 
   await expect(page.locator('article h1')).not.toBeEmpty();
   await expect(page.getByTestId('guide-tool-cta')).toHaveAttribute('href', '/tools/image-compress/');
   await expect(page.locator('.guide-body h2').first()).toBeVisible();
-  await expect(page.locator('link[rel="alternate"][hreflang="id"]')).toHaveAttribute('href', 'https://goodwebtools.com/id/guides/compress-photo-to-200kb/');
+  await expect(page.locator('link[rel="alternate"][hreflang="id"]')).toHaveAttribute('href', 'https://thetools.site/id/guides/compress-photo-to-200kb/');
 
   await page.goto('/id/guides/compress-photo-to-200kb/');
   await expect(page.getByTestId('guide-tool-cta')).toHaveAttribute('href', '/id/tools/image-compress/');

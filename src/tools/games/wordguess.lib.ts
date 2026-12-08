@@ -111,7 +111,7 @@ export function buildShareText(
   tries: number,
   puzzle: number,
 ): string {
-  const header = `GoodWebTools Word Guess #${puzzle} ${won ? `${tries}/6` : 'X/6'}`;
+  const header = `thetools.site Word Guess #${puzzle} ${won ? `${tries}/6` : 'X/6'}`;
   const grid = rows.map(row => row.map(s => SHARE_EMOJI[s]).join('')).join('\n');
   return `${header}\n${grid}`;
 }

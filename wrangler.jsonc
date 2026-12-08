@@ -1,5 +1,5 @@
 // NOTE: The worker names, R2 bucket names, and domain below are specific to the
-// upstream GoodWebTools deployment. To self-host, rename them to your own (and
+// upstream thetools.site deployment. To self-host, rename them to your own (and
 // create your own R2 buckets — see DEPLOYMENT.md "Deploy your own instance").
 {
   // Deploys the static Astro build (dist/) plus a small Worker that streams ML
@@ -33,8 +33,8 @@
   ],
 
   // Emails the owner when a "Report a problem" arrives (worker/report-email.js).
-  // Sends from reports@goodwebtools.com via Cloudflare Email Routing to
-  // contact@goodwebtools.com (override with REPORT_EMAIL_FROM / REPORT_EMAIL_TO).
+  // Sends from reports@thetools.site via Cloudflare Email Routing to
+  // contact@thetools.site (override with REPORT_EMAIL_FROM / REPORT_EMAIL_TO).
   // Production only — staging reports don't email.
   "send_email": [
     { "name": "REPORT_EMAIL" }

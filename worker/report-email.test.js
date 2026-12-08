@@ -26,9 +26,9 @@ const decodeBody = (raw) => decodePart(raw, 'text/plain');
 describe('reportSummary', () => {
   it('summarises the report without the user message or file', () => {
     const { subject, text, html } = reportSummary({ id: 'r-123', prefix: 'reports/2026/11/r-123', report, file: { type: 'image/heic', size: 2_500_000 } });
-    expect(subject).toBe('[GoodWebTools] New report: image-compress — This HEIC photo could not be decoded.');
+    expect(subject).toBe('[thetools.site] New report: image-compress — This HEIC photo could not be decoded.');
     expect(text).toMatch(/Report ID:\s+r-123/);
-    expect(text).toContain('Tool page:   https://goodwebtools.com/tools/image-compress/');
+    expect(text).toContain('Tool page:   https://thetools.site/tools/image-compress/');
     expect(text).toMatch(/Error:\s+ImageDecodeError: This HEIC photo could not be decoded\./);
     expect(text).toMatch(/Browser:\s+Samsung Internet 27 · Android 14 \(mobile\)/);
     expect(text).toMatch(/When:\s+6 Nov 2026, 10:00 UTC \(17:00 WIB\)/);
@@ -39,7 +39,7 @@ describe('reportSummary', () => {
       expect(out).not.toContain('bank statement');
       expect(out).not.toContain('1234-5678');
     }
-    expect(html).toContain('href="https://goodwebtools.com/tools/image-compress/"');
+    expect(html).toContain('href="https://thetools.site/tools/image-compress/"');
     expect(html).toContain('Open in Cloudflare R2');
     expect(html).toContain('https://dash.cloudflare.com/?to=/:account/r2/default/buckets/goodwebtools-reports');
   });
@@ -53,7 +53,7 @@ describe('reportSummary', () => {
 
   it('copes with a minimal or malformed report', () => {
     const { subject, text } = reportSummary({ id: 'r-1', prefix: 'p', report: {}, file: null });
-    expect(subject).toBe('[GoodWebTools] New report: unknown');
+    expect(subject).toBe('[thetools.site] New report: unknown');
     expect(text).toMatch(/Error:\s+No error captured \(reported manually\)/);
     expect(text).toMatch(/Attached file:\s+No/);
     expect(text).toMatch(/User message:\s+No/);
@@ -82,7 +82,7 @@ describe('describeBrowser / formatWhen', () => {
 
 describe('buildReportEmail', () => {
   it('sends plain text and HTML as multipart/alternative', () => {
-    const raw = buildReportEmail({ from: 'reports@goodwebtools.com', to: 'contact@goodwebtools.com', subject: 'Hi', text: 'Plain — text', html: '<p>Héllo</p>', boundary: 'B1', messageId: 'm2@goodwebtools.com' });
+    const raw = buildReportEmail({ from: 'reports@thetools.site', to: 'contact@thetools.site', subject: 'Hi', text: 'Plain — text', html: '<p>Héllo</p>', boundary: 'B1', messageId: 'm2@thetools.site' });
     expect(raw).toContain('Content-Type: multipart/alternative; boundary="B1"\r\n');
     expect(raw.indexOf('text/plain')).toBeLessThan(raw.indexOf('text/html'));
     expect(raw.trimEnd().endsWith('--B1--')).toBe(true);
@@ -91,11 +91,11 @@ describe('buildReportEmail', () => {
   });
 
   it('builds a plain-text UTF-8 message with a base64 body', () => {
-    const raw = buildReportEmail({ from: 'reports@goodwebtools.com', to: 'contact@goodwebtools.com', subject: 'Hi', text: 'Héllo — report', now: new Date('2026-11-06T10:00:00Z'), messageId: 'm1@goodwebtools.com' });
-    expect(raw).toContain('From: GoodWebTools Reports <reports@goodwebtools.com>\r\n');
-    expect(raw).toContain('To: <contact@goodwebtools.com>\r\n');
+    const raw = buildReportEmail({ from: 'reports@thetools.site', to: 'contact@thetools.site', subject: 'Hi', text: 'Héllo — report', now: new Date('2026-11-06T10:00:00Z'), messageId: 'm1@thetools.site' });
+    expect(raw).toContain('From: thetools.site Reports <reports@thetools.site>\r\n');
+    expect(raw).toContain('To: <contact@thetools.site>\r\n');
     expect(raw).toContain('Date: Fri, 06 Nov 2026 10:00:00 +0000\r\n');
-    expect(raw).toContain('Message-ID: <m1@goodwebtools.com>\r\n');
+    expect(raw).toContain('Message-ID: <m1@thetools.site>\r\n');
     expect(raw).toContain('Content-Type: text/plain; charset=utf-8\r\n');
     expect(decodeBody(raw)).toBe('Héllo — report');
   });
@@ -118,16 +118,16 @@ describe('notifyReportByEmail', () => {
     const send = vi.fn().mockResolvedValue(undefined);
     expect(await notifyReportByEmail({ REPORT_EMAIL: { send } }, details)).toBe(true);
     const msg = send.mock.calls[0][0];
-    expect(msg.from).toBe('reports@goodwebtools.com');
-    expect(msg.to).toBe('contact@goodwebtools.com');
+    expect(msg.from).toBe('reports@thetools.site');
+    expect(msg.to).toBe('contact@thetools.site');
     expect(decodeBody(msg.raw)).toMatch(/Report ID:\s+r-9/);
     expect(decodePart(msg.raw, 'text/html')).toContain('Report ID');
   });
 
   it('honours address overrides', async () => {
     const send = vi.fn().mockResolvedValue(undefined);
-    await notifyReportByEmail({ REPORT_EMAIL: { send }, REPORT_EMAIL_TO: 'me@example.com', REPORT_EMAIL_FROM: 'bot@goodwebtools.com' }, details);
-    expect(send.mock.calls[0][0]).toMatchObject({ from: 'bot@goodwebtools.com', to: 'me@example.com' });
+    await notifyReportByEmail({ REPORT_EMAIL: { send }, REPORT_EMAIL_TO: 'me@example.com', REPORT_EMAIL_FROM: 'bot@thetools.site' }, details);
+    expect(send.mock.calls[0][0]).toMatchObject({ from: 'bot@thetools.site', to: 'me@example.com' });
   });
 
   it('never throws when sending fails', async () => {

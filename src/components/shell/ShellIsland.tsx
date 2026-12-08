@@ -41,7 +41,7 @@ const S: Record<Lang, {
     modalTitle: 'Contribute',
     modalBody: (
       <>
-        <p><span className="font-bold">GoodWebTools is open source.</span> Every tool runs entirely in your browser using modern web APIs and WebAssembly — nothing is uploaded.</p>
+        <p><span className="font-bold">thetools.site is open source.</span> Every tool runs entirely in your browser using modern web APIs and WebAssembly — nothing is uploaded.</p>
         <p>Got an idea for a tool that could work fully client-side? Or found a bug? Please <span className="font-bold">open an issue</span>, or <span className="font-bold">fork the repo and send a pull request</span> — contributions and requests are very welcome.</p>
       </>
     ),
@@ -53,7 +53,7 @@ const S: Record<Lang, {
     modalTitle: 'Kontribusi',
     modalBody: (
       <>
-        <p><span className="font-bold">GoodWebTools bersifat sumber terbuka.</span> Setiap tool berjalan sepenuhnya di browser Anda menggunakan API web modern dan WebAssembly — tidak ada yang diunggah.</p>
+        <p><span className="font-bold">thetools.site bersifat sumber terbuka.</span> Setiap tool berjalan sepenuhnya di browser Anda menggunakan API web modern dan WebAssembly — tidak ada yang diunggah.</p>
         <p>Punya ide tool yang bisa berjalan sepenuhnya di sisi klien? Atau menemukan bug? Silakan <span className="font-bold">buka issue</span>, atau <span className="font-bold">fork repo dan kirim pull request</span> — kontribusi dan permintaan sangat kami hargai.</p>
       </>
     ),
@@ -109,7 +109,7 @@ export function ShellIsland() {
               href="/"
               className="border-2 border-border bg-accent px-3 py-1.5 text-lg font-bold uppercase tracking-tight text-accent-foreground shadow-brutal-sm press-brutal"
             >
-              GoodWebTools
+              thetools.site
             </a>
             <div className="flex items-center gap-2 sm:gap-3">
               <button
@@ -209,7 +209,7 @@ export function ShellIsland() {
               className="inline-flex items-center gap-2 border-2 border-border bg-accent px-3 py-2 font-bold uppercase tracking-wide text-accent-foreground shadow-brutal press-brutal"
             >
               <Github className="h-4 w-4" />
-              slaveofcode/goodwebtools
+              arinagrawal05/goodwebtools
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>

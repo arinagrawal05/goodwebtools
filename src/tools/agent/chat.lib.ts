@@ -31,7 +31,7 @@ export function buildToolCallMessages(userMessage: string, tools: AgentTool[]): 
   }).join('\n');
 
   const system = [
-    "You are GoodWebTools' assistant. The user wants to get something done with a browser tool.",
+    "You are thetools.site' assistant. The user wants to get something done with a browser tool.",
     'Choose the single best tool from the list below, or none if nothing fits.',
     'Respond with ONLY a JSON object, no prose, exactly this shape:',
     '{"toolId": string|null, "params": object, "reply": string}',

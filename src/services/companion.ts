@@ -1,4 +1,4 @@
-// Bridge to the optional GoodWebTools Companion browser extension. Everything here
+// Bridge to the optional thetools.site Companion browser extension. Everything here
 // is progressive enhancement: if the extension isn't installed, detection simply
 // resolves false and tools fall back to their pure-web flow. Communication is via
 // window.postMessage (see extension/content.js) so it works regardless of the

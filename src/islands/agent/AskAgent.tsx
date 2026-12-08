@@ -217,8 +217,8 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
           <div className="space-y-2 text-sm">
             <p className="text-xs text-amber-700 dark:text-amber-400">
               {cloudPreset === FREE ? tr.freeNote : useProxy
-                ? '⚠ This provider blocks direct browser calls, so the request is routed through GoodWebTools’ edge (your key + conversation are forwarded to the provider, never stored). On-device keeps everything fully private.'
-                : '⚠ Cloud mode sends your conversation to the provider using your key (direct from your browser, no GoodWebTools server). On-device keeps everything private.'}
+                ? '⚠ This provider blocks direct browser calls, so the request is routed through thetools.site’ edge (your key + conversation are forwarded to the provider, never stored). On-device keeps everything fully private.'
+                : '⚠ Cloud mode sends your conversation to the provider using your key (direct from your browser, no thetools.site server). On-device keeps everything private.'}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <select data-testid="cloud-preset" value={cloudPreset} onChange={e => { const k = e.target.value; const pr = CLOUD_PRESETS[k]; setCloudPreset(k); setCloudModel(pr?.model ?? ''); setUseProxy(!!pr?.proxied); save('gwt-agent-cloud-preset', k); save('gwt-agent-cloud-model', pr?.model ?? ''); save('gwt-agent-cloud-proxy', pr?.proxied ? '1' : '0'); setProvider(null); setNote(''); }} className={inputCls}>
@@ -246,7 +246,7 @@ export default function AskAgent({ lang = 'en' }: { lang?: 'en' | 'id' }) {
             )}
             {cloudPreset !== FREE && <label className="flex items-center gap-2 text-xs text-muted-foreground">
               <input type="checkbox" checked={useProxy} onChange={e => { setUseProxy(e.target.checked); save('gwt-agent-cloud-proxy', e.target.checked ? '1' : '0'); setProvider(null); }} className="h-3.5 w-3.5" />
-              Route through GoodWebTools (needed for providers that block direct browser calls, e.g. OpenCode)
+              Route through thetools.site (needed for providers that block direct browser calls, e.g. OpenCode)
             </label>}
             {note && <p data-testid="agent-provider-note" className="text-xs text-muted-foreground">{note}</p>}
             {progressText && <span className="font-mono text-xs text-red-600">{progressText}</span>}

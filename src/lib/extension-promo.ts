@@ -1,4 +1,4 @@
-// When and how to suggest the GoodWebTools Companion browser extension.
+// When and how to suggest the thetools.site Companion browser extension.
 // Shown only where it can be installed (desktop Chromium browsers), never when
 // it's already installed, and not again for a while after it's dismissed.
 
@@ -10,7 +10,7 @@ export interface BrowserInfo {
   userAgent: string;
   /** navigator.userAgentData, where available. */
   uaData?: { mobile?: boolean; brands?: { brand: string }[] } | null;
-  /** Running inside the GoodWebTools desktop app (Tauri). */
+  /** Running inside the thetools.site desktop app (Tauri). */
   desktopApp?: boolean;
 }
 

@@ -39,10 +39,10 @@ export interface ParsedHeader {
 /** Validate and read the container header. Throws with a clear message. */
 export function parseHeader(bytes: Uint8Array): ParsedHeader {
   if (bytes.length < HEADER_LEN) {
-    throw new Error('This file is too small to be a GoodWebTools-encrypted file.');
+    throw new Error('This file is too small to be a thetools.site-encrypted file.');
   }
   for (let i = 0; i < MAGIC.length; i++) {
-    if (bytes[i] !== MAGIC[i]) throw new Error('This is not a GoodWebTools-encrypted (.gwtenc) file.');
+    if (bytes[i] !== MAGIC[i]) throw new Error('This is not a thetools.site-encrypted (.gwtenc) file.');
   }
   const version = bytes[MAGIC.length];
   if (version !== VERSION) throw new Error(`Unsupported file version (${version}).`);

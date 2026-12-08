@@ -9,7 +9,7 @@ async function sha256(bytes: Uint8Array): Promise<string> {
 describe('assetUrl', () => {
   it('goes through the /hf proxy on the site and straight to Hugging Face on localhost', () => {
     const a = WHISTLE_ASSETS.model;
-    expect(assetUrl(a, 'https://goodwebtools.com')).toBe(`https://goodwebtools.com/hf/${a.repo}/resolve/${a.commit}/${a.path}`);
+    expect(assetUrl(a, 'https://thetools.site')).toBe(`https://thetools.site/hf/${a.repo}/resolve/${a.commit}/${a.path}`);
     expect(assetUrl(a, 'http://localhost:4321')).toBe(`https://huggingface.co/${a.repo}/resolve/${a.commit}/${a.path}`);
   });
 });

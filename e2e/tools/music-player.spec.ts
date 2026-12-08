@@ -17,7 +17,7 @@ for (const fixture of ['tagged.m4a', 'tagged.flac']) {
   test(`shows the title, artist and cover art of ${fixture}`, async ({ page }) => {
     await open(page, fixture);
     await expect(page.locator('p.text-lg.font-black')).toHaveText('Test Tone', { timeout: 15_000 });
-    await expect(page.getByText('GoodWebTools · Fixtures · 2026')).toBeVisible();
+    await expect(page.getByText('thetools.site · Fixtures · 2026')).toBeVisible();
     await expect(page.locator('img[src^="blob:"]')).toBeVisible();
   });
 }

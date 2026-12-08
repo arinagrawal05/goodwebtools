@@ -13,8 +13,8 @@ export function getStaticPaths() {
 
 const { lang } = Astro.props as { lang: Lang };
 const C = {
-  en: { title: 'What’s new', home: 'Home', meta: 'Every release of GoodWebTools: new tools, improvements and fixes, newest first.', lead: 'New tools, improvements and fixes, newest first. The full history is also on GitHub.', note: '' },
-  id: { title: 'Yang baru', home: 'Beranda', meta: 'Setiap rilis GoodWebTools: tool baru, peningkatan, dan perbaikan, dari yang terbaru.', lead: 'Tool baru, peningkatan, dan perbaikan, dari yang terbaru. Riwayat lengkapnya juga ada di GitHub.', note: 'Catatan perubahan ditulis dalam bahasa Inggris.' },
+  en: { title: 'What’s new', home: 'Home', meta: 'Every release of thetools.site: new tools, improvements and fixes, newest first.', lead: 'New tools, improvements and fixes, newest first. The full history is also on GitHub.', note: '' },
+  id: { title: 'Yang baru', home: 'Beranda', meta: 'Setiap rilis thetools.site: tool baru, peningkatan, dan perbaikan, dari yang terbaru.', lead: 'Tool baru, peningkatan, dan perbaikan, dari yang terbaru. Riwayat lengkapnya juga ada di GitHub.', note: 'Catatan perubahan ditulis dalam bahasa Inggris.' },
 }[lang];
 // CHANGELOG.md is the single source; drop its own title and intro, keep the releases.
 const md = fs.readFileSync(path.join(process.cwd(), 'CHANGELOG.md'), 'utf8');

@@ -123,14 +123,14 @@ const icsText = (s: string) => s.replace(/[\\;,]/g, m => `\\${m}`);
 
 /** The year's holidays and cuti bersama as an iCalendar file (all-day events). */
 export function holidaysIcs(year: number, lang: 'en' | 'id'): string {
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GoodWebTools//Kalender Indonesia//EN', 'CALSCALE:GREGORIAN',
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//thetools.site//Kalender Indonesia//EN', 'CALSCALE:GREGORIAN',
     `X-WR-CALNAME:${lang === 'id' ? `Libur Nasional ${year}` : `Indonesian Holidays ${year}`}`];
   for (const h of holidaysFor(year)) {
     const start = h.date.replace(/-/g, '');
     const [y, m, d] = h.date.split('-').map(Number);
     const next = new Date(Date.UTC(y, m - 1, d + 1));
     const end = iso(next.getUTCFullYear(), next.getUTCMonth(), next.getUTCDate()).replace(/-/g, '');
-    lines.push('BEGIN:VEVENT', `UID:${start}-${h.type}@goodwebtools.com`, `DTSTAMP:${year - 1}0915T000000Z`,
+    lines.push('BEGIN:VEVENT', `UID:${start}-${h.type}@thetools.site`, `DTSTAMP:${year - 1}0915T000000Z`,
       `DTSTART;VALUE=DATE:${start}`, `DTEND;VALUE=DATE:${end}`, `SUMMARY:${icsText(lang === 'id' ? h.nameId : h.nameEn)}`,
       'TRANSP:TRANSPARENT', 'END:VEVENT');
   }

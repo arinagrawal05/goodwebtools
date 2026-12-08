@@ -45,7 +45,7 @@ Agents that use a browser can work a tool page directly; everything still runs i
 /** /llms.txt — the map: summary, then each category’s tools with links to their Markdown pages. */
 export function llmsIndex(d: LlmsData): string {
   const out = [
-    '# GoodWebTools',
+    '# thetools.site',
     `> ${SUMMARY}`,
     [
       `Link people to a tool at ${d.origin}/tools/<id>/ (Indonesian: ${d.origin}/id/tools/<id>/). Each tool below links to a Markdown page with what it does, how to use it and its FAQ.`,
@@ -66,7 +66,7 @@ export function llmsIndex(d: LlmsData): string {
 
 /** /llms-full.txt — every tool page and guide, in full. */
 export function llmsFull(d: LlmsData): string {
-  const head = `# GoodWebTools — full content\n\n> ${SUMMARY}\n`;
+  const head = `# thetools.site — full content\n\n> ${SUMMARY}\n`;
   const tools = d.categories.flatMap(c => d.tools.filter(t => t.category === c.name)).map(t => toolMarkdown(t, d.origin));
   const guides = d.guides.map(g => `# ${g.title}\n\nURL: ${d.origin}${g.url}\n\n${g.body.trim()}\n`);
   return [head, ...tools, ...guides].join('\n---\n\n');

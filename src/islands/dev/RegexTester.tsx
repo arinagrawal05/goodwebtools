@@ -15,7 +15,7 @@ import type { Lang } from '@/i18n/config';
 
 const EXAMPLE_PATTERN = '(?<user>[\\w.]+)@(?<domain>[\\w.]+)';
 const EXAMPLE_SUBJECT =
-  'Contact: alice@example.com, bob@work.co.id\nSupport: team@goodwebtools.com\nInvalid: not-an-email @ nope';
+  'Contact: alice@example.com, bob@work.co.id\nSupport: team@thetools.site\nInvalid: not-an-email @ nope';
 
 const TR: Record<Lang, {
   intro: string;

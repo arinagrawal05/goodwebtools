@@ -1,4 +1,4 @@
-// Package the GoodWebTools Companion extension for the Chrome Web Store.
+// Package the thetools.site Companion extension for the Chrome Web Store.
 //
 //   npm run build && node scripts/pack-extension.mjs
 //

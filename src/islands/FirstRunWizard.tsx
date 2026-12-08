@@ -87,7 +87,7 @@ export default function FirstRunWizard() {
       <div className="w-full max-w-md bg-gray-800 rounded-2xl shadow-2xl p-8">
         {step === 'welcome' && (
           <>
-            <h1 className="text-2xl font-bold mb-3">Welcome to GoodWebTools</h1>
+            <h1 className="text-2xl font-bold mb-3">Welcome to thetools.site</h1>
             <p className="text-gray-400 mb-6 text-sm leading-relaxed">
               Before you start, let's make sure the app has the permissions it needs
               to capture your screen and record audio. This wizard only runs once.
@@ -105,7 +105,7 @@ export default function FirstRunWizard() {
           <>
             <h2 className="text-xl font-semibold mb-2">Screen Recording</h2>
             <p className="text-gray-400 text-sm mb-4 leading-relaxed">
-              GoodWebTools needs Screen Recording permission to capture screenshots
+              thetools.site needs Screen Recording permission to capture screenshots
               and record your screen. Open System Preferences and grant access.
             </p>
             <div className="flex items-center gap-3 bg-gray-700 rounded-lg p-3 mb-4">
@@ -228,7 +228,7 @@ export default function FirstRunWizard() {
               </h2>
               <p className="text-gray-400 text-sm mb-6 leading-relaxed">
                 {allGranted
-                  ? 'GoodWebTools is ready to use. Enjoy capturing and recording!'
+                  ? 'thetools.site is ready to use. Enjoy capturing and recording!'
                   : 'Some permissions are missing. Features that need them will show a prompt when used. You can revisit this in Settings.'}
               </p>
               {perms && (
@@ -251,7 +251,7 @@ export default function FirstRunWizard() {
                 onClick={finish}
                 className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 rounded-lg transition-colors"
               >
-                Launch GoodWebTools
+                Launch thetools.site
               </button>
             </div>
           </>

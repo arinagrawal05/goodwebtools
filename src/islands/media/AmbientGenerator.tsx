@@ -118,7 +118,7 @@ export default function AmbientGenerator({ lang = 'en' }: { lang?: Lang }) {
 
     if ('mediaSession' in navigator) {
       try {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Ambient Generator', artist: 'GoodWebTools' });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: 'Ambient Generator', artist: 'thetools.site' });
         navigator.mediaSession.setActionHandler('pause', () => stop());
         navigator.mediaSession.setActionHandler('play', () => { ctx.resume().catch(() => {}); });
       } catch { /* unsupported */ }

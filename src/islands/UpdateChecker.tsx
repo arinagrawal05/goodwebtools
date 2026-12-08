@@ -64,7 +64,7 @@ export default function UpdateChecker() {
   if (!isDesktop) {
     return (
       <p className="text-sm text-muted-foreground">
-        Auto-update is only available in the GoodWebTools desktop app.
+        Auto-update is only available in the thetools.site desktop app.
       </p>
     );
   }

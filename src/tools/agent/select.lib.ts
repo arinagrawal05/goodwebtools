@@ -12,7 +12,7 @@ export interface ToolChoice { id: string; name: string; summary: string; categor
 export function buildToolChoicePrompt(choices: ToolChoice[]): string {
   const lines = choices.map(c => `- ${c.id}: ${c.name} (${c.category}) — ${c.summary}`).join('\n');
   return [
-    "You match the user's request to ONE GoodWebTools tool from the list below.",
+    "You match the user's request to ONE thetools.site tool from the list below.",
     'Reply with ONLY the tool id (exactly as written), or the word "none" if none of them fit.',
     'Output nothing else — no punctuation, no explanation.',
     '',

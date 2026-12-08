@@ -16,14 +16,14 @@ export function pascalToKebab(name: string): string {
 export function buildToolManifest(t: { id: string; name: string; summary: string }): Record<string, unknown> {
   return {
     id: `/tools/${t.id}`,
-    name: `${t.name} — GoodWebTools`,
+    name: `${t.name} — thetools.site`,
     short_name: t.name,
     description: t.summary,
     start_url: `/tools/${t.id}/`,
     scope: `/tools/${t.id}`,
     display: 'standalone',
-    theme_color: '#0a0a0a',
-    background_color: '#fffdf5',
+    theme_color: '#141413',
+    background_color: '#FAF9F5',
     icons: [
       { src: `/manifests/icons/${t.id}-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
       { src: `/manifests/icons/${t.id}-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },

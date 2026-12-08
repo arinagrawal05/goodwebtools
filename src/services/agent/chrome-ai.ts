@@ -1,7 +1,7 @@
 /**
  * Chrome's built-in model (Gemini Nano via the Prompt API, `LanguageModel`,
  * Chrome 148+ on desktop). Free and on-device: the conversation never leaves
- * the browser, and GoodWebTools downloads nothing — Chrome fetches the model
+ * the browser, and thetools.site downloads nothing — Chrome fetches the model
  * once and shares it across sites (it may already be there).
  */
 import type { AgentProvider, ChatMessage } from './provider';

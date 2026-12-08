@@ -23,7 +23,7 @@ describe('buildToolManifest', () => {
   });
 
   it('names the app and references per-tool icons', () => {
-    expect(m.name).toBe('Markdown Preview — GoodWebTools');
+    expect(m.name).toBe('Markdown Preview — thetools.site');
     expect(m.short_name).toBe('Markdown Preview');
     expect(m.description).toBe('View Markdown');
     const icons = m.icons as Array<{ src: string; sizes: string; purpose: string }>;

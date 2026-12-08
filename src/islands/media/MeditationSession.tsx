@@ -157,7 +157,7 @@ export default function MeditationSession({ lang = 'en' }: { lang?: Lang }) {
     setPlaying(true);
     if ('mediaSession' in navigator) {
       try {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: preset.title, artist: 'GoodWebTools' });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: preset.title, artist: 'thetools.site' });
         navigator.mediaSession.setActionHandler('pause', () => stop());
       } catch { /* unsupported */ }
     }

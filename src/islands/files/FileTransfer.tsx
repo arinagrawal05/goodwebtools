@@ -40,7 +40,7 @@ const TR: Record<Lang, {
   en: {
     beforeConnect: 'Before you connect',
     introAuto: (
-      <>To introduce your two devices, GoodWebTools uses a small <strong>signaling server</strong> to
+      <>To introduce your two devices, thetools.site uses a small <strong>signaling server</strong> to
       exchange connection details (about 2&nbsp;KB). Your files transfer <strong>directly,
       peer-to-peer</strong>, and never pass through our server.</>
     ),
@@ -96,7 +96,7 @@ const TR: Record<Lang, {
   id: {
     beforeConnect: 'Sebelum Anda terhubung',
     introAuto: (
-      <>Untuk mengenalkan kedua perangkat Anda, GoodWebTools memakai sebuah <strong>signaling server</strong> kecil
+      <>Untuk mengenalkan kedua perangkat Anda, thetools.site memakai sebuah <strong>signaling server</strong> kecil
       untuk bertukar detail koneksi (sekitar 2&nbsp;KB). File Anda ditransfer <strong>langsung,
       peer-to-peer</strong>, dan tidak pernah melewati server kami.</>
     ),

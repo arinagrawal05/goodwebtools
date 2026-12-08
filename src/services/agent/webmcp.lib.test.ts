@@ -48,8 +48,8 @@ describe('resultText', () => {
 
 describe('searchToolsResult', () => {
   it('finds tools for a request, with their page URLs', () => {
-    const r = searchToolsResult('merge pdf files', 3, 'https://goodwebtools.com');
-    expect(r[0]).toMatchObject({ id: 'pdf-merge', url: 'https://goodwebtools.com/tools/pdf-merge/' });
+    const r = searchToolsResult('merge pdf files', 3, 'https://thetools.site');
+    expect(r[0]).toMatchObject({ id: 'pdf-merge', url: 'https://thetools.site/tools/pdf-merge/' });
     expect(r.length).toBeLessThanOrEqual(3);
     expect(r[0].summary).toBeTruthy();
   });

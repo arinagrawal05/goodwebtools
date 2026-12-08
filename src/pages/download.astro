@@ -2,7 +2,7 @@
 import { Download, Monitor, ChevronRight } from 'lucide-react';
 import Base from '@/layouts/Base.astro';
 
-const GITHUB_REPO = 'slaveofcode/goodwebtools';
+const GITHUB_REPO = 'arinagrawal05/goodwebtools';
 const VERSION = '1.0.0-beta.1';
 const RELEASES_BASE = `https://github.com/${GITHUB_REPO}/releases/download/desktop-v${VERSION}`;
 const RELEASES_PAGE = `https://github.com/${GITHUB_REPO}/releases`;
@@ -12,7 +12,7 @@ const platforms = [
     id: 'mac-arm',
     label: 'macOS (Apple Silicon)',
     icon: 'apple',
-    file: `GoodWebTools_${VERSION}_aarch64.dmg`,
+    file: `thetools.site_${VERSION}_aarch64.dmg`,
     hint: 'M1, M2, M3, M4 chips',
     uaCheck: "mac-arm",
   },
@@ -20,7 +20,7 @@ const platforms = [
     id: 'mac-intel',
     label: 'macOS (Intel)',
     icon: 'apple',
-    file: `GoodWebTools_${VERSION}_x64.dmg`,
+    file: `thetools.site_${VERSION}_x64.dmg`,
     hint: 'Intel Core i5/i7/i9',
     uaCheck: "mac-x64",
   },
@@ -28,7 +28,7 @@ const platforms = [
     id: 'win',
     label: 'Windows',
     icon: 'windows',
-    file: `GoodWebTools_${VERSION}_x64-setup.exe`,
+    file: `thetools.site_${VERSION}_x64-setup.exe`,
     hint: 'Windows 10 / 11, 64-bit',
     uaCheck: "windows",
   },
@@ -52,8 +52,8 @@ const platforms = [
 ---
 
 <Base
-  title="Download GoodWebTools Desktop"
-  description="Download the GoodWebTools desktop app for macOS, Windows, and Linux. Get system-wide screen capture, global hotkeys, and native file access."
+  title="Download thetools.site Desktop"
+  description="Download the thetools.site desktop app for macOS, Windows, and Linux. Get system-wide screen capture, global hotkeys, and native file access."
 >
   <main class="page-container py-8">
     <nav aria-label="Breadcrumb" class="mb-4">
@@ -151,7 +151,7 @@ const platforms = [
       <a href={RELEASES_PAGE} class="underline font-bold" target="_blank" rel="noopener">
         GitHub Releases
       </a>.
-      The web app at <a href="/" class="underline font-bold">goodwebtools.com</a> always works without installing anything.
+      The web app at <a href="/" class="underline font-bold">thetools.site</a> always works without installing anything.
     </p>
   </main>
 </Base>

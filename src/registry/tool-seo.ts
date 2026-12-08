@@ -159,7 +159,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my text sent to a server?', a: 'No. Hashing happens locally in your browser via WebAssembly, so your text never leaves your device.' },
       { q: 'Which hash algorithms are supported?', a: 'MD5, SHA-1, SHA-256, SHA-512 and CRC32. MD5 and SHA-1 are shown for compatibility but are not secure for passwords.' },
       { q: 'Can I hash passwords with this?', a: 'You can, but a raw hash is not a safe way to store passwords — use a salted, slow KDF like bcrypt or Argon2 for that.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps hashing with no connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps hashing with no connection.' },
     ],
   },
   'cidr-calculator': {
@@ -623,7 +623,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How do I save it as a PDF?', a: 'Click Print / Save as PDF; in the print dialog choose “Save as PDF” as the destination (or print to paper).' },
       { q: 'Does it handle Indonesian PPN and terbilang?', a: 'Yes. Set the PPN percentage (11% by default) and, for IDR invoices, the total is spelled out in Indonesian words automatically.' },
       { q: 'Which currencies are supported?', a: 'IDR, USD, EUR, GBP, SGD and MYR, each formatted with the right symbol and grouping.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the generator works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the generator works with no internet connection.' },
     ],
   },
   'translator': {
@@ -656,7 +656,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my text uploaded to a server?', a: 'No. All counting happens locally in your browser, so your text never leaves your device.' },
       { q: 'How is reading time estimated?', a: 'Reading time is based on about 200 words per minute, a common average for silent reading.' },
       { q: 'How are words counted?', a: 'Words are runs of non-whitespace characters separated by spaces, tabs or line breaks — the same way most editors count them.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so the counter keeps working with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so the counter keeps working with no internet connection.' },
     ],
   },
   'case-converter': {
@@ -995,7 +995,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How do I compress a JPG to 100 KB?', a: 'Drop the JPG, choose the 100 KB preset (or type it), and click Compress. The tool searches the highest quality that fits 100 KB and downscales only if needed, then gives you the file to download.' },
       { q: 'How do I compress a PDF to a target size?', a: 'Drop the PDF and pick a target. It first compresses losslessly (keeping selectable text); if that is still too big, it flattens pages to images at lower resolution until it fits — the usual way to hit a strict PDF size limit.' },
       { q: 'What if it can’t reach my target?', a: 'If the target is smaller than what is achievable, the tool returns the smallest version it could make and tells you — just pick a slightly larger target.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps compressing with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps compressing with no internet connection.' },
     ],
   },
   'emergency-medical-card': {
@@ -1013,7 +1013,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does the QR code need internet to read?', a: 'No. The QR contains the information itself as plain text, so any scanner shows it offline — no app or signal required.' },
       { q: 'What should I put on it?', a: 'The essentials a first responder needs fast: blood type, serious allergies, key conditions, current medications, and who to call.' },
       { q: 'How do I save it as a PDF?', a: 'Click Print / Save as PDF and choose “Save as PDF” in the print dialog, or print it straight to paper.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the card maker works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the card maker works with no internet connection.' },
     ],
   },
   'age-calculator': {
@@ -1031,7 +1031,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How is the exact age calculated?', a: 'It counts full calendar years, then months, then days (borrowing across months and leap years), so the result matches how you would say your age out loud.' },
       { q: 'What is a weton and neptu?', a: 'A weton is the Javanese pairing of the 7-day week with the 5-day pasaran cycle (Legi, Pahing, Pon, Wage, Kliwon) — for example “Jumat Legi”. Neptu is the numeric value of each part; their sum is used in Javanese tradition.' },
       { q: 'Can I calculate age at a past or future date?', a: 'Yes. Change the “Age at date” field to any date to see the age, totals and weton relative to that day.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the calculator works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the calculator works with no internet connection.' },
     ],
   },
   '2048': {
@@ -1049,7 +1049,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'What does the Auto-play cheat do?', a: 'It simulates each possible move, scores the resulting board, and plays the best one every turn — a hands-free way to watch the game solve itself.' },
       { q: 'Is there an undo?', a: 'Yes. Undo steps back through your recent moves, so you can recover from a mistake.' },
       { q: 'Is it free?', a: 'Yes — completely free, with no account and no limits.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the game works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the game works with no internet connection.' },
     ],
   },
   'flappy-bird': {
@@ -1067,7 +1067,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How is the score counted?', a: 'You earn one point for every pair of pipes you fly through. Your best score of the session is shown when you crash.' },
       { q: 'Does it work on mobile?', a: 'Yes. Tap anywhere on the game to flap — it works on phones, tablets and desktops.' },
       { q: 'Is it free?', a: 'Yes — completely free, with no account.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the game works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the game works with no internet connection.' },
     ],
   },
   'block-puzzle': {
@@ -1085,7 +1085,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is there a timer?', a: 'No. This is a relaxed, endless puzzle — the game only ends when none of your remaining pieces fits on the board.' },
       { q: 'Does it work on mobile?', a: 'Yes — drag pieces with your finger; the piece floats above your fingertip so you can see where it lands. Use Expand for fullscreen play.' },
       { q: 'Can pieces be rotated?', a: 'No — like the classic games in this genre, each piece is placed exactly as shown, which is part of the puzzle.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the game works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the game works with no internet connection.' },
     ],
   },
   'dino-run': {
@@ -1102,7 +1102,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How is this different from the offline dinosaur game?', a: 'It adds a double jump, a fast-fall dive, two bird heights (duck the low ones, don’t jump into the high ones), extra obstacle types, day/night cycles and a best score saved between visits.' },
       { q: 'Does it work on mobile?', a: 'Yes — tap to jump, tap again to double jump, and swipe down to duck. Use Expand for edge-to-edge fullscreen play.' },
       { q: 'Is my score saved?', a: 'Your best score is stored locally in your browser, so it survives a reload. Nothing is uploaded.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the game runs with no internet connection — fitting, for this one.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the game runs with no internet connection — fitting, for this one.' },
     ],
   },
   'onet': {
@@ -1120,7 +1120,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'What happens when there are no moves left?', a: 'The board reshuffles automatically so you can keep playing — the remaining tiles stay in their cells, only the pictures move.' },
       { q: 'Is there a timer?', a: 'Only if you want one. Relaxed mode has no clock; Timed mode gives you a countdown that depends on the difficulty. Your best time is saved on this device.' },
       { q: 'Does it work on mobile?', a: 'Yes — tap tiles to select them, and use Expand for a bigger fullscreen board, which helps a lot on the harder sizes.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the game works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the game works with no internet connection.' },
     ],
   },
   'snake': {
@@ -1138,7 +1138,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'What is the golden food?', a: 'Every fifth food spawns as a golden bonus worth 5 points instead of 1 — but it fades back to ordinary food if you don’t reach it in time.' },
       { q: 'Can I turn off the walls?', a: 'Yes. Tick “Wrap walls” and the snake passes through one edge and reappears on the opposite side — a more forgiving way to play.' },
       { q: 'Why do my fast turns actually register?', a: 'The game queues up to two turns, so a quick double swipe (e.g. up then left) is applied over the next two moves instead of being dropped.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the game works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the game works with no internet connection.' },
     ],
   },
   'fruit-merge': {
@@ -1157,7 +1157,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How does scoring work?', a: 'Every merge awards points that grow with the tier — merging cherries gives 1 point, while creating a watermelon is worth 66. Bigger merges pay much more.' },
       { q: 'What ends the game?', a: 'When fruit settles and stays above the dashed deadline near the top of the box, the game is over. Fruits that are merely falling through the line are fine.' },
       { q: 'Can I choose which fruit to drop?', a: 'No — like the original, you get a random small fruit each time, shown in the Next preview, so placement strategy matters more than luck.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the game works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the game works with no internet connection.' },
     ],
   },
   'word-guess': {
@@ -1176,7 +1176,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Can I play in Bahasa Indonesia?', a: 'Yes. The game follows the site language: English uses an English word list, and Bahasa Indonesia uses a curated Indonesian (kata) list. The daily word differs between the two languages.' },
       { q: 'What happens if I refresh mid-game?', a: 'Your guesses are saved on your device, so reloading brings you back exactly where you left off.' },
       { q: 'What is the difference between Daily and Practice?', a: 'Daily gives one shared puzzle per day and feeds your streak and statistics. Practice serves unlimited random words and never affects your stats.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the game works with no internet connection — and tomorrow’s word is already decided by the date.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the game works with no internet connection — and tomorrow’s word is already decided by the date.' },
     ],
   },
   'wheel-spinner': {
@@ -1194,7 +1194,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How many entries can I add?', a: 'As many as you like — labels are trimmed to fit each slice on the wheel.' },
       { q: 'Is anything uploaded?', a: 'No. The wheel runs entirely in your browser; your entries never leave your device.' },
       { q: 'Can I use it for giveaways?', a: 'Yes. Add each participant on its own line and spin to draw a winner fairly in front of your audience.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the wheel works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the wheel works with no internet connection.' },
     ],
   },
   'kpr-calculator': {
@@ -1212,7 +1212,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my data uploaded?', a: 'No. The calculation runs entirely in your browser; nothing is sent to a server.' },
       { q: 'Does it handle floating (mixed) rates?', a: 'This calculator assumes a single fixed rate for the whole tenor. For a fixed-then-floating KPR, calculate each period separately with its own rate.' },
       { q: 'What down payment should I use?', a: 'Indonesian KPR usually requires at least 10–20% down. Enter the percentage your bank asks for and the loan amount adjusts automatically.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the calculator works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the calculator works with no internet connection.' },
     ],
   },
   'zakat-calculator': {
@@ -1230,7 +1230,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How much is zakat?', a: 'Zakat on wealth and on income is 2.5% once you are at or above the nisab and (for maal) have held the wealth for a lunar year.' },
       { q: 'Is my financial data uploaded?', a: 'No. All calculations run in your browser; your figures never leave your device.' },
       { q: 'What counts as assets for zakat maal?', a: 'Generally cash, savings, gold and silver, and investments held for a year — minus short-term debts. Enter your net figure; consult a scholar for edge cases.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the calculator works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the calculator works with no internet connection.' },
     ],
   },
   'jadwal-sholat': {
@@ -1247,7 +1247,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Which calculation method is used?", a: "The Kemenag RI method used for official Indonesian schedules: Subuh at 20°, Isya at 18°, Ashar Shafi'i, Imsak 10 minutes before Subuh, and a 2-minute ihtiyat (safety margin), which you can switch off." },
       { q: "Is my location sent anywhere?", a: "No. With Use my location, your position is read by your browser and the times are calculated on your device. Nothing is uploaded." },
       { q: "Why can the times differ slightly from my mosque?", a: "Mosques sometimes round differently or use local corrections. Differences of a minute or two are normal." },
-      { q: "Does it work offline?", a: "Yes. Once the page has loaded it calculates everything without a connection, like every GoodWebTools tool." },
+      { q: "Does it work offline?", a: "Yes. Once the page has loaded it calculates everything without a connection, like every thetools.site tool." },
     ],
   },
   'kalender-indonesia': {
@@ -1281,7 +1281,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'What counts as the monthly wage?', a: 'The base salary plus fixed allowances (upah pokok + tunjangan tetap). Non-fixed allowances are generally excluded.' },
       { q: 'Is anyone with under a month of service entitled?', a: 'No. THR entitlement begins at one continuous month of service.' },
       { q: 'Is my salary data uploaded?', a: 'No. The calculation runs entirely in your browser; nothing is sent to a server.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the calculator works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the calculator works with no internet connection.' },
     ],
   },
   'unit-converter': {
@@ -1299,7 +1299,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How do I convert km to miles or kg to lb?', a: 'Pick the Length or Mass category, type your value, then set the units (e.g. km → mi, or kg → lb). The result updates as you type.' },
       { q: 'How is temperature handled?', a: 'Temperature uses proper affine conversions, so 100 °C correctly gives 212 °F and 0 °C gives 273.15 K — not a naive multiply.' },
       { q: 'Does it cover both metric (1000) and binary (1024) data sizes?', a: 'Yes. Digital storage includes both decimal units (KB, MB, GB = 1000) and binary units (KiB, MiB, GiB = 1024).' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the converter works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the converter works with no internet connection.' },
     ],
   },
   'pomodoro-timer': {
@@ -1317,7 +1317,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'What are the default Pomodoro lengths?', a: '25 minutes of focus, a 5-minute short break, and a 15-minute long break every 4 focus sessions. You can change all of these.' },
       { q: 'Will it alert me when a session ends?', a: 'Yes. It plays a short beep at the end of each phase and shows the next phase with its own colour.' },
       { q: 'Does the timer keep time if I switch tabs?', a: 'Yes. It tracks the real end time, so the countdown stays accurate even if the browser throttles background tabs.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the timer works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the timer works with no internet connection.' },
     ],
   },
   'bmi-calculator': {
@@ -1420,7 +1420,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my typing sent anywhere?', a: 'No. The test runs entirely in your browser; what you type never leaves your device.' },
       { q: 'Why is pasting disabled?', a: 'Pasting would skip the actual typing, so it is blocked to keep your score honest — type the text out.' },
       { q: 'Can I get a different passage?', a: 'Yes. Click New text for another sample, or Try again to retype the same one.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the typing test works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the typing test works with no internet connection.' },
     ],
   },
   'pdf-organize': {
@@ -1491,7 +1491,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Can I zoom in to redact small text precisely?', a: 'Yes. Use the zoom + / − buttons to enlarge the page and scroll around it, then Fit to return to the full-page view. Zooming only changes the preview — your redaction boxes stay pinned to the exact spot on the page.' },
       { q: 'Can the redaction be undone?', a: 'No. Because the content is deleted from the file, it cannot be recovered from the output. Keep your original and check the redacted copy before sharing.' },
       { q: 'Does it redact images as well as text?', a: 'Yes. Anything under a box — text, images and line/vector art — is removed, and a black rectangle is burned in its place.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the redaction tool works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the redaction tool works with no internet connection.' },
     ],
   },
   'doc-viewer': {
@@ -1509,7 +1509,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it keep formatting and tables?', a: 'No. This is best-effort text extraction — it recovers the words in order, but not fonts, layout, tables or images.' },
       { q: 'What about .docx?', a: 'This tool is for the old binary .doc. For modern .docx use the DOCX Viewer, which preserves formatting.' },
       { q: 'Why did some text come out garbled or missing?', a: 'The legacy .doc format is complex and varies between Word versions. If a file doesn’t extract cleanly, open it in Word or LibreOffice and re-save as .docx.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the viewer works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the viewer works with no internet connection.' },
     ],
   },
   'pptx-to-pdf': {
@@ -1527,7 +1527,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is the PDF text selectable?', a: 'No. Each slide is rendered to an image to preserve the layout, so the PDF is a faithful picture of the slides rather than selectable text.' },
       { q: 'Does it keep images and layout?', a: 'Yes. Slides are laid out with their real positions, text styling and images before being placed on the page.' },
       { q: 'Does it support .ppt (old format)?', a: 'It converts modern .pptx files. Older binary .ppt files are not supported — save them as .pptx first.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the converter works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the converter works with no internet connection.' },
     ],
   },
   'iwork-viewer': {
@@ -1547,7 +1547,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Why is only the first slide a picture?', a: 'Apple saves a single preview image inside the file — a picture of the first slide. For every other slide the viewer reads the slide’s own data and shows its text, in the correct presentation order.' },
       { q: 'Can I see the full design of every slide?', a: 'Not from the .key file alone: the layout is stored in Apple’s private format. For a pixel-perfect copy, export the deck to PDF from Keynote and open that with our PDF viewer.' },
       { q: 'Why won’t my older file open?', a: 'Documents saved before ~2013, or exported without a preview, don’t contain the data this viewer needs. Re-save it from a newer iWork or export to PDF.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the viewer works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the viewer works with no internet connection.' },
     ],
   },
   'dicom-viewer': {
@@ -1565,7 +1565,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'What are window and level?', a: 'They set the brightness (window center) and contrast (window width) used to map the scan’s wide value range onto the screen — the same controls radiologists use.' },
       { q: 'Which DICOM files are supported?', a: 'Uncompressed Little-Endian images (grayscale and RGB), the common case for many exports. Compressed DICOM (JPEG/JPEG 2000/RLE) is detected and reported as not yet supported.' },
       { q: 'Can it show a whole series?', a: 'It opens a single .dcm image at a time. Open each file individually.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the viewer works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the viewer works with no internet connection.' },
     ],
   },
   'eml-viewer': {
@@ -1583,7 +1583,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Do I need Outlook or an account?', a: 'No. This viewer opens standard .eml (RFC 822) files with no software and no sign-up.' },
       { q: 'Is it safe to open an email’s HTML?', a: 'Yes. The message is rendered in a sandboxed frame with scripts disabled, so tracking pixels and scripts in the email cannot run.' },
       { q: 'Can it open .msg (Outlook) files?', a: 'Not yet — .msg uses a different (compound) format. Export or save the message as .eml and open that instead.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the viewer works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the viewer works with no internet connection.' },
     ],
   },
   'gedcom-viewer': {
@@ -1601,7 +1601,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Do I need a genealogy subscription?', a: 'No. This viewer opens standard .ged files with no account and no sign-up.' },
       { q: 'What does it show?', a: 'Individuals with their names, sex, birth and death dates/places, plus family links — parents, spouse and children.' },
       { q: 'Which GEDCOM versions work?', a: 'It reads the common line-based GEDCOM format (INDI and FAM records) exported by most genealogy programs.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the viewer works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the viewer works with no internet connection.' },
     ],
   },
   '3d-viewer': {
@@ -1620,7 +1620,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Which formats can it open?', a: 'Blender .blend (saved in Blender 5.0 or newer), glTF and GLB (including Draco and meshopt compression), OBJ with MTL, STL (ASCII and binary), FBX and PLY. Older .blend files show a message asking you to re-save them in Blender 5+ or export to .glb.' },
       { q: 'Can I open a model from a link?', a: 'Yes. Paste the URL and press Open, or share /tools/3d-viewer?url=… — your browser downloads the file directly from that site. The site must allow cross-origin downloads (CORS); if it does not, download the file and drop it in instead.' },
       { q: 'Why are my glTF or OBJ textures missing?', a: 'Those formats keep geometry, materials and textures in separate files. Drop the .gltf or .obj together with its .bin, .mtl and image files so the viewer can find them.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA; once the viewer has been opened online it keeps working without a connection for local files.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA; once the viewer has been opened online it keeps working without a connection for local files.' },
     ],
   },
   'pdf-booklet': {
@@ -1638,7 +1638,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How should I print it?', a: 'Print double-sided, flipping on the short edge, at 100% scale. Each output sheet is landscape with two pages side by side; fold the whole stack in half.' },
       { q: 'Is my PDF uploaded?', a: 'No. The imposition is done in your browser with an on-device PDF library, so your file never leaves your device.' },
       { q: 'Does it handle any page count?', a: 'Yes. If your document is not a multiple of four, blank pages are added so the fold works out correctly.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the tool works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the tool works with no internet connection.' },
     ],
   },
   'excel-to-pdf': {
@@ -1673,7 +1673,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How accurate is the table extraction?', a: 'It is best-effort. Simple, clearly gridded tables come out well; complex layouts, merged cells or multi-column pages may need cleanup in your spreadsheet.' },
       { q: 'Why did I get no data?', a: 'The PDF may be a scanned image with no selectable text. Run it through the Image OCR tool first, then extract.' },
       { q: 'Does it output a real .xlsx file?', a: 'It outputs CSV, which Excel and Google Sheets open natively. CSV keeps the data portable and avoids formatting surprises.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the tool works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the tool works with no internet connection.' },
     ],
   },
   'pdf-scrub-metadata': {
@@ -1691,7 +1691,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my PDF uploaded?', a: 'No. Reading and scrubbing run entirely in your browser with an on-device PDF engine, so your file never leaves your device.' },
       { q: 'Why does removing metadata matter?', a: 'Metadata can leak your real name, your computer’s user or file path, the software you use, and when a document was created or edited — details you may not want to share.' },
       { q: 'Does it change how the PDF looks?', a: 'No. Only metadata is removed; the pages, text and images stay exactly the same.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the scrubber works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the scrubber works with no internet connection.' },
     ],
   },
   'sort-lines': {
@@ -1792,7 +1792,7 @@ const en: Record<string, ToolSeoContent> = {
     faqs: [
       { q: 'Is my e-book uploaded anywhere?', a: 'No. The .epub is opened and rendered entirely in your browser with JavaScript. It never leaves your device, so your library stays private.' },
       { q: 'Is it safe to open any EPUB?', a: 'Yes. Any scripts embedded in the book are disabled and its content is rendered in a sandboxed frame, so opening a file only ever displays it.' },
-      { q: 'Does it work offline?', a: 'Once the page has loaded it works without a connection, and installing GoodWebTools as an app lets you read anywhere.' },
+      { q: 'Does it work offline?', a: 'Once the page has loaded it works without a connection, and installing thetools.site as an app lets you read anywhere.' },
       { q: 'Can it open .mobi or Kindle books?', a: 'This reader supports the open EPUB format (.epub). Convert a .mobi or Kindle file to EPUB first, then open it here.' },
     ],
   },
@@ -1928,7 +1928,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my JSON data uploaded to a server?', a: 'No. All formatting, validation and minifying happens locally in your browser with JavaScript. Your JSON never leaves your device, which makes it safe for confidential or proprietary data.' },
       { q: 'Why is my JSON showing as invalid?', a: 'It means the text doesn\'t follow JSON syntax rules — commonly a missing comma, an unclosed bracket or brace, single quotes instead of double quotes, or a trailing comma. The tool points to where the problem is so you can fix it.' },
       { q: 'What\'s the difference between formatting and minifying?', a: 'Formatting adds indentation and line breaks so JSON is easy to read. Minifying removes all unnecessary whitespace to make the file as small as possible.' },
-      { q: 'Does the JSON formatter work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded once it keeps working with no internet connection.' },
+      { q: 'Does the JSON formatter work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded once it keeps working with no internet connection.' },
     ],
   },
   'base64': {
@@ -1945,7 +1945,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my text uploaded to a server when I encode or decode?', a: 'No. Encoding and decoding both run locally in your browser with JavaScript. Your input never leaves your device, so it\'s safe for private strings, tokens, or credentials.' },
       { q: 'Why do I get an \'Invalid Base64 input\' error?', a: 'That message appears when the text you\'re decoding isn\'t valid Base64 — usually because it has stray characters, is truncated, or is actually plain text. Switch to Encode if you meant to convert text into Base64.' },
       { q: 'Does it handle emoji and non-English characters?', a: 'Yes. The tool encodes full Unicode text, so emoji, accents, and non-Latin scripts round-trip correctly through encode and decode.' },
-      { q: 'Does this tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded it keeps encoding and decoding even with no internet connection.' },
+      { q: 'Does this tool work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded it keeps encoding and decoding even with no internet connection.' },
     ],
   },
   'url-encode': {
@@ -1962,7 +1962,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my text uploaded to a server when I encode or decode it?', a: 'No. The tool uses your browser\'s built-in encodeURIComponent and decodeURIComponent functions, so all processing happens locally. Nothing you paste ever leaves your device.' },
       { q: 'Why do I get an \'invalid input\' error when decoding?', a: 'Decoding fails when the string contains a malformed percent-escape — for example a stray % that isn\'t followed by two valid hex digits. Check that every %XX sequence is complete and try again.' },
       { q: 'What\'s the difference between encoding and decoding a URL?', a: 'Encoding replaces characters like spaces, &, ? and / with percent-escapes such as %20 so they can travel safely inside a URL. Decoding reverses that, turning the escapes back into the original readable characters.' },
-      { q: 'Does the URL encoder work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded once it keeps working with no internet connection.' },
+      { q: 'Does the URL encoder work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded once it keeps working with no internet connection.' },
     ],
   },
   'jwt-decode': {
@@ -1996,7 +1996,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are the UUIDs generated on a server?', a: 'No. Each UUID is created locally with your browser\'s crypto.randomUUID(). Nothing is sent anywhere, so the values never leave your device.' },
       { q: 'What kind of UUIDs does this tool make?', a: 'It generates version 4 (random) UUIDs — the standard 36-character format with random bits, suitable for database keys, request IDs, and test data.' },
       { q: 'How many UUIDs can I generate at once?', a: 'Anywhere from 1 to 500 per click. Enter the count you need and press Generate; you can copy them individually or all together.' },
-      { q: 'Does the UUID generator work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded it keeps generating IDs with no internet connection.' },
+      { q: 'Does the UUID generator work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded it keeps generating IDs with no internet connection.' },
     ],
   },
   'password-gen': {
@@ -2013,7 +2013,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are the generated passwords sent anywhere?', a: 'No. Passwords are generated locally in your browser with JavaScript and are never uploaded or logged. Nothing leaves your device, so it is safe for real accounts.' },
       { q: 'How do I make a stronger password?', a: 'Increase the length and enable more character types — lowercase, uppercase, numbers and symbols. The strength meter updates live as you change the settings so you can see the effect.' },
       { q: 'What does \'avoid ambiguous characters\' do?', a: 'It excludes easily-confused look-alikes such as the letter O and zero, or lowercase l and the number 1, which makes a password easier to read and type correctly.' },
-      { q: 'Does the password generator work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded it keeps generating passwords with no internet connection.' },
+      { q: 'Does the password generator work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded it keeps generating passwords with no internet connection.' },
     ],
   },
   'text-diff': {
@@ -2083,7 +2083,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my JSON or YAML uploaded to a server?', a: 'No. The conversion runs locally in your browser with JavaScript, so your config and data stay on your device. That makes it safe for secrets, credentials or internal config files.' },
       { q: 'Can it convert in both directions?', a: 'Yes. Use the JSON → YAML button to turn JSON into YAML, and the YAML → JSON button to parse YAML back into valid JSON. Loading a .yaml file auto-converts it to JSON.' },
       { q: 'Why does my YAML or JSON show an error?', a: 'It means the input doesn\'t parse — commonly bad indentation or tabs in YAML, or a missing comma, quote or bracket in JSON. The tool reports the problem so you can correct it.' },
-      { q: 'Does the converter work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded it keeps converting with no internet connection.' },
+      { q: 'Does the converter work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded it keeps converting with no internet connection.' },
     ],
   },
   'json-xml': {
@@ -2100,7 +2100,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my data uploaded when I convert JSON and XML?', a: 'No. The conversion runs entirely in your browser with JavaScript. Nothing is sent to a server, so it\'s safe for confidential or internal data.' },
       { q: 'Can I convert XML back into JSON?', a: 'Yes. The tool works in both directions — click XML → JSON to turn XML into structured JSON, or JSON → XML to go the other way.' },
       { q: 'Why does my input show a conversion error?', a: 'It usually means the input isn\'t valid for the source format — for example malformed JSON syntax or an unclosed XML tag. Fix the flagged issue and the result updates automatically.' },
-      { q: 'Does the converter work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded it keeps converting with no internet connection.' },
+      { q: 'Does the converter work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded it keeps converting with no internet connection.' },
     ],
   },
   'json-toml': {
@@ -2117,7 +2117,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my config data sent to a server?', a: 'No. The conversion between JSON and TOML runs entirely in your browser. Your data stays on your device, which makes it safe for private or proprietary configuration files.' },
       { q: 'Why is my conversion failing?', a: 'It usually means the input isn\'t valid for the direction you picked — for example malformed JSON syntax, or TOML that doesn\'t parse. The tool shows the parser\'s error message so you can find the issue.' },
       { q: 'Can I load a file instead of pasting?', a: 'Yes. Use the \'Load JSON / TOML file\' button to open a .json or .toml file. The tool detects the type and converts it to the other format automatically.' },
-      { q: 'Does the converter work offline?', a: 'Yes. As a PWA, GoodWebTools keeps working once loaded, so you can convert JSON and TOML with no internet connection.' },
+      { q: 'Does the converter work offline?', a: 'Yes. As a PWA, thetools.site keeps working once loaded, so you can convert JSON and TOML with no internet connection.' },
     ],
   },
   'markdown': {
@@ -2134,7 +2134,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my Markdown uploaded anywhere?', a: 'No. The Markdown is parsed and rendered entirely in your browser with JavaScript, and the HTML is sanitized locally before display. Your text never leaves your device.' },
       { q: 'Which Markdown features are supported?', a: 'It uses the marked parser, so common Markdown works — headings, bold and italic, bullet and numbered lists, links, blockquotes, and inline or fenced code.' },
       { q: 'Is the rendered HTML safe?', a: 'Yes. Output is run through DOMPurify in your browser, which strips unsafe scripts and markup so the preview can\'t run malicious code.' },
-      { q: 'Does the Markdown preview work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded once it keeps working with no internet connection.' },
+      { q: 'Does the Markdown preview work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded once it keeps working with no internet connection.' },
     ],
   },
   'qr-gen': {
@@ -2168,7 +2168,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my QR image uploaded to a server?', a: 'No. The image is read and decoded locally in your browser with JavaScript, so it never leaves your device — safe for screenshots that contain private data.' },
       { q: 'It says no QR code was found — why?', a: 'The tool couldn\'t locate a readable QR pattern in the image. Try a sharper, less cropped picture where the whole code is visible and reasonably in focus.' },
       { q: 'What can I decode with it?', a: 'Any standard QR code stored as an image — a photo, screenshot, or exported PNG/JPG. The result can be a URL, plain text, or any data the code holds.' },
-      { q: 'Does the QR reader work offline?', a: 'Yes. As a PWA, GoodWebTools keeps decoding QR images even with no internet once the page has loaded.' },
+      { q: 'Does the QR reader work offline?', a: 'Yes. As a PWA, thetools.site keeps decoding QR images even with no internet once the page has loaded.' },
     ],
   },
   'timestamp': {
@@ -2185,7 +2185,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my timestamp data uploaded to a server?', a: 'No. All parsing and conversion happens locally in your browser. Nothing you enter is sent to a server, so it is safe for private or internal timestamps.' },
       { q: 'Does it auto-detect seconds, milliseconds or nanoseconds?', a: 'Yes. When you enter an all-digit value the tool detects whether it is Unix seconds, milliseconds, microseconds or nanoseconds and tells you how it interpreted it.' },
       { q: 'Can I convert a date into a different time zone?', a: 'Yes. After converting, choose a zone from the \'Convert to time zone\' dropdown and the tool adds that formatted time to the results alongside UTC and local.' },
-      { q: 'Does the converter work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps converting timestamps with no internet connection.' },
+      { q: 'Does the converter work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps converting timestamps with no internet connection.' },
     ],
   },
   'base-convert': {
@@ -2202,7 +2202,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my input sent anywhere?', a: 'No. The conversion is pure JavaScript that runs locally in your browser, so the numbers you enter never leave your device.' },
       { q: 'Which bases can I convert between?', a: 'You can enter a value in binary (base 2), octal (base 8), decimal (base 10) or hexadecimal (base 16), and every conversion is shown for all four bases at once.' },
       { q: 'Why does it say my number is invalid?', a: 'It means the value contains characters that do not belong to the base you selected — for example letters other than A–F in hex, or digits above 1 in binary. Fix the value or switch the input base to match.' },
-      { q: 'Does the converter work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded it keeps converting even with no internet connection.' },
+      { q: 'Does the converter work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded it keeps converting even with no internet connection.' },
     ],
   },
   'color-convert': {
@@ -2236,7 +2236,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Does it do contracted Grade 2 braille?', a: 'No. Grade 2 uses hundreds of contractions and is not produced here; this tool is Grade 1 (letter-for-letter).' },
       { q: 'Can I produce a BRF file for an embosser?', a: 'Not currently — the output is Unicode braille text for on-screen use and copying, not an embosser-ready BRF file.' },
       { q: 'Is my text uploaded?', a: 'No. The conversion runs entirely in your browser; your text never leaves your device.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the converter works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the converter works with no internet connection.' },
     ],
   },
   'barcode-scanner': {
@@ -2271,7 +2271,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my data uploaded?', a: 'No. Barcodes are rendered entirely in your browser, so your values never leave your device.' },
       { q: 'Can I download a vector (SVG) barcode?', a: 'Yes. Download as SVG for print or further editing, or PNG for quick use.' },
       { q: 'Why does EAN-13 need a specific length?', a: 'Retail symbologies encode a fixed number of digits (12–13 for EAN-13) plus a check digit that is added automatically, so the value must match that length.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the generator works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the generator works with no internet connection.' },
     ],
   },
   'contrast-checker': {
@@ -2289,7 +2289,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How is the ratio calculated?', a: 'It uses the WCAG relative-luminance formula on both colours, then (lighter + 0.05) / (darker + 0.05), giving a value from 1:1 to 21:1.' },
       { q: 'Is anything uploaded?', a: 'No. The check runs entirely in your browser; your colours never leave your device.' },
       { q: 'What is the difference between AA and AAA?', a: 'AA is the common legal and practical baseline; AAA is the strictest level for enhanced accessibility. Aim for AA at minimum, AAA where you can.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the checker works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the checker works with no internet connection.' },
     ],
   },
   'url-cleaner': {
@@ -2306,7 +2306,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my list of links uploaded?', a: 'No. Cleaning runs entirely in your browser; your URLs and any uploaded file never leave your device.' },
       { q: 'Can I clean a whole spreadsheet of links?', a: 'Yes. Export your sheet to CSV (or TXT) and upload it — every cell that looks like a URL is pulled out and cleaned in bulk.' },
       { q: 'Will it break my links?', a: 'No. Only known tracking parameters are removed; the path, remaining query parameters and the #fragment are preserved, so the link still works.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the stripper works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the stripper works with no internet connection.' },
     ],
   },
   'pdf-merge': {
@@ -2323,7 +2323,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are my PDFs uploaded to a server to merge them?', a: 'No. The merge runs completely in your browser, so your documents stay on your device. Nothing is uploaded, which keeps confidential contracts and records private.' },
       { q: 'Can I control the order of the merged pages?', a: 'Yes. Each added file appears in a numbered list, and you can move any file up or down before merging so the final document is in exactly the order you want.' },
       { q: 'How many PDFs can I combine at once?', a: 'You need at least two files, and you can add as many as you like. Everything is processed locally, so very large batches depend on your device\'s memory.' },
-      { q: 'Does the merge tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded you can merge PDFs with no internet connection.' },
+      { q: 'Does the merge tool work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded you can merge PDFs with no internet connection.' },
     ],
   },
   'pdf-split': {
@@ -2340,7 +2340,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my PDF uploaded anywhere?', a: 'No. The PDF is read and split entirely in your browser, so the document never leaves your device. That makes it safe for contracts, statements and other sensitive files.' },
       { q: 'How do I choose which pages to extract?', a: 'Enter individual pages and ranges separated by commas, for example 1, 3, 7 or 2-5, 8. The tool shows exactly which pages will end up in the new PDF before you extract.' },
       { q: 'Can I extract a single page?', a: 'Yes. Just type that one page number and click Extract pages to get a one-page PDF.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so after the first load the splitter keeps working without an internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so after the first load the splitter keeps working without an internet connection.' },
     ],
   },
   'pdf-rotate': {
@@ -2357,7 +2357,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my PDF uploaded to rotate it?', a: 'No. The rotation happens locally in your browser, so your document never leaves your device — safe for private or sensitive files.' },
       { q: 'Does it rotate all pages or just one?', a: 'It rotates every page in the document by the angle you pick. This is ideal for scans or exports that came out sideways or upside down.' },
       { q: 'Which rotation should I choose?', a: 'Pick 90° to turn a page a quarter clockwise, 270° for a quarter counter-clockwise, or 180° to flip an upside-down page right side up.' },
-      { q: 'Does the tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps rotating PDFs with no internet connection.' },
+      { q: 'Does the tool work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps rotating PDFs with no internet connection.' },
     ],
   },
   'pdf-to-image': {
@@ -2374,7 +2374,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my PDF uploaded anywhere?', a: 'No. The PDF is opened and rendered entirely in your browser with an on-device render engine. Nothing is uploaded, so even confidential documents stay private.' },
       { q: 'What image formats and quality can I export?', a: 'You can export each page as a PNG or a JPG, and choose 1×, 2×, or 3× scale — higher scales produce larger, sharper images. Each thumbnail shows its exact pixel dimensions.' },
       { q: 'Can I convert a whole multi-page PDF at once?', a: 'Yes. Click \'Download all (ZIP)\' and the tool renders every page at your chosen scale and format, then packages them into a single ZIP file.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so after the first load the render engine is cached and PDF-to-image conversion keeps working without an internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so after the first load the render engine is cached and PDF-to-image conversion keeps working without an internet connection.' },
     ],
   },
   'images-to-pdf': {
@@ -2391,7 +2391,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are my images uploaded to a server?', a: 'No. The PDF is built entirely in your browser with JavaScript, so your images stay on your device and are never uploaded.' },
       { q: 'What image formats can I combine?', a: 'PNG and JPG (JPEG) images. Each selected image becomes one page of the PDF, in the order shown in the list.' },
       { q: 'Can I change the page order?', a: 'Yes. Use the up and down arrows next to each image to rearrange them, or the X button to remove one, before you create the PDF.' },
-      { q: 'Does the images-to-PDF tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded once it keeps working with no internet connection.' },
+      { q: 'Does the images-to-PDF tool work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded once it keeps working with no internet connection.' },
     ],
   },
   'pdf-delete': {
@@ -2408,7 +2408,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my PDF uploaded to a server?', a: 'No. The PDF is opened and rewritten entirely in your browser with JavaScript. The file never leaves your device, which makes it safe for contracts, statements and other private documents.' },
       { q: 'How do I specify which pages to remove?', a: 'Type page numbers separated by commas and use a dash for ranges — for example 1, 3, 5-7 removes pages 1, 3, 5, 6 and 7. Page numbers start at 1.' },
       { q: 'Will this change the rest of my PDF?', a: 'No. Only the pages you list are dropped; the remaining pages keep their original order and content in the downloaded file.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded it keeps working with no internet connection. The first run loads the PDF engine, then it stays ready.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded it keeps working with no internet connection. The first run loads the PDF engine, then it stays ready.' },
     ],
   },
   'pdf-watermark': {
@@ -2425,7 +2425,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my PDF uploaded to a server?', a: 'No. The watermark is applied locally in your browser, so the document never leaves your device — safe for confidential contracts and drafts.' },
       { q: 'Does the watermark appear on every page?', a: 'Yes. The chosen text is stamped onto every page of the PDF using your selected layout, size, opacity, and color.' },
       { q: 'Can I control how the watermark looks?', a: 'Yes. Pick a Diagonal, Tiled, or Horizontal layout, choose Small, Medium, or Large size, set opacity from 5% to 60%, and pick any color.' },
-      { q: 'Does the watermark tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps watermarking PDFs with no internet connection.' },
+      { q: 'Does the watermark tool work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps watermarking PDFs with no internet connection.' },
     ],
   },
   'pdf-compress': {
@@ -2442,7 +2442,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my PDF uploaded to a server to compress it?', a: 'No. Compression runs entirely in your browser, so the file never leaves your device. That makes it safe for contracts, statements and other confidential PDFs.' },
       { q: 'Why did my PDF barely shrink?', a: 'PDFs that are mostly text or vector graphics are already well-compressed, so there is little to remove. This tool saves the most on image-heavy PDFs like scans and photo-filled documents.' },
       { q: 'Will compressing reduce the quality?', a: 'The tool recompresses streams, images and fonts and removes unused objects to cut size. Text and vector content stays sharp; heavily image-based pages may be re-encoded to save space.' },
-      { q: 'Does the compress PDF tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded it keeps compressing PDFs with no internet connection.' },
+      { q: 'Does the compress PDF tool work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded it keeps compressing PDFs with no internet connection.' },
     ],
   },
   'pdf-protect': {
@@ -2511,7 +2511,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are my images uploaded to a server?', a: 'No. Every conversion happens locally in your browser using the canvas and built-in encoders, so your images stay on your device.' },
       { q: 'Which formats can I convert to?', a: 'PNG, JPEG, WebP, GIF, a multi-size ICO favicon (16, 32 and 48px), and SVG that embeds the image. AVIF is also offered when your browser can encode it.' },
       { q: 'What does the quality slider do?', a: 'For lossy formats like JPEG, WebP and AVIF it sets compression from 10% to 100% — lower makes smaller files, higher keeps more detail. PNG is lossless and ignores it.' },
-      { q: 'Does the converter work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps converting images with no internet connection.' },
+      { q: 'Does the converter work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps converting images with no internet connection.' },
     ],
   },
   'pas-foto': {
@@ -2567,7 +2567,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are my images uploaded to view their metadata?', a: 'No. The image is read and inspected entirely in your browser, so it never leaves your device — safe for private photos and screenshots.' },
       { q: 'What metadata does it show?', a: 'For any image it shows the file name, type, size and pixel dimensions. JPEGs also show EXIF orientation and whether GPS location is embedded, and .ico files list the icon sizes they contain.' },
       { q: 'Can it open .ico icon files?', a: 'Yes. It reads .ico files and lists every size packed inside, alongside the usual image details.' },
-      { q: 'Does the viewer work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps working with no internet connection.' },
+      { q: 'Does the viewer work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps working with no internet connection.' },
     ],
   },
   'svg-viewer': {
@@ -2584,7 +2584,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my SVG uploaded to a server?', a: 'No. The SVG is sanitized and rendered entirely in your browser, and export runs on your device too. Your file and its contents never leave your computer.' },
       { q: 'Which formats can I convert an SVG to?', a: 'You can export to PNG (lossless), or JPEG and WebP (with an adjustable quality slider). You can also scale the output from 1× up to 8× for higher-resolution raster images.' },
       { q: 'Can I paste SVG code instead of a file?', a: 'Yes. Paste your SVG markup straight into the text area and it renders immediately — handy when you have the code but not a saved file.' },
-      { q: 'Does the SVG viewer work offline?', a: 'Yes. As a PWA, GoodWebTools keeps viewing and converting SVGs once the page has loaded, even with no connection.' },
+      { q: 'Does the SVG viewer work offline?', a: 'Yes. As a PWA, thetools.site keeps viewing and converting SVGs once the page has loaded, even with no connection.' },
     ],
   },
   'monochrome': {
@@ -2601,7 +2601,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my image uploaded to a server?', a: 'No. All conversion is done in your browser on a canvas, so the image never leaves your device — safe for private or sensitive photos.' },
       { q: 'What\'s the difference between the three modes?', a: 'Grayscale desaturates using luminance, Black & White applies a hard threshold to pure black or white, and Dithered B/W uses Floyd–Steinberg dithering to fake smoother tone from just two colors.' },
       { q: 'What does the threshold slider do?', a: 'In Black & White mode it sets the cutoff (0–255): pixels brighter than the threshold become white and darker ones become black, so you can tune how light or dark the result looks.' },
-      { q: 'Does the monochrome tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded once it keeps working with no internet connection.' },
+      { q: 'Does the monochrome tool work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded once it keeps working with no internet connection.' },
     ],
   },
   'image-compress': {
@@ -2705,7 +2705,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How do I get the best result?', a: 'Place each corner handle exactly on a corner of the document, and make sure the whole page is in the photo with some contrast against the background.' },
       { q: 'Does it auto-detect the document edges?', a: 'You place the four corners yourself, which is reliable across lighting and backgrounds; the tool then does the perspective maths and crop.' },
       { q: 'What can I use it for?', a: 'Flattening receipts, forms, book pages or whiteboards — a great first step before OCR or before making an ID photo.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the tool works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the tool works with no internet connection.' },
     ],
   },
   'color-blindness-sim': {
@@ -2723,7 +2723,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my image uploaded?', a: 'No. The simulation runs on a canvas in your browser, so your image never leaves your device.' },
       { q: 'How accurate is it?', a: 'It uses the widely used dichromacy approximation matrices. They are a strong guide for design review, not a medical diagnostic.' },
       { q: 'Why does this matter for accessibility?', a: 'About 1 in 12 men has some colour-vision deficiency. Simulating it helps ensure charts, maps and status colours are distinguishable without relying on colour alone.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the simulator works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the simulator works with no internet connection.' },
     ],
   },
   'photo-collage': {
@@ -2758,7 +2758,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'What caption style is used?', a: 'The classic meme look — bold uppercase text in white with a black outline, wrapped to fit the image width.' },
       { q: 'Can I use my own photo?', a: 'Yes. Any JPG, PNG or WebP works — drop it in or paste from the clipboard.' },
       { q: 'What format is the meme saved in?', a: 'It downloads as a PNG, which keeps the text crisp.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the meme generator works with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the meme generator works with no internet connection.' },
     ],
   },
   'image-stamp': {
@@ -2792,7 +2792,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my image or QR content uploaded anywhere?', a: 'No. Both the QR code and the combined image are generated locally in your browser, so your picture and the link or text you encode stay on your device.' },
       { q: 'Where can I place the QR code?', a: 'In any of the four corners — top left, top right, bottom left or bottom right — and you can set its size as a percentage of the image.' },
       { q: 'What is the white card backing for?', a: 'It puts the QR on a solid white panel so scanners can read it reliably even over busy or dark parts of the image. You can turn it off if you prefer.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so after the first load you can add QR codes to images with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so after the first load you can add QR codes to images with no internet connection.' },
     ],
   },
   'image-merge': {
@@ -2810,7 +2810,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are my images uploaded to merge them?', a: 'No. The images are combined on a canvas in your browser, so they never leave your device — safe for private or unpublished pictures.' },
       { q: 'Can I arrange images in a grid?', a: 'Yes. Pick the Grid direction and choose how many columns you want; the tool lays your images out in that grid and shows the resulting rows.' },
       { q: 'What format is the merged image?', a: 'The result is saved as a PNG. You can keep a solid background color or tick Transparent to preserve transparency.' },
-      { q: 'Does the tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps merging images with no internet connection.' },
+      { q: 'Does the tool work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps merging images with no internet connection.' },
     ],
   },
   'image-upscale': {
@@ -2827,7 +2827,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my image uploaded to a server to be upscaled?', a: 'No. The ESRGAN AI model runs entirely in your browser, so the image never leaves your device. The model weights download once (about 1 MB each) and are then cached locally.' },
       { q: 'What scales are supported and are there size limits?', a: 'You can upscale 2×, 3×, 4×, or 8×. To keep the result within browser memory limits the output is capped at roughly 20 megapixels, so larger scales require a smaller input image — the tool warns you if an image is too big.' },
       { q: 'What images does it work best on?', a: 'It works best on smaller images like icons, logos, and old photos. 2–4× use native AI models, while 8× chains a 4× and a 2× pass for extra enlargement.' },
-      { q: 'Does the upscaler work offline?', a: 'Yes. Once the page and model have loaded, GoodWebTools works as a PWA, so you can upscale images with no internet connection.' },
+      { q: 'Does the upscaler work offline?', a: 'Yes. Once the page and model have loaded, thetools.site works as a PWA, so you can upscale images with no internet connection.' },
     ],
   },
   'image-object-remove': {
@@ -2946,7 +2946,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my photo uploaded to remove the background?', a: 'No. The AI model runs entirely in your browser, so the image never leaves your device and nothing is sent to a server — safe for private or client photos.' },
       { q: 'Why does the first run take longer?', a: 'The first time you use it, the tool downloads the AI model (around 40 MB). After that it\'s cached in your browser, so later runs start much faster.' },
       { q: 'What format is the result?', a: 'You get a transparent PNG with the subject cut out, which you can download, copy to the clipboard, or send to the annotator for further editing.' },
-      { q: 'Does it work without an internet connection?', a: 'After the AI model has been downloaded and cached once, the background remover keeps working offline as part of the GoodWebTools PWA.' },
+      { q: 'Does it work without an internet connection?', a: 'After the AI model has been downloaded and cached once, the background remover keeps working offline as part of the thetools.site PWA.' },
     ],
   },
   'image-scrub': {
@@ -2963,7 +2963,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my photo uploaded to strip its metadata?', a: 'No. The image is re-encoded entirely in your browser, so neither the photo nor its EXIF and GPS data ever leaves your device.' },
       { q: 'What metadata does it remove?', a: 'Re-encoding drops EXIF camera info, GPS location coordinates, timestamps and any other embedded metadata, leaving just the pixels.' },
       { q: 'Does it change the image format or quality?', a: 'It keeps the original format — JPEG, WebP or PNG — and re-saves at high quality, so the picture looks the same but carries no hidden data.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded you can scrub image metadata with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded you can scrub image metadata with no internet connection.' },
     ],
   },
   'file-transfer': {
@@ -3049,7 +3049,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are my coordinates sent to a server?', a: 'No. Every conversion runs locally in your browser with JavaScript. Your coordinates never leave your device, including when you use the My location button.' },
       { q: 'What formats can it convert between?', a: 'Decimal degrees (DD), degrees-minutes-seconds (DMS), UTM (zone, hemisphere, easting, northing) and geohash. Enter any one and it fills in all the others at once.' },
       { q: 'How does \'My location\' work?', a: 'It asks your browser for your device\'s GPS position and drops it in as decimal degrees. You\'ll be prompted to grant location permission, and the reading stays on your device.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the converter keeps working without an internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the converter keeps working without an internet connection.' },
     ],
   },
   'map-explorer': {
@@ -3134,7 +3134,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are my files uploaded when I zip or unzip them?', a: 'No. Both zipping and extracting run entirely in your browser, so your files never leave your device. That makes it safe for private or sensitive documents.' },
       { q: 'What file types can I add to a ZIP?', a: 'Any files — documents, images, code, anything. You can drop in multiple files at once, see each one\'s size and the total, and remove any before creating the archive.' },
       { q: 'Can I extract just one file from a ZIP?', a: 'Yes. Extract mode lists every file inside the archive, and you can download individual files one at a time rather than the whole thing.' },
-      { q: 'Does the tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded you can create and extract ZIP archives with no internet connection.' },
+      { q: 'Does the tool work offline?', a: 'Yes. thetools.site is a PWA, so once loaded you can create and extract ZIP archives with no internet connection.' },
     ],
   },
   'archive-extract': {
@@ -3151,7 +3151,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are my archive files uploaded to a server?', a: 'No. The archive is opened and decoded entirely in your browser using a WebAssembly decoder, so its contents stay on your device.' },
       { q: 'Which archive formats are supported?', a: 'Extraction covers RAR, 7z, ZIP, TAR, GZ/TGZ, BZ2, XZ, ZST, CAB, ISO, CPIO and more. It is extract-only — creating .rar or .7z isn\'t possible client-side.' },
       { q: 'Why won\'t my archive open?', a: 'It may be corrupt, password-protected, or an unsupported format — the tool will tell you. Password-protected archives can\'t be decrypted here.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA and the decoder is cached after first use, so you can extract archives with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA and the decoder is cached after first use, so you can extract archives with no internet connection.' },
     ],
   },
   'file-split': {
@@ -3169,7 +3169,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Are my files uploaded to split or join them?', a: 'No. The file is sliced and reassembled entirely in your browser, so it never leaves your device — safe for large or private files.' },
       { q: 'How do I rejoin the parts later?', a: 'Switch to Join mode and drop all the parts in. They\'re sorted by name automatically, but you can reorder them, then click Join to rebuild the original file.' },
       { q: 'What part size should I pick?', a: 'Set any size in MB that suits your target — for example to fit an upload limit or an email attachment cap. The tool shows how many parts you\'ll get before you split.' },
-      { q: 'Does the tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps splitting and joining files with no internet connection.' },
+      { q: 'Does the tool work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps splitting and joining files with no internet connection.' },
     ],
   },
   'hash': {
@@ -3186,7 +3186,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my file uploaded to compute the hash?', a: 'No. The file is read and hashed entirely in your browser using a background worker. Nothing is uploaded, so even sensitive files stay on your device.' },
       { q: 'Which hash algorithms are available?', a: 'You can generate MD5, SHA-1, SHA-256, and SHA-512 hashes. SHA-256 is selected by default, and you can switch algorithms at any time to re-hash the same file.' },
       { q: 'Can it handle large files?', a: 'Yes. The file is streamed and hashed in chunks inside a worker, with a progress bar, so it works on large files without freezing the page.' },
-      { q: 'Does the hash tool work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps generating checksums with no internet connection.' },
+      { q: 'Does the hash tool work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps generating checksums with no internet connection.' },
     ],
   },
   'video-to-gif': {
@@ -3203,7 +3203,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my video uploaded to a server?', a: 'No. Conversion runs entirely in your browser via ffmpeg.wasm, so the video stays on your device and is never uploaded.' },
       { q: 'How do I keep the GIF small and fast?', a: 'Trim to a short section with the start and length fields, and keep the FPS and width modest — long or large videos with a high width can be slow and produce big files.' },
       { q: 'Can I convert just part of a video?', a: 'Yes. Enter a start time in seconds and a length in seconds to export only that segment; leave length blank to convert to the end of the clip.' },
-      { q: 'Does the video-to-GIF tool work offline?', a: 'Yes. GoodWebTools is a PWA, so after the page and engine have loaded once it keeps working with no internet connection.' },
+      { q: 'Does the video-to-GIF tool work offline?', a: 'Yes. thetools.site is a PWA, so after the page and engine have loaded once it keeps working with no internet connection.' },
     ],
   },
   'voice-to-text': {
@@ -3227,7 +3227,7 @@ const en: Record<string, ToolSeoContent> = {
   'live-captions': {
     title: 'Live Captions — Real-Time Speech-to-Text on a Big Screen',
     description: 'Show large, live captions of what’s spoken — put a laptop on the table so someone hard-of-hearing can follow a meeting or conversation. Uses your browser’s speech recognition.',
-    intro: 'Live Captions turns spoken words into large, real-time text on your screen — put a laptop or phone on the table in a meeting room so someone hard-of-hearing can follow along. Please note: unlike the rest of GoodWebTools, this relies on your browser’s built-in speech recognition, which in Chrome and Edge sends microphone audio to the browser’s speech service to transcribe. It is not fully on-device, so avoid using it for sensitive conversations.',
+    intro: 'Live Captions turns spoken words into large, real-time text on your screen — put a laptop or phone on the table in a meeting room so someone hard-of-hearing can follow along. Please note: unlike the rest of thetools.site, this relies on your browser’s built-in speech recognition, which in Chrome and Edge sends microphone audio to the browser’s speech service to transcribe. It is not fully on-device, so avoid using it for sensitive conversations.',
     howTo: [
       'Choose the spoken language.',
       'Click Start captions and allow microphone access.',
@@ -3259,7 +3259,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'How does voice-tracking work and is it private?', a: 'It uses your browser’s built-in speech recognition to advance the text as you read. In Chrome and Edge that sends microphone audio to the browser’s speech service (e.g. Google) to transcribe — so avoid it for sensitive material. Auto-scroll needs no microphone.' },
       { q: 'Which browsers support voice-tracking?', a: 'Chrome and Edge (desktop) support it. On Safari and Firefox the voice option is hidden, but adjustable auto-scroll still works.' },
       { q: 'Can I use it with a teleprompter (beam-splitter) rig?', a: 'Yes — turn on mirror mode to flip the text horizontally (and vertically if needed) so it reads correctly in the reflection.' },
-      { q: 'Does it work offline?', a: 'Yes for auto-scroll — GoodWebTools is a PWA. Voice-tracking needs a connection because the browser’s speech service is online.' },
+      { q: 'Does it work offline?', a: 'Yes for auto-scroll — thetools.site is a PWA. Voice-tracking needs a connection because the browser’s speech service is online.' },
     ],
   },
   'text-to-speech': {
@@ -3312,7 +3312,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is my file uploaded?", a: "No. The file is read entirely in your browser and never leaves your device." },
       { q: "Which formats does it read?", a: "MP4, MOV, M4A, WebM, MKV, MP3, WAV, FLAC, Ogg/Opus, AAC and MPEG-TS. Older containers such as AVI or WMV can't be read here." },
       { q: "Why does my phone video show a rotation?", a: "Phones often store the picture sideways and add a rotation note so players turn it upright. Media Info shows that rotation and the size the video is displayed at." },
-      { q: "Does it work offline?", a: "Yes. Once the page has loaded it works without a connection, like the rest of GoodWebTools." },
+      { q: "Does it work offline?", a: "Yes. Once the page has loaded it works without a connection, like the rest of thetools.site." },
     ],
   },
   'video-frames': {
@@ -3380,7 +3380,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: "Is anything uploaded?", a: "No. The segments are joined and re-packed in your browser. A pasted link is fetched by your browser, straight from that site." },
       { q: "Does it re-encode the video?", a: "No. The video and audio are copied into the MP4 as they are, so there's no quality loss and it's fast." },
       { q: "Why won't my stream link work?", a: "The stream may be encrypted, still live, or on a site that doesn't let other pages download it. Those can't be saved here." },
-      { q: "Can I use the GoodWebTools Chrome extension instead?", a: "Yes. Its “Save images & media” action saves HLS streams from the page you're on as MP4." },
+      { q: "Can I use the thetools.site Chrome extension instead?", a: "Yes. Its “Save images & media” action saves HLS streams from the page you're on as MP4." },
     ],
   },
   'video-merge': {
@@ -3553,7 +3553,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my code uploaded or synced to a server?', a: 'No. The editor runs entirely in your browser and tabs are saved locally on your device, so your code never leaves your machine.' },
       { q: 'Will my tabs still be there when I come back?', a: 'Yes. Open files autosave to local browser storage a moment after each change and are restored the next time you open the tool.' },
       { q: 'How does it know which language to highlight?', a: 'It picks the language from the file name\'s extension — for example naming a tab app.py highlights Python — and updates when you rename the tab.' },
-      { q: 'Does it work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded the scratchpad keeps working with no internet connection.' },
+      { q: 'Does it work offline?', a: 'Yes. thetools.site is a PWA, so once loaded the scratchpad keeps working with no internet connection.' },
     ],
   },
   'sqlite-playground': {
@@ -3570,7 +3570,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Is my database uploaded to a server?', a: 'No. The SQLite engine runs in your browser and the database stays on your device — nothing is sent anywhere, so it\'s safe for private data.' },
       { q: 'Is my data saved when I close the tab?', a: 'When your browser supports OPFS the database persists locally between visits, and your last query is remembered too. If persistence isn\'t available you\'ll see a warning — export the database to keep it.' },
       { q: 'Can I open an existing SQLite file?', a: 'Yes. Click Open .sqlite to load a .sqlite, .db or .sqlite3 file, then query it right away. You can also export the current database back out at any time.' },
-      { q: 'Does the playground work offline?', a: 'Yes. GoodWebTools is a PWA, so once loaded it keeps running SQL with no internet connection.' },
+      { q: 'Does the playground work offline?', a: 'Yes. thetools.site is a PWA, so once loaded it keeps running SQL with no internet connection.' },
     ],
   },
   'notepad': {
@@ -3623,7 +3623,7 @@ const en: Record<string, ToolSeoContent> = {
       { q: 'Will I lose my drawing if I close the tab?', a: 'No. The board autosaves to your browser a moment after you stop drawing and also saves when you leave or hide the tab, and it\'s restored the next time you open the tool on the same device.' },
       { q: 'Does the "Saved" indicator save my opened .excalidraw file too?', a: 'The "Saved" indicator means your board is saved in this browser. If you opened a .excalidraw file, press Save (Cmd/Ctrl+S) once to allow writing to it; after that, autosave keeps that file in sync and the indicator shows "Saved (browser + file)". Until then it shows a reminder to press Save.' },
       { q: 'What can I export?', a: 'You can export your board as a PNG or SVG image, or as a reusable .excalidraw file that you can reopen and keep editing later, including at excalidraw.com.' },
-      { q: 'Does the whiteboard work offline?', a: 'Yes. GoodWebTools is a PWA, so once the page has loaded the whiteboard keeps working with no internet connection.' },
+      { q: 'Does the whiteboard work offline?', a: 'Yes. thetools.site is a PWA, so once the page has loaded the whiteboard keeps working with no internet connection.' },
     ],
   },
   'db-diagram': {
@@ -3679,10 +3679,10 @@ const en: Record<string, ToolSeoContent> = {
   },
   'hotkey-test': {
     title: 'Hotkey Test Tool — Test Global Keyboard Shortcuts (Desktop)',
-    description: 'Test whether a global keyboard shortcut registers correctly on your system. Runs in the GoodWebTools desktop app — press any key combination and see the result instantly.',
-    intro: 'The Hotkey Test tool lets you verify that a global keyboard shortcut is recognised by the operating system. Type a combination into the field and press it anywhere on your desktop — even when another window is focused — to confirm it fires correctly. Available in the GoodWebTools desktop app for macOS, Windows and Linux.',
+    description: 'Test whether a global keyboard shortcut registers correctly on your system. Runs in the thetools.site desktop app — press any key combination and see the result instantly.',
+    intro: 'The Hotkey Test tool lets you verify that a global keyboard shortcut is recognised by the operating system. Type a combination into the field and press it anywhere on your desktop — even when another window is focused — to confirm it fires correctly. Available in the thetools.site desktop app for macOS, Windows and Linux.',
     howTo: [
-      'Open this tool in the GoodWebTools desktop app.',
+      'Open this tool in the thetools.site desktop app.',
       'Click the shortcut field and press the key combination you want to test (e.g. Ctrl+Shift+G).',
       'Switch focus to another app and press the same combination — the tool logs whether the hotkey fires.',
       'Use this to confirm your chosen shortcut does not conflict with system or app-level shortcuts.',
@@ -3697,7 +3697,7 @@ const en: Record<string, ToolSeoContent> = {
   'api-client': {
     title: 'Free API Client Tool — Import Postman, Insomnia & Swagger',
     description: 'A free browser-based REST API client. Import Postman collections, Insomnia workspaces, Swagger/OpenAPI specs or HAR files and fire requests instantly — no account, no install, no vendor lock-in.',
-    intro: 'This free API Client lets you import your existing Postman collections, Insomnia workspaces, Swagger/OpenAPI specs or browser HAR archives and execute REST API requests directly in your browser — or with full CORS bypass in the GoodWebTools desktop app. Environment variables, cross-request token chaining, and per-request response history are all included. Your workspace auto-saves locally and never leaves your device.',
+    intro: 'This free API Client lets you import your existing Postman collections, Insomnia workspaces, Swagger/OpenAPI specs or browser HAR archives and execute REST API requests directly in your browser — or with full CORS bypass in the thetools.site desktop app. Environment variables, cross-request token chaining, and per-request response history are all included. Your workspace auto-saves locally and never leaves your device.',
     howTo: [
       'Click "Import" and select a Postman JSON, Insomnia JSON, OpenAPI YAML/JSON, or HAR file — the collection populates instantly.',
       'Click any request in the sidebar to open it. Edit the URL, method, headers, body, or auth as needed.',
@@ -3707,7 +3707,7 @@ const en: Record<string, ToolSeoContent> = {
     faqs: [
       { q: 'How do I check exactly what request was sent?', a: 'After sending, open the "Request" tab in the response panel to see the final method, URL, headers (including auth) and body with every {{variable}} resolved — so you can confirm the outgoing request is what you expected. The History tab in the sidebar also lists every request you have sent.' },
       { q: 'Is my API data uploaded to a server?', a: 'No. All request execution, collection parsing, and workspace storage happen locally in your browser or desktop app. Your API keys, tokens, and payloads never leave your device.' },
-      { q: 'Why does it say "Browser mode — CORS restrictions apply"?', a: 'Browsers block cross-origin requests to APIs that don\'t explicitly allow them — this is a browser security policy called CORS. Install the GoodWebTools desktop app to send requests to any API without CORS restrictions, exactly like Postman or Insomnia.' },
+      { q: 'Why does it say "Browser mode — CORS restrictions apply"?', a: 'Browsers block cross-origin requests to APIs that don\'t explicitly allow them — this is a browser security policy called CORS. Install the thetools.site desktop app to send requests to any API without CORS restrictions, exactly like Postman or Insomnia.' },
       { q: 'Which import formats are supported?', a: 'Postman Collection v2.1 (JSON), Insomnia Export v4 (JSON), OpenAPI/Swagger 2.0 and 3.x (JSON or YAML), and HAR (HTTP Archive from browser DevTools). Collections are auto-detected — just drop the file.' },
       { q: 'Can I export my work back to Postman or Insomnia?', a: 'Yes. Click the download icon on any collection in the sidebar to export it as Postman v2.1. Use "Export workspace" in the toolbar to save everything as a GWT Workspace JSON for full backup.' },
       { q: 'How does auto-save work?', a: 'Your workspace is saved to your browser\'s localStorage automatically — 30 seconds after your last change. An amber "Unsaved" chip appears while changes are pending; click it to save immediately. Your work is restored exactly as you left it when you return.' },
@@ -3868,7 +3868,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah teks saya dikirim ke server?', a: 'Tidak. Hashing terjadi lokal di browser Anda via WebAssembly, jadi teks tidak pernah meninggalkan perangkat.' },
       { q: 'Algoritma hash apa yang didukung?', a: 'MD5, SHA-1, SHA-256, SHA-512, dan CRC32. MD5 dan SHA-1 ditampilkan untuk kompatibilitas tetapi tidak aman untuk kata sandi.' },
       { q: 'Bisakah untuk hash kata sandi?', a: 'Bisa, tetapi hash mentah bukan cara aman menyimpan kata sandi — gunakan KDF ber-salt dan lambat seperti bcrypt atau Argon2 untuk itu.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tetap bisa menghitung hash tanpa koneksi.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat tetap bisa menghitung hash tanpa koneksi.' },
     ],
   },
   'cidr-calculator': {
@@ -4332,7 +4332,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana menyimpannya sebagai PDF?', a: 'Klik Cetak / Simpan PDF; pada dialog cetak, pilih “Simpan sebagai PDF” sebagai tujuan (atau cetak ke kertas).' },
       { q: 'Apakah mendukung PPN dan terbilang Indonesia?', a: 'Ya. Atur persentase PPN (default 11%) dan, untuk invoice IDR, total ditulis dalam terbilang secara otomatis.' },
       { q: 'Mata uang apa saja yang didukung?', a: 'IDR, USD, EUR, GBP, SGD, dan MYR, masing-masing dengan simbol dan pemisah yang tepat.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat pembuat invoice bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat pembuat invoice bekerja tanpa koneksi internet.' },
     ],
   },
   'translator': {
@@ -4365,7 +4365,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah teks saya diunggah ke server?', a: 'Tidak. Semua penghitungan terjadi lokal di browser Anda, jadi teks tidak pernah meninggalkan perangkat.' },
       { q: 'Bagaimana waktu baca diperkirakan?', a: 'Waktu baca didasarkan pada sekitar 200 kata per menit, rata-rata umum untuk membaca dalam hati.' },
       { q: 'Bagaimana kata dihitung?', a: 'Kata adalah rangkaian karakter non-spasi yang dipisahkan oleh spasi, tab, atau jeda baris — sama seperti kebanyakan editor menghitungnya.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi penghitung tetap berjalan tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi penghitung tetap berjalan tanpa koneksi internet.' },
     ],
   },
   'case-converter': {
@@ -4704,7 +4704,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana cara kompres JPG ke 100 KB?', a: 'Letakkan JPG, pilih preset 100 KB (atau ketik), lalu klik Kompres. Tool mencari kualitas tertinggi yang pas dengan 100 KB dan hanya memperkecil bila perlu, lalu memberi file untuk diunduh.' },
       { q: 'Bagaimana cara kompres PDF ke ukuran target?', a: 'Letakkan PDF dan pilih target. Tool mengompres lossless dulu (mempertahankan teks yang bisa diseleksi); bila masih terlalu besar, halaman diratakan menjadi gambar pada resolusi lebih rendah hingga pas — cara umum untuk mencapai batas ukuran PDF yang ketat.' },
       { q: 'Bagaimana jika target tidak tercapai?', a: 'Jika target lebih kecil dari yang bisa dicapai, tool mengembalikan versi terkecil yang bisa dibuat dan memberi tahu Anda — cukup pilih target sedikit lebih besar.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tetap bisa mengompres tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat tetap bisa mengompres tanpa koneksi internet.' },
     ],
   },
   'emergency-medical-card': {
@@ -4722,7 +4722,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah QR butuh internet untuk dibaca?', a: 'Tidak. QR memuat informasinya sendiri sebagai teks biasa, jadi pemindai apa pun menampilkannya offline — tanpa aplikasi atau sinyal.' },
       { q: 'Apa yang sebaiknya dicantumkan?', a: 'Hal penting yang perlu cepat diketahui penolong: golongan darah, alergi serius, kondisi utama, obat yang dikonsumsi, dan siapa yang dihubungi.' },
       { q: 'Bagaimana menyimpannya sebagai PDF?', a: 'Klik Cetak / Simpan PDF dan pilih “Simpan sebagai PDF” di dialog cetak, atau cetak langsung ke kertas.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat pembuat kartu bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat pembuat kartu bekerja tanpa koneksi internet.' },
     ],
   },
   'age-calculator': {
@@ -4740,7 +4740,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana usia persis dihitung?', a: 'Tool menghitung tahun penuh, lalu bulan, lalu hari (dengan pinjam antar bulan dan tahun kabisat), sehingga hasilnya sesuai cara Anda menyebut umur.' },
       { q: 'Apa itu weton dan neptu?', a: 'Weton adalah perpaduan Jawa antara siklus 7 hari dengan siklus pasaran 5 hari (Legi, Pahing, Pon, Wage, Kliwon) — misalnya “Jumat Legi”. Neptu adalah nilai angka tiap bagian; jumlahnya dipakai dalam tradisi Jawa.' },
       { q: 'Bisakah menghitung usia pada tanggal lampau atau mendatang?', a: 'Bisa. Ubah kolom “Usia pada tanggal” ke tanggal mana pun untuk melihat usia, total, dan weton relatif terhadap hari itu.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
     ],
   },
   '2048': {
@@ -4758,7 +4758,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa fungsi cheat Auto-play?', a: 'Ia mensimulasikan setiap langkah yang mungkin, menilai papan hasilnya, dan memainkan yang terbaik tiap giliran — cara bebas-tangan untuk melihat game menyelesaikan dirinya.' },
       { q: 'Apakah ada urungkan?', a: 'Ya. Urungkan mundur melalui langkah-langkah terakhir Anda, jadi Anda bisa memperbaiki kesalahan.' },
       { q: 'Apakah gratis?', a: 'Ya — sepenuhnya gratis, tanpa akun, dan tanpa batas.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
     ],
   },
   'flappy-bird': {
@@ -4776,7 +4776,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana skor dihitung?', a: 'Anda mendapat satu poin untuk tiap pasang pipa yang dilewati. Skor terbaik sesi ditampilkan saat Anda menabrak.' },
       { q: 'Apakah bisa di ponsel?', a: 'Ya. Ketuk di mana saja pada game untuk mengepak — bekerja di ponsel, tablet, dan desktop.' },
       { q: 'Apakah gratis?', a: 'Ya — sepenuhnya gratis, tanpa akun.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
     ],
   },
   'block-puzzle': {
@@ -4794,7 +4794,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah ada timer?', a: 'Tidak. Ini puzzle santai tanpa akhir — permainan hanya berakhir saat tidak ada potongan tersisa yang muat di papan.' },
       { q: 'Apakah bisa di ponsel?', a: 'Ya — seret potongan dengan jari; potongan melayang di atas ujung jari agar terlihat posisinya. Gunakan Perbesar untuk main layar penuh.' },
       { q: 'Bisakah potongan diputar?', a: 'Tidak — seperti game klasik genre ini, tiap potongan dipasang persis seperti yang ditampilkan, dan itu bagian dari puzzle-nya.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
     ],
   },
   'dino-run': {
@@ -4811,7 +4811,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa bedanya dengan game dinosaurus offline?', a: 'Ada lompat ganda, menukik cepat, dua ketinggian burung (tunduk untuk yang rendah, jangan lompat ke yang tinggi), jenis rintangan tambahan, siklus siang/malam, dan skor terbaik yang tersimpan antar kunjungan.' },
       { q: 'Apakah bisa di ponsel?', a: 'Ya — ketuk untuk lompat, ketuk lagi untuk lompat ganda, dan geser ke bawah untuk menunduk. Gunakan Perbesar untuk main layar penuh.' },
       { q: 'Apakah skor saya tersimpan?', a: 'Skor terbaik disimpan lokal di browser Anda, jadi bertahan setelah muat ulang. Tidak ada yang diunggah.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat game berjalan tanpa koneksi internet — cocok untuk game yang satu ini.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat game berjalan tanpa koneksi internet — cocok untuk game yang satu ini.' },
     ],
   },
   'onet': {
@@ -4829,7 +4829,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa yang terjadi kalau tidak ada langkah tersisa?', a: 'Papan diacak ulang otomatis agar Anda bisa terus bermain — ubin tetap di selnya, hanya gambarnya yang berpindah.' },
       { q: 'Apakah ada timer?', a: 'Hanya jika Anda mau. Mode Santai tanpa jam; mode Berwaktu memberi hitung mundur sesuai tingkat kesulitan. Waktu terbaik Anda tersimpan di perangkat ini.' },
       { q: 'Apakah bisa di ponsel?', a: 'Ya — ketuk ubin untuk memilih, dan gunakan Perbesar untuk papan layar penuh yang lebih besar, sangat membantu di ukuran sulit.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
     ],
   },
   'snake': {
@@ -4847,7 +4847,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa itu makanan emas?', a: 'Setiap makanan kelima muncul sebagai bonus emas bernilai 5 poin, bukan 1 — tetapi memudar kembali menjadi makanan biasa jika tidak Anda raih tepat waktu.' },
       { q: 'Bisakah dinding dimatikan?', a: 'Ya. Centang "Tembus dinding" dan ular akan melewati satu tepi lalu muncul di sisi seberang — cara main yang lebih longgar.' },
       { q: 'Kenapa belokan cepat saya terdaftar?', a: 'Game mengantre hingga dua belokan, jadi geser ganda cepat (mis. atas lalu kiri) diterapkan pada dua langkah berikutnya, bukan dibuang.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
     ],
   },
   'fruit-merge': {
@@ -4866,7 +4866,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana perhitungan skornya?', a: 'Setiap penggabungan memberi poin yang makin besar mengikuti tingkatnya — menggabungkan ceri memberi 1 poin, sedangkan menciptakan semangka bernilai 66. Penggabungan besar jauh lebih menguntungkan.' },
       { q: 'Apa yang mengakhiri permainan?', a: 'Ketika buah berhenti dan bertahan di atas garis batas putus-putus dekat puncak kotak, permainan selesai. Buah yang sekadar jatuh melewati garis tidak masalah.' },
       { q: 'Bisakah saya memilih buah yang dijatuhkan?', a: 'Tidak — seperti game aslinya, Anda mendapat buah kecil acak setiap kali, ditampilkan di pratinjau Berikutnya, jadi strategi penempatan lebih menentukan daripada keberuntungan.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet.' },
     ],
   },
   'word-guess': {
@@ -4885,7 +4885,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bisakah main dalam bahasa Inggris?', a: 'Ya. Game mengikuti bahasa situs: Inggris memakai daftar kata Inggris, Indonesia memakai daftar kata Indonesia yang dikurasi. Kata harian berbeda antara kedua bahasa.' },
       { q: 'Bagaimana jika saya menyegarkan halaman di tengah permainan?', a: 'Tebakan Anda tersimpan di perangkat, jadi memuat ulang mengembalikan Anda tepat di posisi terakhir.' },
       { q: 'Apa bedanya Harian dan Latihan?', a: 'Harian memberi satu teka-teki bersama per hari dan memengaruhi streak serta statistik Anda. Latihan menyajikan kata acak tanpa batas dan tidak pernah memengaruhi statistik.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet — dan kata besok sudah ditentukan oleh tanggalnya.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat game bekerja tanpa koneksi internet — dan kata besok sudah ditentukan oleh tanggalnya.' },
     ],
   },
   'wheel-spinner': {
@@ -4903,7 +4903,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Berapa banyak entri yang bisa ditambahkan?', a: 'Sebanyak yang Anda mau — label dipangkas agar pas di tiap irisan roda.' },
       { q: 'Apakah ada yang diunggah?', a: 'Tidak. Roda berjalan sepenuhnya di browser Anda; entri Anda tidak pernah meninggalkan perangkat.' },
       { q: 'Bisakah dipakai untuk giveaway?', a: 'Bisa. Tambahkan tiap peserta di barisnya sendiri dan putar untuk mengundi pemenang secara adil di depan audiens.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat roda bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat roda bekerja tanpa koneksi internet.' },
     ],
   },
   'kpr-calculator': {
@@ -4921,7 +4921,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah data saya diunggah?', a: 'Tidak. Perhitungan berjalan sepenuhnya di browser Anda; tidak ada yang dikirim ke server.' },
       { q: 'Apakah menangani bunga floating (campuran)?', a: 'Kalkulator ini mengasumsikan satu suku bunga tetap untuk seluruh tenor. Untuk KPR fixed-lalu-floating, hitung tiap periode terpisah dengan tarifnya sendiri.' },
       { q: 'Uang muka berapa yang sebaiknya dipakai?', a: 'KPR di Indonesia biasanya butuh minimal 10–20% uang muka. Masukkan persentase yang diminta bank Anda dan jumlah pinjaman menyesuaikan otomatis.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
     ],
   },
   'zakat-calculator': {
@@ -4939,7 +4939,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Berapa besar zakat?', a: 'Zakat atas harta dan penghasilan adalah 2,5% setelah mencapai nisab dan (untuk maal) telah dimiliki selama satu tahun (haul).' },
       { q: 'Apakah data keuangan saya diunggah?', a: 'Tidak. Semua perhitungan berjalan di browser Anda; angka Anda tidak pernah meninggalkan perangkat.' },
       { q: 'Apa saja yang termasuk harta untuk zakat maal?', a: 'Umumnya kas, tabungan, emas dan perak, serta investasi yang dimiliki selama setahun — dikurangi utang jangka pendek. Masukkan nilai bersih Anda; konsultasikan ke ustadz untuk kasus khusus.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
     ],
   },
   'jadwal-sholat': {
@@ -4956,7 +4956,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Metode perhitungan apa yang dipakai?", a: "Metode Kemenag RI yang dipakai untuk jadwal resmi di Indonesia: Subuh 20°, Isya 18°, Ashar Syafi'i, Imsak 10 menit sebelum Subuh, dan ihtiyat 2 menit, yang bisa Anda matikan." },
       { q: "Apakah lokasi saya dikirim ke mana-mana?", a: "Tidak. Dengan Pakai lokasi saya, posisi Anda dibaca oleh browser dan jadwal dihitung di perangkat Anda. Tidak ada yang diunggah." },
       { q: "Kenapa waktunya bisa sedikit berbeda dengan masjid saya?", a: "Masjid kadang membulatkan berbeda atau memakai koreksi setempat. Selisih satu-dua menit itu wajar." },
-      { q: "Apakah bekerja offline?", a: "Ya. Setelah halaman dimuat, semuanya dihitung tanpa koneksi, seperti semua tool GoodWebTools." },
+      { q: "Apakah bekerja offline?", a: "Ya. Setelah halaman dimuat, semuanya dihitung tanpa koneksi, seperti semua tool thetools.site." },
     ],
   },
   'kalender-indonesia': {
@@ -4990,7 +4990,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa yang termasuk upah sebulan?', a: 'Gaji pokok plus tunjangan tetap (upah pokok + tunjangan tetap). Tunjangan tidak tetap umumnya tidak dihitung.' },
       { q: 'Apakah masa kerja di bawah sebulan berhak?', a: 'Tidak. Hak THR mulai berlaku pada masa kerja satu bulan terus-menerus.' },
       { q: 'Apakah data gaji saya diunggah?', a: 'Tidak. Perhitungan berjalan sepenuhnya di browser Anda; tidak ada yang dikirim ke server.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat kalkulator bekerja tanpa koneksi internet.' },
     ],
   },
   'unit-converter': {
@@ -5008,7 +5008,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana konversi km ke mil atau kg ke lb?', a: 'Pilih kategori Panjang atau Massa, ketik nilai, lalu set satuannya (mis. km → mi, atau kg → lb). Hasil diperbarui saat Anda mengetik.' },
       { q: 'Bagaimana suhu ditangani?', a: 'Suhu memakai konversi afin yang benar, sehingga 100 °C tepat menjadi 212 °F dan 0 °C menjadi 273,15 K — bukan sekadar perkalian.' },
       { q: 'Apakah mencakup ukuran data desimal (1000) dan biner (1024)?', a: 'Ya. Penyimpanan digital mencakup satuan desimal (KB, MB, GB = 1000) dan biner (KiB, MiB, GiB = 1024).' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat konverter bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat konverter bekerja tanpa koneksi internet.' },
     ],
   },
   'pomodoro-timer': {
@@ -5026,7 +5026,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Berapa durasi Pomodoro default?', a: 'Fokus 25 menit, istirahat singkat 5 menit, dan istirahat panjang 15 menit setiap 4 sesi fokus. Semua bisa diubah.' },
       { q: 'Apakah ada peringatan saat sesi berakhir?', a: 'Ya. Timer berbunyi singkat di akhir tiap fase dan menampilkan fase berikutnya dengan warna tersendiri.' },
       { q: 'Apakah timer tetap akurat jika saya pindah tab?', a: 'Ya. Timer melacak waktu akhir sebenarnya, jadi hitungan mundur tetap akurat meski browser membatasi tab latar belakang.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat timer bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat timer bekerja tanpa koneksi internet.' },
     ],
   },
   'bmi-calculator': {
@@ -5129,7 +5129,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah ketikan saya dikirim ke mana pun?', a: 'Tidak. Tes berjalan sepenuhnya di browser Anda; apa yang Anda ketik tidak pernah meninggalkan perangkat.' },
       { q: 'Mengapa menempel dinonaktifkan?', a: 'Menempel akan melewati proses mengetik sebenarnya, jadi diblokir agar skor Anda jujur — ketik teksnya.' },
       { q: 'Bisakah mendapat teks berbeda?', a: 'Bisa. Klik Teks baru untuk contoh lain, atau Coba lagi untuk mengetik ulang yang sama.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tes mengetik bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat tes mengetik bekerja tanpa koneksi internet.' },
     ],
   },
   'pdf-organize': {
@@ -5200,7 +5200,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bisakah saya zoom untuk menyensor teks kecil dengan presisi?', a: 'Bisa. Pakai tombol zoom + / − untuk memperbesar halaman dan menggesernya, lalu Paskan untuk kembali ke tampilan satu halaman penuh. Zoom hanya mengubah pratinjau — kotak sensor Anda tetap menempel di titik yang sama pada halaman.' },
       { q: 'Bisakah sensor dibatalkan?', a: 'Tidak. Karena konten dihapus dari berkas, ia tidak bisa dipulihkan dari hasilnya. Simpan berkas asli dan periksa salinan yang disensor sebelum dibagikan.' },
       { q: 'Apakah menyensor gambar juga, bukan hanya teks?', a: 'Ya. Apa pun di bawah kotak — teks, gambar, dan grafik garis/vektor — dihapus, dan kotak hitam dibakar di tempatnya.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tool sensor bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat tool sensor bekerja tanpa koneksi internet.' },
     ],
   },
   'doc-viewer': {
@@ -5218,7 +5218,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah mempertahankan format dan tabel?', a: 'Tidak. Ini ekstraksi teks best-effort — memulihkan kata secara berurutan, tetapi bukan font, tata letak, tabel, atau gambar.' },
       { q: 'Bagaimana dengan .docx?', a: 'Tool ini untuk .doc biner lama. Untuk .docx modern gunakan DOCX Viewer, yang mempertahankan format.' },
       { q: 'Mengapa sebagian teks kacau atau hilang?', a: 'Format .doc lawas rumit dan berbeda antar versi Word. Jika berkas tidak terekstrak bersih, buka di Word atau LibreOffice dan simpan ulang sebagai .docx.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat penampil bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat penampil bekerja tanpa koneksi internet.' },
     ],
   },
   'pptx-to-pdf': {
@@ -5236,7 +5236,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah teks PDF bisa diseleksi?', a: 'Tidak. Tiap slide dirender menjadi gambar untuk mempertahankan tata letak, jadi PDF adalah gambar setia dari slide, bukan teks yang bisa diseleksi.' },
       { q: 'Apakah gambar dan tata letak dipertahankan?', a: 'Ya. Slide ditata dengan posisi, gaya teks, dan gambar aslinya sebelum ditempatkan di halaman.' },
       { q: 'Apakah mendukung .ppt (format lama)?', a: 'Mengonversi berkas .pptx modern. Berkas biner .ppt lama tidak didukung — simpan sebagai .pptx dulu.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat konverter bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat konverter bekerja tanpa koneksi internet.' },
     ],
   },
   'iwork-viewer': {
@@ -5256,7 +5256,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Mengapa hanya slide pertama yang berupa gambar?', a: 'Apple hanya menyimpan satu gambar pratinjau di dalam berkas, yaitu gambar slide pertama. Untuk slide lainnya, penampil membaca data slide itu sendiri dan menampilkan teksnya sesuai urutan presentasi.' },
       { q: 'Bisakah melihat desain lengkap setiap slide?', a: 'Tidak dari berkas .key saja, karena tata letaknya disimpan dalam format privat Apple. Untuk salinan persis, ekspor presentasi ke PDF dari Keynote lalu buka dengan PDF viewer kami.' },
       { q: 'Mengapa berkas lama saya tidak terbuka?', a: 'Dokumen yang disimpan sebelum ~2013, atau diekspor tanpa pratinjau, tidak memuat data yang dibutuhkan penampil ini. Simpan ulang dari iWork terbaru atau ekspor ke PDF.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat penampil bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat penampil bekerja tanpa koneksi internet.' },
     ],
   },
   'dicom-viewer': {
@@ -5274,7 +5274,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apa itu window dan level?', a: 'Keduanya mengatur kecerahan (window center) dan kontras (window width) untuk memetakan rentang nilai pindaian yang lebar ke layar — kontrol yang sama dipakai radiolog.' },
       { q: 'Berkas DICOM apa yang didukung?', a: 'Citra Little-Endian tanpa kompresi (grayscale dan RGB), kasus umum untuk banyak ekspor. DICOM terkompresi (JPEG/JPEG 2000/RLE) dideteksi dan dilaporkan belum didukung.' },
       { q: 'Bisakah menampilkan satu seri penuh?', a: 'Membuka satu citra .dcm setiap kali. Buka tiap berkas satu per satu.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat penampil bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat penampil bekerja tanpa koneksi internet.' },
     ],
   },
   'eml-viewer': {
@@ -5292,7 +5292,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah perlu Outlook atau akun?', a: 'Tidak. Penampil ini membuka berkas .eml (RFC 822) standar tanpa software dan tanpa pendaftaran.' },
       { q: 'Apakah aman membuka HTML email?', a: 'Ya. Pesan dirender dalam frame sandbox dengan skrip dinonaktifkan, sehingga pixel pelacak dan skrip di email tidak bisa berjalan.' },
       { q: 'Bisakah membuka berkas .msg (Outlook)?', a: 'Belum — .msg memakai format (compound) berbeda. Ekspor atau simpan pesan sebagai .eml lalu buka itu.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat penampil bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat penampil bekerja tanpa koneksi internet.' },
     ],
   },
   'gedcom-viewer': {
@@ -5310,7 +5310,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah perlu langganan genealogi?', a: 'Tidak. Penampil ini membuka berkas .ged standar tanpa akun dan tanpa pendaftaran.' },
       { q: 'Apa yang ditampilkan?', a: 'Individu beserta nama, jenis kelamin, tanggal/tempat lahir dan wafat, plus tautan keluarga — orang tua, pasangan, dan anak.' },
       { q: 'Versi GEDCOM apa yang didukung?', a: 'Membaca format GEDCOM berbasis baris yang umum (record INDI dan FAM) hasil ekspor sebagian besar program genealogi.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat penampil bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat penampil bekerja tanpa koneksi internet.' },
     ],
   },
   '3d-viewer': {
@@ -5329,7 +5329,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Format apa saja yang bisa dibuka?', a: 'Blender .blend (disimpan di Blender 5.0 atau lebih baru), glTF dan GLB (termasuk kompresi Draco dan meshopt), OBJ dengan MTL, STL (ASCII dan biner), FBX, dan PLY. Berkas .blend lama menampilkan pesan agar disimpan ulang di Blender 5+ atau diekspor ke .glb.' },
       { q: 'Bisakah membuka model dari tautan?', a: 'Bisa. Tempel URL lalu tekan Buka, atau bagikan /tools/3d-viewer?url=… — browser Anda mengunduh berkas langsung dari situs tersebut. Situs harus mengizinkan unduhan lintas origin (CORS); jika tidak, unduh berkasnya lalu letakkan di sini.' },
       { q: 'Kenapa tekstur glTF atau OBJ saya tidak muncul?', a: 'Format tersebut menyimpan geometri, material, dan tekstur di berkas terpisah. Letakkan .gltf atau .obj bersama berkas .bin, .mtl, dan gambarnya agar penampil bisa menemukannya.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA; setelah penampil pernah dibuka secara online, tool ini tetap berfungsi tanpa koneksi untuk berkas lokal.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA; setelah penampil pernah dibuka secara online, tool ini tetap berfungsi tanpa koneksi untuk berkas lokal.' },
     ],
   },
   'pdf-booklet': {
@@ -5347,7 +5347,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana cara mencetaknya?', a: 'Cetak bolak-balik, balik pada sisi pendek, pada skala 100%. Tiap lembar keluaran berorientasi lanskap dengan dua halaman berdampingan; lipat seluruh tumpukan jadi dua.' },
       { q: 'Apakah PDF saya diunggah?', a: 'Tidak. Imposisi dilakukan di browser Anda dengan pustaka PDF di perangkat, jadi berkas tidak pernah meninggalkan perangkat.' },
       { q: 'Apakah menangani jumlah halaman apa pun?', a: 'Ya. Jika dokumen bukan kelipatan empat, halaman kosong ditambahkan agar lipatan pas.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tool bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat tool bekerja tanpa koneksi internet.' },
     ],
   },
   'excel-to-pdf': {
@@ -5382,7 +5382,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Seberapa akurat ekstraksi tabelnya?', a: 'Ini best-effort. Tabel bergrid jelas keluar dengan baik; tata letak rumit, sel gabungan, atau halaman multi-kolom mungkin perlu dirapikan di spreadsheet Anda.' },
       { q: 'Mengapa tidak ada data?', a: 'PDF mungkin gambar hasil pindai tanpa teks yang bisa diseleksi. Jalankan melalui tool Image OCR dulu, lalu ekstrak.' },
       { q: 'Apakah menghasilkan berkas .xlsx asli?', a: 'Menghasilkan CSV, yang dibuka langsung oleh Excel dan Google Sheets. CSV menjaga data tetap portabel dan menghindari kejutan format.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tool bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat tool bekerja tanpa koneksi internet.' },
     ],
   },
   'pdf-scrub-metadata': {
@@ -5400,7 +5400,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah PDF saya diunggah?', a: 'Tidak. Pembacaan dan pembersihan berjalan sepenuhnya di browser Anda dengan mesin PDF di perangkat, jadi berkas tidak pernah meninggalkan perangkat.' },
       { q: 'Mengapa menghapus metadata itu penting?', a: 'Metadata bisa membocorkan nama asli Anda, pengguna atau path berkas komputer Anda, software yang Anda pakai, serta kapan dokumen dibuat atau diedit — detail yang mungkin tak ingin Anda bagikan.' },
       { q: 'Apakah mengubah tampilan PDF?', a: 'Tidak. Hanya metadata yang dihapus; halaman, teks, dan gambar tetap sama persis.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat pembersih bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat pembersih bekerja tanpa koneksi internet.' },
     ],
   },
   'sort-lines': {
@@ -5501,7 +5501,7 @@ const id: Record<string, ToolSeoContent> = {
     faqs: [
       { q: 'Apakah e-book saya diunggah ke suatu tempat?', a: 'Tidak. Berkas .epub dibuka dan ditampilkan sepenuhnya di browser Anda dengan JavaScript. Berkas tidak pernah meninggalkan perangkat, jadi koleksi Anda tetap privat.' },
       { q: 'Apakah aman membuka EPUB apa pun?', a: 'Ya. Skrip apa pun yang tertanam di dalam buku dinonaktifkan dan kontennya ditampilkan dalam bingkai terisolasi (sandbox), sehingga membuka berkas hanya menampilkannya.' },
-      { q: 'Apakah bekerja secara luring (offline)?', a: 'Setelah halaman dimuat, ini bekerja tanpa koneksi, dan memasang GoodWebTools sebagai aplikasi memungkinkan Anda membaca di mana saja.' },
+      { q: 'Apakah bekerja secara luring (offline)?', a: 'Setelah halaman dimuat, ini bekerja tanpa koneksi, dan memasang thetools.site sebagai aplikasi memungkinkan Anda membaca di mana saja.' },
       { q: 'Bisakah membuka .mobi atau buku Kindle?', a: 'Pembaca ini mendukung format EPUB terbuka (.epub). Konversi berkas .mobi atau Kindle ke EPUB terlebih dahulu, lalu buka di sini.' },
     ],
   },
@@ -5637,7 +5637,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah data JSON saya diunggah ke server?', a: 'Tidak. Semua proses format, validasi, dan perkecil terjadi secara lokal di browser Anda dengan JavaScript. JSON Anda tidak pernah meninggalkan perangkat, sehingga aman untuk data rahasia atau milik pribadi.' },
       { q: 'Mengapa JSON saya ditampilkan tidak valid?', a: 'Artinya teks tidak mengikuti aturan sintaksis JSON — umumnya koma yang hilang, kurung kurawal atau siku yang tidak ditutup, tanda kutip tunggal alih-alih ganda, atau koma di akhir. Lokasi masalahnya ditunjukkan agar dapat Anda perbaiki.' },
       { q: 'Apa perbedaan antara memformat dan memperkecil?', a: 'Memformat menambahkan indentasi dan baris baru agar JSON mudah dibaca. Memperkecil menghapus semua spasi yang tidak perlu agar berkas sekecil mungkin.' },
-      { q: 'Apakah tool format JSON bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat sekali, tool tetap berfungsi tanpa koneksi internet.' },
+      { q: 'Apakah tool format JSON bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman dimuat sekali, tool tetap berfungsi tanpa koneksi internet.' },
     ],
   },
   'base64': {
@@ -5654,7 +5654,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah teks saya diunggah ke server saat encode atau decode?', a: 'Tidak. Encoding dan decoding keduanya berjalan secara lokal di browser Anda dengan JavaScript. Input Anda tidak pernah meninggalkan perangkat, jadi aman untuk string, token, atau kredensial yang bersifat pribadi.' },
       { q: 'Mengapa saya mendapat error \'Invalid Base64 input\'?', a: 'Pesan itu muncul ketika teks yang Anda decode bukan Base64 yang valid — biasanya karena ada karakter asing, terpotong, atau sebenarnya berupa teks biasa. Beralih ke Encode jika Anda bermaksud mengubah teks menjadi Base64.' },
       { q: 'Apakah bisa menangani emoji dan karakter non-Inggris?', a: 'Ya. Tool ini meng-encode teks Unicode penuh, jadi emoji, aksen, dan aksara non-Latin dapat dikonversi bolak-balik dengan benar melalui encode dan decode.' },
-      { q: 'Apakah tool ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat, encoding dan decoding tetap berjalan bahkan tanpa koneksi internet.' },
+      { q: 'Apakah tool ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman dimuat, encoding dan decoding tetap berjalan bahkan tanpa koneksi internet.' },
     ],
   },
   'url-encode': {
@@ -5671,7 +5671,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah teks saya diunggah ke server saat di-encode atau decode?', a: 'Tidak. Fungsi bawaan browser Anda encodeURIComponent dan decodeURIComponent yang digunakan, jadi semua proses terjadi secara lokal. Apa pun yang Anda tempel tidak pernah meninggalkan perangkat Anda.' },
       { q: 'Mengapa muncul galat \'invalid input\' saat men-decode?', a: 'Decode gagal ketika string mengandung percent-escape yang tidak valid — misalnya karakter % yang tidak diikuti dua digit heksadesimal yang benar. Pastikan setiap urutan %XX lengkap lalu coba lagi.' },
       { q: 'Apa perbedaan antara encode dan decode URL?', a: 'Encode mengganti karakter seperti spasi, &, ? dan / dengan percent-escape seperti %20 agar dapat berpindah dengan aman di dalam URL. Decode membalikkannya, mengembalikan escape menjadi karakter asli yang mudah dibaca.' },
-      { q: 'Apakah encoder URL ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi begitu halaman sudah dimuat sekali, ia tetap bekerja tanpa koneksi internet.' },
+      { q: 'Apakah encoder URL ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi begitu halaman sudah dimuat sekali, ia tetap bekerja tanpa koneksi internet.' },
     ],
   },
   'jwt-decode': {
@@ -5705,7 +5705,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah UUID dihasilkan di server?', a: 'Tidak. Setiap UUID dibuat secara lokal dengan crypto.randomUUID() milik browser Anda. Tidak ada yang dikirim ke mana pun, jadi nilainya tidak pernah meninggalkan perangkat Anda.' },
       { q: 'Jenis UUID apa yang dibuat oleh tool ini?', a: 'Tool ini menghasilkan UUID versi 4 (acak) — format standar 36 karakter dengan bit acak, cocok untuk kunci database, ID permintaan, dan data uji.' },
       { q: 'Berapa banyak UUID yang bisa saya hasilkan sekaligus?', a: 'Antara 1 hingga 500 per klik. Masukkan jumlah yang Anda butuhkan dan tekan Generate; Anda dapat menyalinnya satu per satu atau semuanya sekaligus.' },
-      { q: 'Apakah generator UUID ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat, ID tetap dapat dihasilkan tanpa koneksi internet.' },
+      { q: 'Apakah generator UUID ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman dimuat, ID tetap dapat dihasilkan tanpa koneksi internet.' },
     ],
   },
   'password-gen': {
@@ -5722,7 +5722,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah password yang dihasilkan dikirim ke suatu tempat?', a: 'Tidak. Password dibuat secara lokal di browser Anda dengan JavaScript dan tidak pernah diunggah atau dicatat. Tidak ada yang meninggalkan perangkat Anda, jadi aman digunakan untuk akun sungguhan.' },
       { q: 'Bagaimana cara membuat password yang lebih kuat?', a: 'Tambahkan panjang password dan aktifkan lebih banyak jenis karakter — huruf kecil, huruf besar, angka, dan simbol. Indikator kekuatan diperbarui secara langsung saat Anda mengubah pengaturan, sehingga efeknya terlihat.' },
       { q: 'Apa fungsi \'avoid ambiguous characters\'?', a: 'Opsi ini mengecualikan karakter yang mudah tertukar seperti huruf O dan angka nol, atau huruf l kecil dan angka 1, sehingga password lebih mudah dibaca dan diketik dengan benar.' },
-      { q: 'Apakah generator password bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat, password tetap dapat dibuat tanpa koneksi internet.' },
+      { q: 'Apakah generator password bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman dimuat, password tetap dapat dibuat tanpa koneksi internet.' },
     ],
   },
   'text-diff': {
@@ -5792,7 +5792,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah JSON atau YAML saya diunggah ke server?', a: 'Tidak. Konversi berjalan secara lokal di browser Anda dengan JavaScript, jadi konfigurasi dan data Anda tetap berada di perangkat Anda. Ini menjadikannya aman untuk secret, kredensial, atau berkas konfigurasi internal.' },
       { q: 'Bisakah mengonversi dua arah?', a: 'Ya. Gunakan tombol JSON → YAML untuk mengubah JSON menjadi YAML, dan tombol YAML → JSON untuk mem-parsing YAML kembali menjadi JSON yang valid. Memuat berkas .yaml akan otomatis mengonversinya ke JSON.' },
       { q: 'Mengapa YAML atau JSON saya menampilkan kesalahan?', a: 'Artinya input tidak dapat di-parsing — umumnya karena indentasi yang salah atau tab pada YAML, atau koma, tanda kutip, atau kurung yang hilang pada JSON. Masalahnya dilaporkan agar Anda dapat memperbaikinya.' },
-      { q: 'Apakah konverter bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat, konversi tetap berjalan tanpa koneksi internet.' },
+      { q: 'Apakah konverter bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman dimuat, konversi tetap berjalan tanpa koneksi internet.' },
     ],
   },
   'json-xml': {
@@ -5809,7 +5809,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah data saya diunggah saat mengonversi JSON dan XML?', a: 'Tidak. Konversi berjalan sepenuhnya di browser Anda dengan JavaScript. Tidak ada yang dikirim ke server, jadi aman untuk data rahasia atau internal.' },
       { q: 'Bisakah saya mengonversi XML kembali menjadi JSON?', a: 'Ya. Tool ini bekerja dua arah — klik XML → JSON untuk mengubah XML menjadi JSON terstruktur, atau JSON → XML untuk arah sebaliknya.' },
       { q: 'Mengapa input saya menampilkan kesalahan konversi?', a: 'Biasanya ini berarti input tidak valid untuk format sumbernya — misalnya sintaksis JSON yang salah atau tag XML yang tidak tertutup. Perbaiki masalah yang ditandai dan hasil akan diperbarui otomatis.' },
-      { q: 'Apakah konverter ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman termuat ia terus mengonversi tanpa koneksi internet.' },
+      { q: 'Apakah konverter ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman termuat ia terus mengonversi tanpa koneksi internet.' },
     ],
   },
   'json-toml': {
@@ -5826,7 +5826,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah data konfigurasi saya dikirim ke server?', a: 'Tidak. Konversi antara JSON dan TOML berjalan sepenuhnya di browser Anda. Data Anda tetap berada di perangkat, sehingga aman untuk file konfigurasi yang bersifat pribadi atau kepemilikan.' },
       { q: 'Mengapa konversi saya gagal?', a: 'Biasanya berarti input tidak valid untuk arah yang Anda pilih — misalnya sintaksis JSON yang salah, atau TOML yang tidak dapat diurai. Tool ini menampilkan pesan error dari parser agar Anda dapat menemukan masalahnya.' },
       { q: 'Bisakah saya memuat file alih-alih menempel?', a: 'Ya. Gunakan tombol \'Load JSON / TOML file\' untuk membuka file .json atau .toml. Tool ini mendeteksi tipenya dan mengonversinya ke format lain secara otomatis.' },
-      { q: 'Apakah konverter ini bekerja offline?', a: 'Ya. Sebagai PWA, GoodWebTools tetap bekerja setelah dimuat, jadi Anda dapat mengonversi JSON dan TOML tanpa koneksi internet.' },
+      { q: 'Apakah konverter ini bekerja offline?', a: 'Ya. Sebagai PWA, thetools.site tetap bekerja setelah dimuat, jadi Anda dapat mengonversi JSON dan TOML tanpa koneksi internet.' },
     ],
   },
   'markdown': {
@@ -5843,7 +5843,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah Markdown saya diunggah ke suatu tempat?', a: 'Tidak. Markdown diurai dan di-render sepenuhnya di browser Anda dengan JavaScript, dan HTML-nya dibersihkan secara lokal sebelum ditampilkan. Teks Anda tidak pernah meninggalkan perangkat Anda.' },
       { q: 'Fitur Markdown apa saja yang didukung?', a: 'Parser marked yang digunakan, jadi Markdown umum berfungsi — heading, tebal dan miring, daftar berpoin dan bernomor, tautan, blockquote, serta kode inline atau fenced.' },
       { q: 'Apakah HTML yang di-render aman?', a: 'Ya. Keluaran diproses melalui DOMPurify di browser Anda, yang menghapus skrip dan markup tidak aman sehingga preview tidak dapat menjalankan kode berbahaya.' },
-      { q: 'Apakah preview Markdown ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi begitu halaman sudah dimuat sekali, ia tetap bekerja tanpa koneksi internet.' },
+      { q: 'Apakah preview Markdown ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi begitu halaman sudah dimuat sekali, ia tetap bekerja tanpa koneksi internet.' },
     ],
   },
   'qr-gen': {
@@ -5877,7 +5877,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah gambar QR saya diunggah ke server?', a: 'Tidak. Gambar dibaca dan di-decode secara lokal di browser Anda dengan JavaScript, jadi tidak pernah meninggalkan perangkat Anda — aman untuk tangkapan layar yang berisi data pribadi.' },
       { q: 'Muncul pesan tidak ada QR code yang ditemukan — mengapa?', a: 'Pola QR yang dapat dibaca tidak dapat ditemukan dalam gambar. Coba gunakan gambar yang lebih tajam dan tidak terpotong, di mana seluruh kode terlihat dan cukup fokus.' },
       { q: 'Apa saja yang bisa saya decode dengan ini?', a: 'QR code standar apa pun yang disimpan sebagai gambar — foto, tangkapan layar, atau PNG/JPG hasil ekspor. Hasilnya bisa berupa URL, teks biasa, atau data apa pun yang tersimpan dalam kode.' },
-      { q: 'Apakah pembaca QR ini bekerja offline?', a: 'Ya. Sebagai PWA, GoodWebTools tetap dapat men-decode gambar QR bahkan tanpa internet setelah halaman dimuat.' },
+      { q: 'Apakah pembaca QR ini bekerja offline?', a: 'Ya. Sebagai PWA, thetools.site tetap dapat men-decode gambar QR bahkan tanpa internet setelah halaman dimuat.' },
     ],
   },
   'timestamp': {
@@ -5894,7 +5894,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah data timestamp saya diunggah ke server?', a: 'Tidak. Semua proses parsing dan konversi terjadi secara lokal di browser Anda. Apa pun yang Anda masukkan tidak dikirim ke server, jadi aman untuk timestamp privat atau internal.' },
       { q: 'Apakah detik, milidetik, atau nanodetik terdeteksi otomatis?', a: 'Ya. Saat Anda memasukkan nilai berupa angka semua, sistem mendeteksi apakah nilai tersebut Unix detik, milidetik, mikrodetik, atau nanodetik dan memberi tahu bagaimana nilai itu diinterpretasikan.' },
       { q: 'Bisakah saya mengonversi tanggal ke zona waktu yang berbeda?', a: 'Ya. Setelah konversi, pilih zona dari dropdown \'Convert to time zone\' dan waktu yang telah diformat tersebut ditambahkan ke hasil, di samping UTC dan waktu lokal.' },
-      { q: 'Apakah konverter ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat, konversi timestamp tetap berjalan tanpa koneksi internet.' },
+      { q: 'Apakah konverter ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat, konversi timestamp tetap berjalan tanpa koneksi internet.' },
     ],
   },
   'base-convert': {
@@ -5911,7 +5911,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah input saya dikirim ke mana pun?', a: 'Tidak. Konversi ini murni JavaScript yang berjalan secara lokal di browser Anda, sehingga angka yang Anda masukkan tidak pernah meninggalkan perangkat Anda.' },
       { q: 'Basis mana saja yang dapat saya konversi?', a: 'Anda dapat memasukkan nilai dalam biner (basis 2), oktal (basis 8), desimal (basis 10), atau heksadesimal (basis 16), dan setiap konversi ditampilkan untuk keempat basis sekaligus.' },
       { q: 'Mengapa muncul pesan bahwa angka saya tidak valid?', a: 'Artinya nilai tersebut mengandung karakter yang tidak termasuk dalam basis yang Anda pilih — misalnya huruf selain A–F pada hex, atau angka di atas 1 pada biner. Perbaiki nilainya atau ganti basis input agar sesuai.' },
-      { q: 'Apakah konverter ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat, ia tetap dapat mengonversi bahkan tanpa koneksi internet.' },
+      { q: 'Apakah konverter ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman dimuat, ia tetap dapat mengonversi bahkan tanpa koneksi internet.' },
     ],
   },
   'color-convert': {
@@ -5945,7 +5945,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah menghasilkan braille Grade 2 terkontraksi?', a: 'Tidak. Grade 2 memakai ratusan kontraksi dan tidak dihasilkan di sini; tool ini Grade 1 (huruf per huruf).' },
       { q: 'Bisakah membuat berkas BRF untuk embosser?', a: 'Belum — keluarannya adalah teks braille Unicode untuk tampilan layar dan penyalinan, bukan berkas BRF siap embosser.' },
       { q: 'Apakah teks saya diunggah?', a: 'Tidak. Konversi berjalan sepenuhnya di browser Anda; teks Anda tidak pernah meninggalkan perangkat.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat konverter bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat konverter bekerja tanpa koneksi internet.' },
     ],
   },
   'barcode-scanner': {
@@ -5980,7 +5980,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah data saya diunggah?', a: 'Tidak. Barcode dirender sepenuhnya di browser Anda, jadi nilai Anda tidak pernah meninggalkan perangkat.' },
       { q: 'Bisakah mengunduh barcode vektor (SVG)?', a: 'Bisa. Unduh sebagai SVG untuk cetak atau pengeditan lanjutan, atau PNG untuk pemakaian cepat.' },
       { q: 'Mengapa EAN-13 butuh panjang tertentu?', a: 'Simbologi ritel mengodekan jumlah digit tetap (12–13 untuk EAN-13) plus check digit yang ditambahkan otomatis, jadi nilainya harus sesuai panjang itu.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat pembuat bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat pembuat bekerja tanpa koneksi internet.' },
     ],
   },
   'contrast-checker': {
@@ -5998,7 +5998,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana rasio dihitung?', a: 'Menggunakan rumus luminansi relatif WCAG pada kedua warna, lalu (lebih terang + 0,05) / (lebih gelap + 0,05), menghasilkan nilai dari 1:1 hingga 21:1.' },
       { q: 'Apakah ada yang diunggah?', a: 'Tidak. Pemeriksaan berjalan sepenuhnya di browser Anda; warna Anda tidak pernah meninggalkan perangkat.' },
       { q: 'Apa beda AA dan AAA?', a: 'AA adalah baseline umum secara hukum dan praktik; AAA adalah level paling ketat untuk aksesibilitas lebih tinggi. Targetkan minimal AA, dan AAA bila memungkinkan.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat pemeriksa bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat pemeriksa bekerja tanpa koneksi internet.' },
     ],
   },
   'url-cleaner': {
@@ -6015,7 +6015,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah daftar tautan saya diunggah?', a: 'Tidak. Pembersihan berjalan sepenuhnya di browser Anda; URL dan berkas yang diunggah tidak pernah meninggalkan perangkat.' },
       { q: 'Bisakah membersihkan satu spreadsheet penuh tautan?', a: 'Bisa. Ekspor sheet Anda ke CSV (atau TXT) dan unggah — setiap sel yang tampak seperti URL diambil dan dibersihkan sekaligus.' },
       { q: 'Apakah akan merusak tautan saya?', a: 'Tidak. Hanya parameter pelacak yang diketahui yang dihapus; path, parameter query lainnya, dan #fragment dipertahankan, jadi tautan tetap berfungsi.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat penghapus bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat penghapus bekerja tanpa koneksi internet.' },
     ],
   },
   'pdf-merge': {
@@ -6032,7 +6032,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah PDF saya diunggah ke server untuk digabungkan?', a: 'Tidak. Penggabungan berjalan sepenuhnya di browser Anda, sehingga dokumen Anda tetap berada di perangkat. Tidak ada yang diunggah, sehingga kontrak dan catatan rahasia tetap privat.' },
       { q: 'Bisakah saya mengatur urutan halaman yang digabungkan?', a: 'Ya. Setiap berkas yang ditambahkan muncul dalam daftar bernomor, dan Anda dapat memindahkan berkas ke atas atau ke bawah sebelum menggabungkan sehingga dokumen akhir tersusun persis seperti yang Anda inginkan.' },
       { q: 'Berapa banyak PDF yang bisa saya gabungkan sekaligus?', a: 'Anda memerlukan minimal dua berkas, dan dapat menambahkan sebanyak yang Anda mau. Semuanya diproses secara lokal, jadi kumpulan yang sangat besar bergantung pada memori perangkat Anda.' },
-      { q: 'Apakah tool gabung ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman termuat Anda dapat menggabungkan PDF tanpa koneksi internet.' },
+      { q: 'Apakah tool gabung ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman termuat Anda dapat menggabungkan PDF tanpa koneksi internet.' },
     ],
   },
   'pdf-split': {
@@ -6049,7 +6049,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah PDF saya diunggah ke mana pun?', a: 'Tidak. PDF dibaca dan dipisah sepenuhnya di browser Anda, jadi dokumen tidak pernah meninggalkan perangkat Anda. Ini menjadikannya aman untuk kontrak, laporan keuangan, dan berkas sensitif lainnya.' },
       { q: 'Bagaimana cara memilih halaman yang akan diekstrak?', a: 'Masukkan halaman individual dan rentang yang dipisahkan koma, misalnya 1, 3, 7 atau 2-5, 8. Halaman mana yang akan masuk ke PDF baru ditampilkan dengan jelas sebelum Anda mengekstrak.' },
       { q: 'Bisakah saya mengekstrak satu halaman saja?', a: 'Ya. Cukup ketik nomor halaman itu dan klik Extract pages untuk mendapatkan PDF satu halaman.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah pemuatan pertama, pemisah tetap bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah pemuatan pertama, pemisah tetap bekerja tanpa koneksi internet.' },
     ],
   },
   'pdf-rotate': {
@@ -6066,7 +6066,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah PDF saya diunggah untuk diputar?', a: 'Tidak. Rotasi terjadi secara lokal di browser Anda, jadi dokumen Anda tidak pernah meninggalkan perangkat — aman untuk berkas privat atau sensitif.' },
       { q: 'Apakah ini memutar semua halaman atau hanya satu?', a: 'Ia memutar setiap halaman dalam dokumen sesuai sudut yang Anda pilih. Ini ideal untuk hasil pindai atau ekspor yang keluar dengan orientasi miring atau terbalik.' },
       { q: 'Rotasi mana yang harus saya pilih?', a: 'Pilih 90° untuk memutar halaman seperempat searah jarum jam, 270° untuk seperempat berlawanan arah jarum jam, atau 180° untuk membalik halaman yang terbalik menjadi tegak.' },
-      { q: 'Apakah tool ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah termuat ia terus memutar PDF tanpa koneksi internet.' },
+      { q: 'Apakah tool ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah termuat ia terus memutar PDF tanpa koneksi internet.' },
     ],
   },
   'pdf-to-image': {
@@ -6083,7 +6083,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah PDF saya diunggah ke suatu tempat?', a: 'Tidak. PDF dibuka dan dirender sepenuhnya di browser Anda dengan mesin render on-device. Tidak ada yang diunggah, jadi bahkan dokumen rahasia pun tetap bersifat pribadi.' },
       { q: 'Format gambar dan kualitas apa yang bisa saya ekspor?', a: 'Anda dapat mengekspor setiap halaman sebagai PNG atau JPG, dan memilih skala 1×, 2×, atau 3× — skala yang lebih tinggi menghasilkan gambar yang lebih besar dan lebih tajam. Setiap thumbnail menampilkan dimensi piksel yang tepat.' },
       { q: 'Bisakah saya mengonversi seluruh PDF multi-halaman sekaligus?', a: 'Ya. Klik \'Download all (ZIP)\' dan tool ini merender setiap halaman pada skala dan format yang Anda pilih, lalu mengemasnya ke dalam satu file ZIP.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah pemuatan pertama, mesin render di-cache dan konversi PDF ke gambar tetap berjalan tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah pemuatan pertama, mesin render di-cache dan konversi PDF ke gambar tetap berjalan tanpa koneksi internet.' },
     ],
   },
   'images-to-pdf': {
@@ -6100,7 +6100,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah gambar saya diunggah ke server?', a: 'Tidak. PDF dibangun sepenuhnya di browser Anda dengan JavaScript, jadi gambar Anda tetap di perangkat Anda dan tidak pernah diunggah.' },
       { q: 'Format gambar apa yang bisa saya gabungkan?', a: 'Gambar PNG dan JPG (JPEG). Setiap gambar yang dipilih menjadi satu halaman PDF, sesuai urutan yang tampil dalam daftar.' },
       { q: 'Bisakah saya mengubah urutan halaman?', a: 'Ya. Gunakan panah atas dan bawah di samping setiap gambar untuk menyusun ulang, atau tombol X untuk menghapus salah satunya, sebelum Anda membuat PDF.' },
-      { q: 'Apakah tool gambar-ke-PDF ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi begitu halaman sudah dimuat sekali, ia tetap bekerja tanpa koneksi internet.' },
+      { q: 'Apakah tool gambar-ke-PDF ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi begitu halaman sudah dimuat sekali, ia tetap bekerja tanpa koneksi internet.' },
     ],
   },
   'pdf-delete': {
@@ -6117,7 +6117,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah PDF saya diunggah ke server?', a: 'Tidak. PDF dibuka dan ditulis ulang sepenuhnya di browser Anda dengan JavaScript. Berkas tidak pernah meninggalkan perangkat Anda, sehingga aman untuk kontrak, laporan rekening, dan dokumen pribadi lainnya.' },
       { q: 'Bagaimana cara menentukan halaman yang ingin dihapus?', a: 'Ketik nomor halaman yang dipisahkan koma dan gunakan tanda hubung untuk rentang — misalnya 1, 3, 5-7 menghapus halaman 1, 3, 5, 6, dan 7. Penomoran halaman dimulai dari 1.' },
       { q: 'Apakah ini mengubah bagian lain dari PDF saya?', a: 'Tidak. Hanya halaman yang Anda cantumkan yang dibuang; halaman yang tersisa mempertahankan urutan dan isi aslinya pada berkas yang diunduh.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat, ia tetap bekerja tanpa koneksi internet. Proses pertama memuat mesin PDF, lalu ia tetap siap digunakan.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman dimuat, ia tetap bekerja tanpa koneksi internet. Proses pertama memuat mesin PDF, lalu ia tetap siap digunakan.' },
     ],
   },
   'pdf-watermark': {
@@ -6134,7 +6134,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah PDF saya diunggah ke server?', a: 'Tidak. Watermark diterapkan secara lokal di browser Anda, jadi dokumen tidak pernah meninggalkan perangkat Anda — aman untuk kontrak rahasia dan draf.' },
       { q: 'Apakah watermark muncul di setiap halaman?', a: 'Ya. Teks yang Anda pilih dicap ke setiap halaman PDF menggunakan tata letak, ukuran, opacity, dan warna yang Anda tentukan.' },
       { q: 'Bisakah saya mengatur tampilan watermark?', a: 'Ya. Pilih tata letak Diagonal, Tiled, atau Horizontal, pilih ukuran Small, Medium, atau Large, atur opacity dari 5% hingga 60%, dan pilih warna apa pun.' },
-      { q: 'Apakah tool watermark ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat, PDF tetap dapat diberi watermark tanpa koneksi internet.' },
+      { q: 'Apakah tool watermark ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat, PDF tetap dapat diberi watermark tanpa koneksi internet.' },
     ],
   },
   'pdf-compress': {
@@ -6151,7 +6151,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah PDF saya diunggah ke server untuk dikompres?', a: 'Tidak. Kompresi berjalan sepenuhnya di browser Anda, jadi file tidak pernah meninggalkan perangkat Anda. Ini membuatnya aman untuk kontrak, laporan rekening, dan PDF rahasia lainnya.' },
       { q: 'Mengapa ukuran PDF saya nyaris tidak menyusut?', a: 'PDF yang sebagian besar berupa teks atau grafik vektor sudah terkompres dengan baik, jadi hanya sedikit yang bisa dihilangkan. Tool ini paling hemat pada PDF yang banyak berisi gambar seperti hasil scan dan dokumen penuh foto.' },
       { q: 'Apakah kompresi akan menurunkan kualitas?', a: 'Prosesnya mengompres ulang stream, gambar, dan font serta menghapus objek yang tidak terpakai untuk memangkas ukuran. Konten teks dan vektor tetap tajam; halaman yang didominasi gambar mungkin di-encode ulang untuk menghemat ruang.' },
-      { q: 'Apakah tool compress PDF bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat, PDF tetap dapat dikompres tanpa koneksi internet.' },
+      { q: 'Apakah tool compress PDF bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman dimuat, PDF tetap dapat dikompres tanpa koneksi internet.' },
     ],
   },
   'pdf-protect': {
@@ -6220,7 +6220,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah gambar saya diunggah ke server?', a: 'Tidak. Setiap konversi terjadi secara lokal di browser Anda menggunakan canvas dan encoder bawaan, jadi gambar Anda tetap berada di perangkat Anda.' },
       { q: 'Ke format apa saja saya bisa mengonversi?', a: 'PNG, JPEG, WebP, GIF, favicon ICO multi-ukuran (16, 32, dan 48px), dan SVG yang menyematkan gambar. AVIF juga ditawarkan bila browser Anda dapat mengodenya.' },
       { q: 'Apa fungsi penggeser kualitas?', a: 'Untuk format lossy seperti JPEG, WebP, dan AVIF, penggeser mengatur kompresi dari 10% hingga 100% — lebih rendah menghasilkan berkas lebih kecil, lebih tinggi mempertahankan lebih banyak detail. PNG bersifat lossless dan mengabaikannya.' },
-      { q: 'Apakah konverter bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat, konversi gambar tetap berjalan tanpa koneksi internet.' },
+      { q: 'Apakah konverter bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat, konversi gambar tetap berjalan tanpa koneksi internet.' },
     ],
   },
   'pas-foto': {
@@ -6276,7 +6276,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah gambar saya diunggah untuk melihat metadatanya?', a: 'Tidak. Gambar dibaca dan diperiksa sepenuhnya di browser Anda, jadi tidak pernah meninggalkan perangkat — aman untuk foto dan tangkapan layar privat.' },
       { q: 'Metadata apa saja yang ditampilkan?', a: 'Untuk gambar apa pun, ditampilkan nama berkas, tipe, ukuran, dan dimensi piksel. Berkas JPEG juga menampilkan orientasi EXIF dan apakah lokasi GPS tertanam, dan berkas .ico mencantumkan ukuran ikon yang dikandungnya.' },
       { q: 'Bisakah ia membuka berkas ikon .ico?', a: 'Ya. Ia membaca berkas .ico dan mencantumkan setiap ukuran yang dikemas di dalamnya, bersama detail gambar yang biasa.' },
-      { q: 'Apakah penampil ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah termuat ia terus bekerja tanpa koneksi internet.' },
+      { q: 'Apakah penampil ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah termuat ia terus bekerja tanpa koneksi internet.' },
     ],
   },
   'svg-viewer': {
@@ -6293,7 +6293,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah SVG saya diunggah ke server?', a: 'Tidak. SVG disterilkan dan dirender sepenuhnya di browser Anda, dan ekspor juga berjalan di perangkat Anda. File Anda beserta isinya tidak pernah meninggalkan komputer.' },
       { q: 'Ke format apa saja saya bisa mengonversi SVG?', a: 'Anda dapat mengekspor ke PNG (lossless), atau JPEG dan WebP (dengan slider kualitas yang dapat disesuaikan). Anda juga dapat menskalakan keluaran dari 1× hingga 8× untuk gambar raster beresolusi lebih tinggi.' },
       { q: 'Bisakah saya menempel kode SVG alih-alih file?', a: 'Ya. Tempel markup SVG Anda langsung ke area teks dan akan langsung dirender — praktis ketika Anda memiliki kodenya tetapi bukan file yang tersimpan.' },
-      { q: 'Apakah SVG viewer bekerja offline?', a: 'Ya. Sebagai PWA, GoodWebTools tetap dapat menampilkan dan mengonversi SVG setelah halaman dimuat, bahkan tanpa koneksi.' },
+      { q: 'Apakah SVG viewer bekerja offline?', a: 'Ya. Sebagai PWA, thetools.site tetap dapat menampilkan dan mengonversi SVG setelah halaman dimuat, bahkan tanpa koneksi.' },
     ],
   },
   'monochrome': {
@@ -6310,7 +6310,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah gambar saya diunggah ke server?', a: 'Tidak. Semua konversi dilakukan di browser Anda pada canvas, jadi gambar tidak pernah meninggalkan perangkat Anda — aman untuk foto privat atau sensitif.' },
       { q: 'Apa perbedaan antara ketiga mode tersebut?', a: 'Grayscale menghilangkan saturasi menggunakan luminans, Black & White menerapkan threshold tegas menjadi hitam atau putih murni, dan Dithered B/W menggunakan dithering Floyd–Steinberg untuk meniru gradasi yang lebih halus hanya dari dua warna.' },
       { q: 'Apa fungsi slider threshold?', a: 'Dalam mode Black & White, ia menetapkan titik potong (0–255): piksel yang lebih terang dari threshold menjadi putih dan yang lebih gelap menjadi hitam, jadi Anda dapat menyetel seberapa terang atau gelap hasilnya.' },
-      { q: 'Apakah tool monokrom ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi begitu halaman sudah dimuat sekali, ia tetap bekerja tanpa koneksi internet.' },
+      { q: 'Apakah tool monokrom ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi begitu halaman sudah dimuat sekali, ia tetap bekerja tanpa koneksi internet.' },
     ],
   },
   'image-compress': {
@@ -6414,7 +6414,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana hasil terbaiknya?', a: 'Letakkan tiap pegangan sudut tepat di sudut dokumen, dan pastikan seluruh halaman ada di foto dengan kontras terhadap latar.' },
       { q: 'Apakah mendeteksi tepi dokumen otomatis?', a: 'Anda menempatkan empat sudut sendiri, yang andal di berbagai pencahayaan dan latar; tool lalu melakukan perhitungan perspektif dan pemotongan.' },
       { q: 'Bisa dipakai untuk apa?', a: 'Meratakan struk, formulir, halaman buku, atau papan tulis — langkah awal yang bagus sebelum OCR atau membuat pas foto.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat tool bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat tool bekerja tanpa koneksi internet.' },
     ],
   },
   'color-blindness-sim': {
@@ -6432,7 +6432,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah gambar saya diunggah?', a: 'Tidak. Simulasi berjalan di canvas dalam browser Anda, jadi gambar tidak pernah meninggalkan perangkat.' },
       { q: 'Seberapa akurat?', a: 'Menggunakan matriks aproksimasi dikromasi yang umum dipakai. Ini panduan kuat untuk tinjauan desain, bukan diagnosis medis.' },
       { q: 'Mengapa ini penting untuk aksesibilitas?', a: 'Sekitar 1 dari 12 pria memiliki defisiensi penglihatan warna. Simulasi membantu memastikan grafik, peta, dan warna status dapat dibedakan tanpa hanya mengandalkan warna.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat simulator bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat simulator bekerja tanpa koneksi internet.' },
     ],
   },
   'photo-collage': {
@@ -6467,7 +6467,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Gaya teks apa yang dipakai?', a: 'Tampilan meme klasik — teks kapital tebal berwarna putih dengan garis luar hitam, dibungkus agar pas dengan lebar gambar.' },
       { q: 'Bisakah memakai foto saya sendiri?', a: 'Bisa. JPG, PNG, atau WebP apa pun bisa — letakkan atau tempel dari clipboard.' },
       { q: 'Dalam format apa meme disimpan?', a: 'Diunduh sebagai PNG, agar teksnya tetap tajam.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat pembuat meme bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat pembuat meme bekerja tanpa koneksi internet.' },
     ],
   },
   'image-stamp': {
@@ -6501,7 +6501,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah gambar atau konten QR saya diunggah ke mana pun?', a: 'Tidak. Baik kode QR maupun gambar gabungan dihasilkan secara lokal di browser Anda, jadi foto Anda serta tautan atau teks yang Anda kodekan tetap berada di perangkat Anda.' },
       { q: 'Di mana saya dapat menempatkan kode QR?', a: 'Di salah satu dari empat sudut — kiri atas, kanan atas, kiri bawah, atau kanan bawah — dan Anda dapat mengatur ukurannya sebagai persentase dari gambar.' },
       { q: 'Untuk apa latar kartu putih?', a: 'Latar ini menempatkan QR pada panel putih solid sehingga pemindai dapat membacanya dengan andal bahkan di atas bagian gambar yang ramai atau gelap. Anda dapat menonaktifkannya jika mau.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah pemuatan pertama, Anda dapat menambahkan kode QR ke gambar tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah pemuatan pertama, Anda dapat menambahkan kode QR ke gambar tanpa koneksi internet.' },
     ],
   },
   'image-merge': {
@@ -6519,7 +6519,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah gambar saya diunggah untuk digabungkan?', a: 'Tidak. Gambar digabungkan pada kanvas di browser Anda, jadi tidak pernah meninggalkan perangkat — aman untuk gambar privat atau yang belum dipublikasikan.' },
       { q: 'Bisakah saya menyusun gambar dalam kisi?', a: 'Ya. Pilih arah Grid dan tentukan berapa banyak kolom yang Anda inginkan; gambar Anda akan disusun dalam kisi tersebut dan barisnya ditampilkan.' },
       { q: 'Format apa untuk gambar gabungan?', a: 'Hasilnya disimpan sebagai PNG. Anda dapat mempertahankan warna latar belakang solid atau mencentang Transparent untuk mempertahankan transparansi.' },
-      { q: 'Apakah tool ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah termuat ia terus menggabungkan gambar tanpa koneksi internet.' },
+      { q: 'Apakah tool ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah termuat ia terus menggabungkan gambar tanpa koneksi internet.' },
     ],
   },
   'image-upscale': {
@@ -6536,7 +6536,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah gambar saya diunggah ke server untuk diperbesar?', a: 'Tidak. Model AI ESRGAN berjalan sepenuhnya di browser Anda, jadi gambar tidak pernah meninggalkan perangkat. Bobot model diunduh sekali (sekitar 1 MB masing-masing) lalu di-cache secara lokal.' },
       { q: 'Skala apa saja yang didukung dan adakah batas ukuran?', a: 'Anda dapat memperbesar 2×, 3×, 4×, atau 8×. Untuk menjaga hasil tetap dalam batas memori browser, keluaran dibatasi sekitar 20 megapiksel, jadi skala yang lebih besar memerlukan gambar input yang lebih kecil — tool ini memperingatkan Anda jika gambar terlalu besar.' },
       { q: 'Pada gambar seperti apa hasilnya terbaik?', a: 'Hasilnya terbaik pada gambar berukuran kecil seperti ikon, logo, dan foto lama. 2–4× menggunakan model AI native, sedangkan 8× merangkai lintasan 4× dan 2× untuk pembesaran ekstra.' },
-      { q: 'Apakah upscaler bekerja offline?', a: 'Ya. Setelah halaman dan model dimuat, GoodWebTools bekerja sebagai PWA, jadi Anda dapat memperbesar gambar tanpa koneksi internet.' },
+      { q: 'Apakah upscaler bekerja offline?', a: 'Ya. Setelah halaman dan model dimuat, thetools.site bekerja sebagai PWA, jadi Anda dapat memperbesar gambar tanpa koneksi internet.' },
     ],
   },
   'image-object-remove': {
@@ -6655,7 +6655,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah foto saya diunggah untuk menghapus latar belakang?', a: 'Tidak. Model AI berjalan sepenuhnya di browser Anda, sehingga gambar tidak pernah meninggalkan perangkat dan tidak ada yang dikirim ke server — aman untuk foto pribadi atau foto klien.' },
       { q: 'Mengapa penggunaan pertama memakan waktu lebih lama?', a: 'Saat pertama kali digunakan, model AI diunduh (sekitar 40 MB). Setelah itu model disimpan di cache browser Anda, sehingga penggunaan berikutnya dimulai jauh lebih cepat.' },
       { q: 'Dalam format apa hasilnya?', a: 'Anda mendapatkan PNG transparan dengan subjek yang telah dipotong, yang dapat Anda unduh, salin ke clipboard, atau kirim ke anotator untuk pengeditan lebih lanjut.' },
-      { q: 'Apakah bekerja tanpa koneksi internet?', a: 'Setelah model AI diunduh dan disimpan di cache satu kali, penghapus latar belakang tetap bekerja offline sebagai bagian dari PWA GoodWebTools.' },
+      { q: 'Apakah bekerja tanpa koneksi internet?', a: 'Setelah model AI diunduh dan disimpan di cache satu kali, penghapus latar belakang tetap bekerja offline sebagai bagian dari PWA thetools.site.' },
     ],
   },
   'image-scrub': {
@@ -6672,7 +6672,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah foto saya diunggah untuk menghapus metadatanya?', a: 'Tidak. Gambar dikode ulang sepenuhnya di browser Anda, jadi baik foto maupun data EXIF dan GPS-nya tidak pernah meninggalkan perangkat Anda.' },
       { q: 'Metadata apa saja yang dihapus?', a: 'Pengodean ulang menghapus info kamera EXIF, koordinat lokasi GPS, cap waktu, dan metadata tersemat lainnya, menyisakan hanya piksel.' },
       { q: 'Apakah mengubah format atau kualitas gambar?', a: 'Format asli dipertahankan — JPEG, WebP, atau PNG — dan disimpan ulang dengan kualitas tinggi, jadi gambar terlihat sama tetapi tidak membawa data tersembunyi.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat, Anda dapat membersihkan metadata gambar tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat, Anda dapat membersihkan metadata gambar tanpa koneksi internet.' },
     ],
   },
   'file-transfer': {
@@ -6758,7 +6758,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah koordinat saya dikirim ke server?', a: 'Tidak. Setiap konversi berjalan secara lokal di browser Anda dengan JavaScript. Koordinat Anda tidak pernah meninggalkan perangkat Anda, termasuk saat Anda menggunakan tombol My location.' },
       { q: 'Format apa saja yang dapat dikonversi?', a: 'Decimal degrees (DD), degrees-minutes-seconds (DMS), UTM (zona, hemisfer, easting, northing), dan geohash. Masukkan salah satunya dan ia mengisi semua yang lain sekaligus.' },
       { q: 'Bagaimana cara kerja \'My location\'?', a: 'Ia meminta browser Anda untuk posisi GPS perangkat Anda dan menaruhnya sebagai decimal degrees. Anda akan diminta memberikan izin lokasi, dan pembacaannya tetap ada di perangkat Anda.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat, konverter tetap bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat, konverter tetap bekerja tanpa koneksi internet.' },
     ],
   },
   'map-explorer': {
@@ -6843,7 +6843,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah berkas saya diunggah saat mengompres atau mengekstrak?', a: 'Tidak. Proses mengompres maupun mengekstrak berjalan sepenuhnya di browser Anda, sehingga berkas Anda tidak pernah meninggalkan perangkat. Hal ini membuatnya aman untuk dokumen pribadi atau sensitif.' },
       { q: 'Jenis berkas apa saja yang dapat saya tambahkan ke ZIP?', a: 'Berkas apa pun — dokumen, gambar, kode, apa saja. Anda dapat menjatuhkan beberapa berkas sekaligus, melihat ukuran masing-masing beserta totalnya, dan menghapus berkas mana pun sebelum membuat arsip.' },
       { q: 'Bisakah saya mengekstrak hanya satu berkas dari ZIP?', a: 'Ya. Mode Extract menampilkan setiap berkas di dalam arsip, dan Anda dapat mengunduh berkas satu per satu, bukan seluruhnya.' },
-      { q: 'Apakah tool ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah termuat Anda dapat membuat dan mengekstrak arsip ZIP tanpa koneksi internet.' },
+      { q: 'Apakah tool ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah termuat Anda dapat membuat dan mengekstrak arsip ZIP tanpa koneksi internet.' },
     ],
   },
   'archive-extract': {
@@ -6860,7 +6860,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah berkas arsip saya diunggah ke server?', a: 'Tidak. Arsip dibuka dan dikodekan sepenuhnya di browser Anda menggunakan decoder WebAssembly, jadi isinya tetap berada di perangkat Anda.' },
       { q: 'Format arsip apa saja yang didukung?', a: 'Ekstraksi mencakup RAR, 7z, ZIP, TAR, GZ/TGZ, BZ2, XZ, ZST, CAB, ISO, CPIO, dan lainnya. Hanya untuk ekstraksi — membuat .rar atau .7z tidak dapat dilakukan di sisi klien.' },
       { q: 'Mengapa arsip saya tidak mau terbuka?', a: 'Mungkin rusak, dilindungi kata sandi, atau format yang tidak didukung — Anda akan diberi tahu. Arsip yang dilindungi kata sandi tidak dapat didekripsi di sini.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA dan decoder disimpan di cache setelah penggunaan pertama, jadi Anda dapat mengekstrak arsip tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA dan decoder disimpan di cache setelah penggunaan pertama, jadi Anda dapat mengekstrak arsip tanpa koneksi internet.' },
     ],
   },
   'file-split': {
@@ -6878,7 +6878,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah berkas saya diunggah untuk dipisah atau digabung?', a: 'Tidak. Berkas dipotong dan disusun ulang sepenuhnya di browser Anda, jadi tidak pernah meninggalkan perangkat — aman untuk berkas besar atau privat.' },
       { q: 'Bagaimana cara menggabungkan bagian-bagian nanti?', a: 'Beralih ke mode Join dan jatuhkan semua bagian. Bagian-bagian tersebut diurutkan otomatis berdasarkan nama, tetapi Anda dapat mengatur ulang urutannya, lalu klik Join untuk membangun kembali berkas aslinya.' },
       { q: 'Ukuran bagian berapa yang harus saya pilih?', a: 'Tetapkan ukuran berapa pun dalam MB yang sesuai dengan target Anda — misalnya agar muat pada batas unggahan atau batas lampiran email. Tool menampilkan berapa banyak bagian yang akan dihasilkan sebelum Anda memisahkan.' },
-      { q: 'Apakah tool ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah termuat ia terus memisahkan dan menggabungkan berkas tanpa koneksi internet.' },
+      { q: 'Apakah tool ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah termuat ia terus memisahkan dan menggabungkan berkas tanpa koneksi internet.' },
     ],
   },
   'hash': {
@@ -6895,7 +6895,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah file saya diunggah untuk menghitung hash?', a: 'Tidak. File dibaca dan di-hash sepenuhnya di browser Anda menggunakan background worker. Tidak ada yang diunggah, jadi bahkan file sensitif pun tetap berada di perangkat Anda.' },
       { q: 'Algoritme hash apa saja yang tersedia?', a: 'Anda dapat menghasilkan hash MD5, SHA-1, SHA-256, dan SHA-512. SHA-256 dipilih secara default, dan Anda dapat mengganti algoritme kapan saja untuk meng-hash ulang file yang sama.' },
       { q: 'Bisakah menangani file besar?', a: 'Ya. File di-stream dan di-hash per potongan di dalam worker, dengan bilah progres, jadi bekerja pada file besar tanpa membuat halaman membeku.' },
-      { q: 'Apakah tool hash bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat, tool tetap menghasilkan checksum tanpa koneksi internet.' },
+      { q: 'Apakah tool hash bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat, tool tetap menghasilkan checksum tanpa koneksi internet.' },
     ],
   },
   'video-to-gif': {
@@ -6912,7 +6912,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah video saya diunggah ke server?', a: 'Tidak. Konversi berjalan sepenuhnya di browser Anda melalui ffmpeg.wasm, jadi video tetap di perangkat Anda dan tidak pernah diunggah.' },
       { q: 'Bagaimana cara menjaga GIF tetap kecil dan cepat?', a: 'Potong menjadi bagian pendek dengan kolom waktu mulai dan durasi, serta jaga FPS dan lebar tetap moderat — video yang panjang atau besar dengan lebar tinggi bisa lambat dan menghasilkan file yang besar.' },
       { q: 'Bisakah saya mengonversi hanya sebagian video?', a: 'Ya. Masukkan waktu mulai dalam detik dan durasi dalam detik untuk mengekspor hanya segmen itu; biarkan durasi kosong untuk mengonversi hingga akhir klip.' },
-      { q: 'Apakah tool video-ke-GIF ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dan mesinnya dimuat sekali, ia tetap bekerja tanpa koneksi internet.' },
+      { q: 'Apakah tool video-ke-GIF ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman dan mesinnya dimuat sekali, ia tetap bekerja tanpa koneksi internet.' },
     ],
   },
   'voice-to-text': {
@@ -6936,7 +6936,7 @@ const id: Record<string, ToolSeoContent> = {
   'live-captions': {
     title: 'Teks Langsung (Live Captions) — Ucapan ke Teks Real-Time Layar Besar',
     description: 'Tampilkan teks langsung berukuran besar dari yang diucapkan — letakkan laptop di meja agar penyandang gangguan pendengaran bisa mengikuti rapat. Memakai pengenalan suara browser.',
-    intro: 'Live Captions mengubah kata yang diucapkan menjadi teks besar secara real-time di layar Anda — letakkan laptop atau ponsel di meja ruang rapat agar penyandang gangguan pendengaran bisa mengikuti. Perlu diketahui: berbeda dari tool GoodWebTools lainnya, ini mengandalkan pengenalan suara bawaan browser, yang di Chrome dan Edge mengirim audio mikrofon ke layanan suara browser untuk ditranskripsi. Ini tidak sepenuhnya di perangkat, jadi hindari untuk percakapan sensitif.',
+    intro: 'Live Captions mengubah kata yang diucapkan menjadi teks besar secara real-time di layar Anda — letakkan laptop atau ponsel di meja ruang rapat agar penyandang gangguan pendengaran bisa mengikuti. Perlu diketahui: berbeda dari tool thetools.site lainnya, ini mengandalkan pengenalan suara bawaan browser, yang di Chrome dan Edge mengirim audio mikrofon ke layanan suara browser untuk ditranskripsi. Ini tidak sepenuhnya di perangkat, jadi hindari untuk percakapan sensitif.',
     howTo: [
       'Pilih bahasa yang diucapkan.',
       'Klik Mulai teks dan izinkan akses mikrofon.',
@@ -6968,7 +6968,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Bagaimana pelacakan suara bekerja dan apakah privat?', a: 'Ia memakai pengenalan suara bawaan browser untuk memajukan teks saat Anda membaca. Di Chrome dan Edge, audio mikrofon dikirim ke layanan suara browser (mis. Google) untuk ditranskripsi — jadi hindari untuk materi sensitif. Auto-scroll tidak butuh mikrofon.' },
       { q: 'Browser apa yang mendukung pelacakan suara?', a: 'Chrome dan Edge (desktop) mendukungnya. Di Safari dan Firefox opsi suara disembunyikan, tetapi auto-scroll yang bisa diatur tetap berfungsi.' },
       { q: 'Bisakah dipakai dengan rig teleprompter (beam-splitter)?', a: 'Bisa — nyalakan mode cermin untuk membalik teks secara horizontal (dan vertikal bila perlu) agar terbaca benar di pantulan.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya untuk auto-scroll — GoodWebTools adalah PWA. Pelacakan suara butuh koneksi karena layanan suara browser bersifat online.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya untuk auto-scroll — thetools.site adalah PWA. Pelacakan suara butuh koneksi karena layanan suara browser bersifat online.' },
     ],
   },
   'text-to-speech': {
@@ -7021,7 +7021,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah file saya diunggah?", a: "Tidak. File dibaca sepenuhnya di browser Anda dan tidak pernah keluar dari perangkat." },
       { q: "Format apa saja yang bisa dibaca?", a: "MP4, MOV, M4A, WebM, MKV, MP3, WAV, FLAC, Ogg/Opus, AAC, dan MPEG-TS. Container lama seperti AVI atau WMV tidak bisa dibaca di sini." },
       { q: "Kenapa video dari ponsel saya punya rotasi?", a: "Ponsel sering menyimpan gambar menyamping lalu menambahkan catatan rotasi agar pemutar menegakkannya. Info Media menampilkan rotasi itu dan ukuran saat video ditampilkan." },
-      { q: "Apakah bekerja offline?", a: "Ya. Setelah halaman dimuat, tool ini bekerja tanpa koneksi, seperti tool GoodWebTools lainnya." },
+      { q: "Apakah bekerja offline?", a: "Ya. Setelah halaman dimuat, tool ini bekerja tanpa koneksi, seperti tool thetools.site lainnya." },
     ],
   },
   'video-frames': {
@@ -7089,7 +7089,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: "Apakah ada yang diunggah?", a: "Tidak. Segmen digabung dan dikemas ulang di browser Anda. Link yang ditempel diambil oleh browser Anda, langsung dari situs tersebut." },
       { q: "Apakah videonya di-encode ulang?", a: "Tidak. Video dan audio disalin ke MP4 apa adanya, jadi kualitasnya tidak turun dan prosesnya cepat." },
       { q: "Kenapa link stream saya tidak berhasil?", a: "Stream-nya mungkin terenkripsi, masih live, atau berada di situs yang tidak mengizinkan halaman lain mengunduhnya. Yang seperti itu tidak bisa disimpan di sini." },
-      { q: "Bisakah memakai ekstensi Chrome GoodWebTools?", a: "Bisa. Aksi “Simpan gambar & media” menyimpan stream HLS dari halaman yang Anda buka sebagai MP4." },
+      { q: "Bisakah memakai ekstensi Chrome thetools.site?", a: "Bisa. Aksi “Simpan gambar & media” menyimpan stream HLS dari halaman yang Anda buka sebagai MP4." },
     ],
   },
   'video-merge': {
@@ -7262,7 +7262,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah kode saya diunggah atau disinkronkan ke server?', a: 'Tidak. Editor berjalan sepenuhnya di browser Anda dan tab disimpan secara lokal di perangkat Anda, jadi kode Anda tidak pernah meninggalkan mesin Anda.' },
       { q: 'Apakah tab saya masih ada saat saya kembali?', a: 'Ya. Berkas yang terbuka tersimpan otomatis ke penyimpanan lokal browser sesaat setelah setiap perubahan, dan dipulihkan saat berikutnya Anda membuka tool ini.' },
       { q: 'Bagaimana tool tahu bahasa mana yang harus disorot?', a: 'Bahasa dipilih dari ekstensi nama berkas — misalnya memberi nama tab app.py akan menyorot Python — dan diperbarui saat Anda mengganti nama tab.' },
-      { q: 'Apakah bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah dimuat, scratchpad tetap bekerja tanpa koneksi internet.' },
+      { q: 'Apakah bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah dimuat, scratchpad tetap bekerja tanpa koneksi internet.' },
     ],
   },
   'sqlite-playground': {
@@ -7279,7 +7279,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah basis data saya diunggah ke server?', a: 'Tidak. Mesin SQLite berjalan di browser Anda dan basis data tetap berada di perangkat Anda — tidak ada yang dikirim ke mana pun, jadi aman untuk data privat.' },
       { q: 'Apakah data saya tersimpan saat menutup tab?', a: 'Jika browser Anda mendukung OPFS, basis data bertahan secara lokal di antara kunjungan, dan kueri terakhir Anda pun diingat. Jika penyimpanan permanen tidak tersedia, Anda akan melihat peringatan — ekspor basis data untuk menyimpannya.' },
       { q: 'Bisakah saya membuka berkas SQLite yang sudah ada?', a: 'Ya. Klik Open .sqlite untuk memuat berkas .sqlite, .db, atau .sqlite3, lalu langsung mengkuerinya. Anda juga dapat mengekspor basis data saat ini kapan saja.' },
-      { q: 'Apakah playground ini bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah termuat ia terus menjalankan SQL tanpa koneksi internet.' },
+      { q: 'Apakah playground ini bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah termuat ia terus menjalankan SQL tanpa koneksi internet.' },
     ],
   },
   'notepad': {
@@ -7332,7 +7332,7 @@ const id: Record<string, ToolSeoContent> = {
       { q: 'Apakah saya akan kehilangan gambar jika menutup tab?', a: 'Tidak. Papan tersimpan otomatis ke browser Anda sesaat setelah Anda berhenti menggambar dan juga menyimpan saat Anda meninggalkan atau menyembunyikan tab, lalu dipulihkan saat berikutnya Anda membuka tool ini di perangkat yang sama.' },
       { q: 'Apakah indikator "Saved" juga menyimpan file .excalidraw yang saya buka?', a: 'Indikator "Saved" berarti papan Anda tersimpan di browser ini. Jika Anda membuka file .excalidraw, tekan Save (Cmd/Ctrl+S) sekali untuk mengizinkan penulisan ke file itu; setelah itu autosave menjaga file tetap sinkron dan indikator menampilkan "Saved (browser + file)". Sebelum itu, indikator menampilkan pengingat untuk menekan Save.' },
       { q: 'Apa saja yang bisa saya ekspor?', a: 'Anda dapat mengekspor papan Anda sebagai gambar PNG atau SVG, atau sebagai file .excalidraw yang dapat digunakan kembali yang dapat Anda buka kembali dan terus edit nanti, termasuk di excalidraw.com.' },
-      { q: 'Apakah whiteboard bekerja offline?', a: 'Ya. GoodWebTools adalah PWA, jadi setelah halaman dimuat, whiteboard tetap berjalan tanpa koneksi internet.' },
+      { q: 'Apakah whiteboard bekerja offline?', a: 'Ya. thetools.site adalah PWA, jadi setelah halaman dimuat, whiteboard tetap berjalan tanpa koneksi internet.' },
     ],
   },
   'db-diagram': {
@@ -7388,10 +7388,10 @@ const id: Record<string, ToolSeoContent> = {
   },
   'hotkey-test': {
     title: 'Tool Hotkey Test — Uji Pintasan Keyboard Global (Desktop)',
-    description: 'Uji apakah pintasan keyboard global terdaftar dengan benar di sistem Anda. Berjalan di aplikasi desktop GoodWebTools — tekan kombinasi tombol apa pun dan lihat hasilnya seketika.',
-    intro: 'Tool Hotkey Test memungkinkan Anda memverifikasi bahwa pintasan keyboard global dikenali oleh sistem operasi. Ketik kombinasi ke dalam kolom dan tekan di mana saja di desktop Anda — bahkan saat jendela lain sedang aktif — untuk memastikan pintasan tersebut berfungsi dengan benar. Tersedia di aplikasi desktop GoodWebTools untuk macOS, Windows, dan Linux.',
+    description: 'Uji apakah pintasan keyboard global terdaftar dengan benar di sistem Anda. Berjalan di aplikasi desktop thetools.site — tekan kombinasi tombol apa pun dan lihat hasilnya seketika.',
+    intro: 'Tool Hotkey Test memungkinkan Anda memverifikasi bahwa pintasan keyboard global dikenali oleh sistem operasi. Ketik kombinasi ke dalam kolom dan tekan di mana saja di desktop Anda — bahkan saat jendela lain sedang aktif — untuk memastikan pintasan tersebut berfungsi dengan benar. Tersedia di aplikasi desktop thetools.site untuk macOS, Windows, dan Linux.',
     howTo: [
-      'Buka tool ini di aplikasi desktop GoodWebTools.',
+      'Buka tool ini di aplikasi desktop thetools.site.',
       'Klik kolom pintasan dan tekan kombinasi tombol yang ingin Anda uji (mis. Ctrl+Shift+G).',
       'Pindahkan fokus ke aplikasi lain dan tekan kombinasi yang sama — tool mencatat apakah hotkey terpicu.',
       'Gunakan ini untuk memastikan pintasan yang Anda pilih tidak bertentangan dengan pintasan sistem atau aplikasi lain.',
@@ -7406,7 +7406,7 @@ const id: Record<string, ToolSeoContent> = {
   'api-client': {
     title: 'Tool API Client Gratis — Import Postman, Insomnia & Swagger',
     description: 'Tool REST API client gratis berbasis browser. Import koleksi Postman, workspace Insomnia, spesifikasi Swagger/OpenAPI, atau berkas HAR dan kirim request seketika — tanpa akun, tanpa instalasi, tanpa vendor lock-in.',
-    intro: 'Tool API Client gratis ini memungkinkan Anda mengimpor koleksi Postman, workspace Insomnia, spesifikasi Swagger/OpenAPI, atau arsip HAR browser dan menjalankan REST API request langsung di browser — atau dengan bypass CORS penuh di aplikasi desktop GoodWebTools. Variabel environment, token chaining antar request, dan riwayat respons per-request semuanya tersedia. Workspace Anda tersimpan otomatis secara lokal dan tidak pernah meninggalkan perangkat Anda.',
+    intro: 'Tool API Client gratis ini memungkinkan Anda mengimpor koleksi Postman, workspace Insomnia, spesifikasi Swagger/OpenAPI, atau arsip HAR browser dan menjalankan REST API request langsung di browser — atau dengan bypass CORS penuh di aplikasi desktop thetools.site. Variabel environment, token chaining antar request, dan riwayat respons per-request semuanya tersedia. Workspace Anda tersimpan otomatis secara lokal dan tidak pernah meninggalkan perangkat Anda.',
     howTo: [
       'Klik "Import" dan pilih berkas Postman JSON, Insomnia JSON, OpenAPI YAML/JSON, atau HAR — koleksi langsung tampil.',
       'Klik request mana pun di sidebar untuk membukanya. Edit URL, method, header, body, atau auth sesuai kebutuhan.',
@@ -7416,7 +7416,7 @@ const id: Record<string, ToolSeoContent> = {
     faqs: [
       { q: 'Bagaimana cara memeriksa persis request apa yang dikirim?', a: 'Setelah mengirim, buka tab "Request" di panel respons untuk melihat method, URL, header (termasuk auth), dan body akhir dengan setiap {{variabel}} yang sudah diselesaikan — sehingga Anda bisa memastikan request keluar sesuai harapan. Tab History di sidebar juga mencatat setiap request yang pernah Anda kirim.' },
       { q: 'Apakah data API saya diunggah ke server?', a: 'Tidak. Semua eksekusi request, parsing koleksi, dan penyimpanan workspace terjadi secara lokal di browser atau aplikasi desktop Anda. API key, token, dan payload Anda tidak pernah meninggalkan perangkat Anda.' },
-      { q: 'Mengapa ada tulisan "Browser mode — CORS restrictions apply"?', a: 'Browser memblokir request lintas-origin ke API yang tidak mengizinkannya secara eksplisit — ini adalah kebijakan keamanan browser bernama CORS. Instal aplikasi desktop GoodWebTools untuk mengirim request ke API mana pun tanpa batasan CORS, persis seperti Postman atau Insomnia.' },
+      { q: 'Mengapa ada tulisan "Browser mode — CORS restrictions apply"?', a: 'Browser memblokir request lintas-origin ke API yang tidak mengizinkannya secara eksplisit — ini adalah kebijakan keamanan browser bernama CORS. Instal aplikasi desktop thetools.site untuk mengirim request ke API mana pun tanpa batasan CORS, persis seperti Postman atau Insomnia.' },
       { q: 'Format import apa saja yang didukung?', a: 'Postman Collection v2.1 (JSON), Insomnia Export v4 (JSON), OpenAPI/Swagger 2.0 dan 3.x (JSON atau YAML), dan HAR (HTTP Archive dari DevTools browser). Koleksi dideteksi otomatis — cukup pilih berkasnya.' },
       { q: 'Bisakah saya mengekspor pekerjaan kembali ke Postman atau Insomnia?', a: 'Ya. Klik ikon unduh pada koleksi di sidebar untuk mengekspornya sebagai Postman v2.1. Gunakan "Export workspace" di toolbar untuk menyimpan semuanya sebagai GWT Workspace JSON untuk backup lengkap.' },
       { q: 'Bagaimana auto-save bekerja?', a: 'Workspace Anda disimpan ke localStorage browser secara otomatis — 30 detik setelah perubahan terakhir. Chip amber "Unsaved" muncul selama perubahan belum tersimpan; klik untuk menyimpan seketika. Pekerjaan Anda dipulihkan persis seperti yang Anda tinggalkan saat kembali.' },

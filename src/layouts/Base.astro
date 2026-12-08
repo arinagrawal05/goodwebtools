@@ -24,7 +24,7 @@ export interface Props {
   manifestHref?: string;
   /** Per-page apple-touch icon (tool pages use their own generated icon). */
   appleTouchIcon?: string;
-  /** Replace the "<title> | GoodWebTools" pattern entirely. */
+  /** Replace the "<title> | thetools.site" pattern entirely. */
   fullTitle?: string;
   /** A Markdown version of this page for AI agents (tool pages: /tools/<id>.md). */
   markdownHref?: string;
@@ -127,8 +127,8 @@ const jsonLdBlocks = [siteJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? 
 
     <!-- PWA -->
     <link rel="manifest" href={manifestHref} />
-    <meta name="theme-color" content="#fffdf5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />

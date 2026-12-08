@@ -1,6 +1,6 @@
 {
-  "name": "GoodWebTools",
-  "short_name": "GWT",
+  "name": "thetools.site",
+  "short_name": "Tools",
   "description": "Privacy-first client-side utilities",
   "start_url": "/",
   "display": "standalone",

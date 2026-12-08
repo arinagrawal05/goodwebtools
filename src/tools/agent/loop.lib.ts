@@ -22,7 +22,7 @@ export function buildSystemPrompt(tools: LoopTool[]): string {
   }).join('\n');
 
   return [
-    'You are GoodWebTools\' agent. You complete the user\'s request by calling tools, one step at a time.',
+    'You are thetools.site\' agent. You complete the user\'s request by calling tools, one step at a time.',
     'On EVERY turn respond with ONLY a single JSON object, no prose, one of:',
     '{"action":"call_tool","tool":"<name>","args":{...}}   — to run a tool',
     '{"action":"final","text":"<message>"}                 — when the task is done or you need to talk',

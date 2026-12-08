@@ -4,7 +4,7 @@
 //   node scripts/store-assets.mjs [chromiumExecutablePath]
 //
 // Captures the real extension UI (unpacked extension in Chromium) and real tool
-// pages from goodwebtools.com, then lays each on a branded 1280×800 canvas.
+// pages from thetools.site, then lays each on a branded 1280×800 canvas.
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,7 +52,7 @@ await p.locator('#q').fill('compress');
 await p.waitForTimeout(400);
 const popup = await shot(p, 'popup');
 
-// 2. A tool opened by a right-click handoff (real page on goodwebtools.com)
+// 2. A tool opened by a right-click handoff (real page on thetools.site)
 await p.close();
 const [tool] = await Promise.all([
   ctx.waitForEvent('page', (pg) => pg.url().includes('/tools/image-compress/')),
@@ -94,8 +94,8 @@ await host.evaluate(async () => {
   const g = c.getContext('2d');
   let f = 0;
   const t = setInterval(() => {
-    g.fillStyle = '#faf7f0'; g.fillRect(0, 0, 1280, 720);
-    g.fillStyle = '#7c3aed'; g.fillRect(80, 80, 1120, 90);
+    g.fillStyle = '#FAF9F5'; g.fillRect(0, 0, 1280, 720);
+    g.fillStyle = '#D97757'; g.fillRect(80, 80, 1120, 90);
     g.fillStyle = '#fff'; g.font = 'bold 44px sans-serif'; g.fillText('Product demo — slide ' + (1 + Math.floor(f / 30)), 110, 140);
     g.fillStyle = `hsl(${(f * 6) % 360} 70% 55%)`; g.beginPath(); g.arc(300 + (f * 9) % 700, 420, 110, 0, 7); g.fill();
     f++;
@@ -130,23 +130,23 @@ await ctx.close();
 const compose = await chromium.launch({ executablePath: exe });
 const page = await compose.newPage({ viewport: { width: 1280, height: 800 } });
 const b64 = (f) => `data:image/png;base64,${fs.readFileSync(f).toString('base64')}`;
-const menu = `<div class="menu"><div class="mi">Open image in new tab</div><div class="mi">Save image as…</div><div class="mi">Copy image</div><hr><div class="mi sub">GoodWebTools ▸
+const menu = `<div class="menu"><div class="mi">Open image in new tab</div><div class="mi">Save image as…</div><div class="mi">Copy image</div><hr><div class="mi sub">thetools.site ▸
   <div class="submenu">${['Compress image', 'Convert image (WebP, PNG, JPG…)', 'Resize image', 'Remove background', 'Extract text (OCR)', 'Read QR code', 'Upscale image'].map((x, i) => `<div class="mi${i === 0 ? ' on' : ''}">${x}</div>`).join('')}</div></div></div>`;
 const slides = [
   { file: '01-right-click.png', title: 'Right-click → the right tool', text: 'Compress, convert, resize, remove backgrounds or read text from any image. Format JSON, hash or read aloud any selection — it opens already loaded.', html: `<div class="stack"><img class="shot" src="${b64(handoff)}" style="width:640px">${menu}</div>` },
-  { file: '02-launcher.png', title: '200+ tools, one search away', text: 'Search every GoodWebTools tool in English or Bahasa Indonesia. Star favorites, reopen recent tools, make a QR code of the page.', html: `<img class="shot" src="${b64(popup)}" style="height:560px">` },
+  { file: '02-launcher.png', title: '200+ tools, one search away', text: 'Search every thetools.site tool in English or Bahasa Indonesia. Star favorites, reopen recent tools, make a QR code of the page.', html: `<img class="shot" src="${b64(popup)}" style="height:560px">` },
   { file: '03-side-panel.png', title: 'Tools beside any page', text: 'Pin tools to the side panel — Music Player, JSON Viewer, Notepad, Unit Converter. Music keeps playing while you switch tabs.', html: `<div class="browser"><div class="page"><h3>Reading list</h3><p>${'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '.repeat(9)}</p><p>${'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. '.repeat(7)}</p></div><img class="panel" src="${b64(side)}"></div>` },
   { file: '04-recording.png', title: 'Record a tab or your screen', text: 'Record the current tab with its sound — no picker — or a screen or window, with your mic. Alt+Shift+R to start and stop. Then convert to MP4 or GIF.', html: `<img class="shot" src="${b64(recording)}" style="width:640px">` },
   { file: '05-page-helpers.png', title: 'Grab what you need from a page', text: 'Save all images (converted to WebP/PNG/JPG, zipped), take a full-page screenshot, or pick any color on screen. Nothing is uploaded.', html: `<img class="shot" src="${b64(images)}" style="width:640px">` },
 ];
-const css = `body{margin:0;width:1280px;height:800px;display:flex;align-items:center;gap:48px;padding:0 64px;box-sizing:border-box;background:#faf7f0;font-family:Inter,'Space Grotesk',system-ui,sans-serif;color:#0a0a0a}
-.copy{width:420px;flex:none}.brand{display:inline-block;background:#7c3aed;color:#fff;font-weight:800;padding:4px 10px;border:3px solid #0a0a0a;box-shadow:4px 4px 0 #0a0a0a;letter-spacing:.04em;margin-bottom:28px}
+const css = `body{margin:0;width:1280px;height:800px;display:flex;align-items:center;gap:48px;padding:0 64px;box-sizing:border-box;background:#FAF9F5;font-family:Inter,'Space Grotesk',system-ui,sans-serif;color:#141413}
+.copy{width:420px;flex:none}.brand{display:inline-block;background:#D97757;color:#fff;font-weight:800;padding:4px 10px;border:3px solid #141413;box-shadow:4px 4px 0 #141413;letter-spacing:.04em;margin-bottom:28px}
 h1{font-size:46px;line-height:1.05;margin:0 0 20px;font-weight:900;text-transform:uppercase}p.t{font-size:21px;line-height:1.45;color:#333;margin:0}
-.visual{flex:1;display:flex;justify-content:center}.shot{border:3px solid #0a0a0a;box-shadow:8px 8px 0 #0a0a0a;background:#fff;max-height:640px;object-fit:cover;object-position:top}
+.visual{flex:1;display:flex;justify-content:center}.shot{border:3px solid #141413;box-shadow:8px 8px 0 #141413;background:#fff;max-height:640px;object-fit:cover;object-position:top}
 .stack{position:relative}.menu{position:absolute;left:-40px;top:250px;background:#fff;border:1px solid #bbb;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:6px 0;width:230px;font:14px system-ui}
 .mi{padding:6px 14px;position:relative}.mi.on{background:#e8e0ff}.sub{background:#f1edff}hr{border:0;border-top:1px solid #ddd;margin:5px 0}
 .submenu{position:absolute;left:228px;top:-6px;background:#fff;border:1px solid #bbb;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:6px 0;width:260px}
-.browser{display:flex;width:700px;height:620px;border:3px solid #0a0a0a;box-shadow:8px 8px 0 #0a0a0a;background:#fff;overflow:hidden}.page{flex:1;padding:28px;font-size:13px;color:#555;overflow:hidden}.page h3{color:#111;font-size:24px;margin:0 0 12px}.panel{width:320px;height:620px;object-fit:cover;object-position:top;border-left:3px solid #0a0a0a}`;
+.browser{display:flex;width:700px;height:620px;border:3px solid #141413;box-shadow:8px 8px 0 #141413;background:#fff;overflow:hidden}.page{flex:1;padding:28px;font-size:13px;color:#555;overflow:hidden}.page h3{color:#111;font-size:24px;margin:0 0 12px}.panel{width:320px;height:620px;object-fit:cover;object-position:top;border-left:3px solid #141413}`;
 for (const s of slides) {
   await page.setContent(`<style>${css}</style><div class="copy"><span class="brand">GOODWEBTOOLS</span><h1>${s.title}</h1><p class="t">${s.text}</p></div><div class="visual">${s.html}</div>`);
   await page.waitForTimeout(200);
@@ -154,9 +154,9 @@ for (const s of slides) {
 }
 // Small promo tile 440×280
 await page.setViewportSize({ width: 440, height: 280 });
-await page.setContent(`<style>body{margin:0;width:440px;height:280px;background:#7c3aed;display:flex;align-items:center;gap:22px;padding:0 28px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#fff}
+await page.setContent(`<style>body{margin:0;width:440px;height:280px;background:#D97757;display:flex;align-items:center;gap:22px;padding:0 28px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#fff}
 img{width:96px;height:96px}h1{margin:0;font-size:25px;line-height:1.05;font-weight:900;text-transform:uppercase}p{margin:10px 0 0;font-size:15px;line-height:1.35;opacity:.95}</style>
-<img src="${b64(path.join(EXT, 'icons', 'icon128.png'))}"><div><h1>GoodWebTools Companion</h1><p>Right-click images & text into 200+ private tools. Record, capture, pick colors.</p></div>`);
+<img src="${b64(path.join(EXT, 'icons', 'icon128.png'))}"><div><h1>thetools.site Companion</h1><p>Right-click images & text into 200+ private tools. Record, capture, pick colors.</p></div>`);
 await page.screenshot({ path: path.join(OUT, 'promo-440x280.png') });
 await compose.close();
 fs.rmSync(tmp, { recursive: true, force: true });

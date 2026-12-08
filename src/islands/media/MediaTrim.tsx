@@ -192,7 +192,7 @@ export default function MediaTrim({ lang = 'en' }: { lang?: Lang }) {
           </div>
 
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={fast} onChange={e => setFast(e.target.checked)} className="h-4 w-4 accent-violet-600" />
+            <input type="checkbox" checked={fast} onChange={e => setFast(e.target.checked)} className="h-4 w-4 accent-accent" />
             <span className="font-bold uppercase tracking-wide text-muted-foreground">{t.fast}</span>
             <span className="text-[11px] text-muted-foreground">{t.fastHelp}</span>
           </label>

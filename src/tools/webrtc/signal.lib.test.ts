@@ -13,8 +13,8 @@ describe('makeRoomId', () => {
 
 describe('roomLink', () => {
   it('builds a same-origin file-transfer link with the id in the hash', () => {
-    expect(roomLink('https://goodwebtools.com', 'abc123xyz0')).toBe(
-      'https://goodwebtools.com/tools/file-transfer#abc123xyz0',
+    expect(roomLink('https://thetools.site', 'abc123xyz0')).toBe(
+      'https://thetools.site/tools/file-transfer#abc123xyz0',
     );
   });
 });

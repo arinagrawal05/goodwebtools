@@ -162,8 +162,8 @@ export default function JadwalSholat({ lang = 'en' }: { lang?: Lang }) {
             <text key={d} x={Math.sin((i * Math.PI) / 2) * 44} y={-Math.cos((i * Math.PI) / 2) * 44 + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">{lang === 'id' ? ['U', 'T', 'S', 'B'][i] : d}</text>
           ))}
           <g transform={`rotate(${bearing})`}>
-            <line y1="8" y2="-46" stroke="#7c3aed" strokeWidth="5" strokeLinecap="round" />
-            <polygon points="0,-54 -8,-38 8,-38" fill="#7c3aed" />
+            <line y1="8" y2="-46" stroke="#D97757" strokeWidth="5" strokeLinecap="round" />
+            <polygon points="0,-54 -8,-38 8,-38" fill="#D97757" />
           </g>
         </svg>
         <div className="space-y-2">

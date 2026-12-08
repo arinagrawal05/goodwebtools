@@ -1,4 +1,4 @@
-// Pure helpers for exposing GoodWebTools to browser AI agents through WebMCP
+// Pure helpers for exposing thetools.site to browser AI agents through WebMCP
 // (document.modelContext.registerTool). The actions are the in-app assistant's
 // executors, so an agent gets exactly what the assistant can do — on the
 // user's own device, with the files the user put on the page.
