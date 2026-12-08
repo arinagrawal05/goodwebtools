@@ -1,11 +1,11 @@
 # Changelog
 
-All notable changes to GoodWebTools are documented here.
+All notable changes to thetools.site are documented here.
 
 ## Website & extension — October–November 2026
 
 ### Added
-- **GoodWebTools Companion for Chrome:** right-click an image, selected text or a page to open it in the right tool, a toolbar launcher that searches every tool, tools in the side panel, tab and screen recording (download as video or GIF), full-page screenshots, saving a page's images, video and audio, and opening JSON, YAML, TOML and Markdown files in their viewers. Available on the Chrome Web Store.
+- **thetools.site Companion for Chrome:** right-click an image, selected text or a page to open it in the right tool, a toolbar launcher that searches every tool, tools in the side panel, tab and screen recording (download as video or GIF), full-page screenshots, saving a page's images, video and audio, and opening JSON, YAML, TOML and Markdown files in their viewers. Available on the Chrome Web Store.
 - **JSON, YAML and TOML Viewers** with a collapsible tree, search and copy-path. The JSON Viewer also reads JSON Lines, JSONC and JSON5.
 - **Guides:** step-by-step articles for everyday file tasks, each linked to the tool that does it.
 - **Kalender 2027 & Hari Libur Nasional:** the 2027 calendar with every national holiday and collective leave day from the official decree (SKB 3 Menteri), long weekends, Javanese pasaran and Hijri dates; prints on A4 and exports the holidays as an .ics file.
@@ -82,7 +82,7 @@ A big upgrade to the AI Agent, plus reliability work for smaller models.
 ## [1.0.0-beta.5] — 2026-08-28
 
 ### Added
-- **AI Agent (Ask Agent):** a fully client-side assistant at `/ask-agent` (EN + Bahasa) that runs GoodWebTools tools for you by chatting — on-device via WebGPU or with your own API key (OpenAI, Anthropic, OpenRouter, Groq, Gemini, OpenCode). Over 40 tools run headless in the background — compress/convert/trim images, video and audio, make QR codes, hash and encode text, format JSON/CSV/TOML, and more — and every other tool is opened for you by smart routing across the whole library.
+- **AI Agent (Ask Agent):** a fully client-side assistant at `/ask-agent` (EN + Bahasa) that runs thetools.site tools for you by chatting — on-device via WebGPU or with your own API key (OpenAI, Anthropic, OpenRouter, Groq, Gemini, OpenCode). Over 40 tools run headless in the background — compress/convert/trim images, video and audio, make QR codes, hash and encode text, format JSON/CSV/TOML, and more — and every other tool is opened for you by smart routing across the whole library.
 - **Home:** collapsible tool categories with a category jump-nav and a mobile floating category button for quick navigation.
 
 ### Changed

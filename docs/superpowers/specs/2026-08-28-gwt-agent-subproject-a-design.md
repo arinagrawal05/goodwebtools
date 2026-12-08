@@ -6,7 +6,7 @@
 
 ## Context
 
-GoodWebTools has ~180 fully client-side tools. The goal is a small, fully
+thetools.site has ~180 fully client-side tools. The goal is a small, fully
 client-side AI agent — "like ChatGPT in the browser" — that helps people solve
 productivity problems and can drive all GWT tools, with no server and privacy
 preserved.

@@ -247,7 +247,7 @@ Add `ScrollText` to the existing `lucide-react` import (verify: `ls node_modules
     { q: 'How does voice-tracking work and is it private?', a: 'It uses your browser’s built-in speech recognition to advance the text as you read. In Chrome and Edge that sends microphone audio to the browser’s speech service (e.g. Google) to transcribe — so avoid it for sensitive material. Auto-scroll needs no microphone.' },
     { q: 'Which browsers support voice-tracking?', a: 'Chrome and Edge (desktop) support it. On Safari and Firefox the voice option is hidden, but adjustable auto-scroll still works.' },
     { q: 'Can I use it with a teleprompter (beam-splitter) rig?', a: 'Yes — turn on mirror mode to flip the text horizontally (and vertically if needed) so it reads correctly in the reflection.' },
-    { q: 'Does it work offline?', a: 'Yes for auto-scroll — GoodWebTools is a PWA. Voice-tracking needs a connection because the browser’s speech service is online.' },
+    { q: 'Does it work offline?', a: 'Yes for auto-scroll — thetools.site is a PWA. Voice-tracking needs a connection because the browser’s speech service is online.' },
   ],
 },
 ```
@@ -270,7 +270,7 @@ Add `ScrollText` to the existing `lucide-react` import (verify: `ls node_modules
     { q: 'Bagaimana pelacakan suara bekerja dan apakah privat?', a: 'Ia memakai pengenalan suara bawaan browser untuk memajukan teks saat Anda membaca. Di Chrome dan Edge, audio mikrofon dikirim ke layanan suara browser (mis. Google) untuk ditranskripsi — jadi hindari untuk materi sensitif. Auto-scroll tidak butuh mikrofon.' },
     { q: 'Browser apa yang mendukung pelacakan suara?', a: 'Chrome dan Edge (desktop) mendukungnya. Di Safari dan Firefox opsi suara disembunyikan, tetapi auto-scroll yang bisa diatur tetap berfungsi.' },
     { q: 'Bisakah dipakai dengan rig teleprompter (beam-splitter)?', a: 'Bisa — nyalakan mode cermin untuk membalik teks secara horizontal (dan vertikal bila perlu) agar terbaca benar di pantulan.' },
-    { q: 'Apakah bekerja offline?', a: 'Ya untuk auto-scroll — GoodWebTools adalah PWA. Pelacakan suara butuh koneksi karena layanan suara browser bersifat online.' },
+    { q: 'Apakah bekerja offline?', a: 'Ya untuk auto-scroll — thetools.site adalah PWA. Pelacakan suara butuh koneksi karena layanan suara browser bersifat online.' },
   ],
 },
 ```
@@ -548,7 +548,7 @@ Hand-review: rAF cancelled on pause/exit/unmount; `recRef.current` nulled before
 
 ## Ship
 
-Feature branch `feat/teleprompter` → PR to develop → CI green → merge → promote develop→main (`--admin`) → confirm Cloudflare prod build → verify `https://goodwebtools.com/tools/teleprompter` live → tell the user to hard-refresh (PWA).
+Feature branch `feat/teleprompter` → PR to develop → CI green → merge → promote develop→main (`--admin`) → confirm Cloudflare prod build → verify `https://thetools.site/tools/teleprompter` live → tell the user to hard-refresh (PWA).
 
 ## Self-review notes
 

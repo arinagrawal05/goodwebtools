@@ -171,7 +171,7 @@ message → routeQuery → executable candidates
 
 On-device is fully private. **Cloud mode sends the conversation (and any pasted
 text) to the chosen provider using the user's key, directly from the browser —
-never through a GoodWebTools server.** This is an explicit, clearly-labeled
+never through a thetools.site server.** This is an explicit, clearly-labeled
 opt-in that departs from the site's default client-side promise; the label and a
 one-time confirm make the trade-off obvious. Keys live only in `localStorage`.
 

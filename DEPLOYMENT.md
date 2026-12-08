@@ -66,7 +66,7 @@ each watching a different production branch:
 
 | Environment | Worker service | Branch | Deploy command | URL |
 |-------------|----------------|--------|----------------|-----|
-| Production | `goodwebtools` | `main` | `npx wrangler deploy` | `thetools.site` |
+| Production | `thetools-site` | `main` | `npx wrangler deploy` | `thetools.site` |
 | Staging | `thetools-site-staging` | `develop` | `npx wrangler deploy --env staging` | `thetools-site-staging.workers.dev` |
 
 The `staging` environment is defined in [`wrangler.jsonc`](./wrangler.jsonc)
@@ -132,7 +132,7 @@ repository**, create **two** Workers from the same repo:
 
 | | Production | Staging |
 |--|-----------|---------|
-| **Worker name** | `goodwebtools` | `thetools-site-staging` |
+| **Worker name** | `thetools-site` | `thetools-site-staging` |
 | **Production branch** | `main` | `develop` |
 | **Build command** | `npm run build` | `npm run build` |
 | **Deploy command** | `npx wrangler deploy` | `npx wrangler deploy --env staging` |

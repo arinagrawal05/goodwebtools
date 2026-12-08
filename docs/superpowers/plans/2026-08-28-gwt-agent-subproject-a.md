@@ -364,7 +364,7 @@ git commit -m "feat(agent): usePrefill hook + pure query-string parser"
 import { usePrefill } from '@/hooks/usePrefill';
 // inside the component, replace the text state init:
 const prefill = usePrefill();
-const [text, setText] = useState(prefill.text ?? 'https://goodwebtools.com');
+const [text, setText] = useState(prefill.text ?? 'https://thetools.site');
 ```
 
 - [ ] **Step 2: Wire RomanNumeral (`number` slot)** — in `src/islands/calculators/RomanNumeral.tsx`:

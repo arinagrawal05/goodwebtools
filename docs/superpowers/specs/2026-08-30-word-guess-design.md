@@ -2,7 +2,7 @@
 
 **Status:** approved
 **Date:** 2026-08-30
-**Goal:** A Wordle-style daily word game (EN + Bahasa Indonesia) that drives daily return visits; the first "daily puzzle" on GoodWebTools.
+**Goal:** A Wordle-style daily word game (EN + Bahasa Indonesia) that drives daily return visits; the first "daily puzzle" on thetools.site.
 
 ## Problem / opportunity
 

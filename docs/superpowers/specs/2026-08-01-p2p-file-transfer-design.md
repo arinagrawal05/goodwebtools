@@ -108,7 +108,7 @@ Orchestrates signal-client + peer + data-channel transfer. State machine:
 ### Island (`src/islands/files/FileTransfer.tsx`, thin)
 
 1. **Ack gate (required):** first render shows a notice —
-   > "To connect two devices, GoodWebTools uses a small signaling server to exchange
+   > "To connect two devices, thetools.site uses a small signaling server to exchange
    > connection details (~2KB). Your files transfer **directly, peer-to-peer**, and never
    > pass through our server. Connections are best-effort and may fail on very restrictive
    > networks."

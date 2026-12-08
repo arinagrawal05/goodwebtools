@@ -2,7 +2,7 @@
 
 > **For agentic workers:** implement task-by-task. Steps use checkbox (`- [ ]`) syntax.
 
-**Goal:** Ship a client-side HEIC/HEIF → JPG batch converter to GoodWebTools.
+**Goal:** Ship a client-side HEIC/HEIF → JPG batch converter to thetools.site.
 
 **Architecture:** Pure lib (`heic.lib.ts`) does detection + filename + decode; thin island (`HeicToJpg.tsx`) does batch UI, quality slider, per-file `ImageResult`, ZIP-all. Registry + SEO + globIgnores wire it in.
 

@@ -32,7 +32,7 @@ Deps: `qrcode` is already installed — no new dependencies.
 ### Controls (island)
 
 - **Dropzone** + paste (`usePasteImage`).
-- **QR content** — text/URL input (default `https://goodwebtools.com`).
+- **QR content** — text/URL input (default `https://thetools.site`).
 - **Corner** — Top-left / Top-right / Bottom-left / Bottom-right (default bottom-right).
 - **Size** slider (1–100%, default 18) — QR size as a fraction of the image's shorter side.
 - **White card** toggle (default ON) — padded white rounded card behind the QR for a

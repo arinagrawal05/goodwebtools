@@ -5,7 +5,7 @@
 
 ## Goal
 
-Let a user install **any single GoodWebTools tool** as its own home-screen /
+Let a user install **any single thetools.site tool** as its own home-screen /
 desktop app, so tapping the icon opens **straight into that one tool** (e.g. the
 Markdown viewer) — a fast, app-like way to reach the tools they use often on a
 phone, without installing a real app. Every tool is installable. Each installed
@@ -64,7 +64,7 @@ export interface ToolManifestInput { id: string; name: string; summary: string; 
 export function buildToolManifest(t: ToolManifestInput): Record<string, unknown> {
   return {
     id: `/tools/${t.id}`,
-    name: `${t.name} — GoodWebTools`,
+    name: `${t.name} — thetools.site`,
     short_name: t.name,
     description: t.summary,
     start_url: `/tools/${t.id}`,

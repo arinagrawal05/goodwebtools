@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make every GoodWebTools tool installable as its own focused PWA — tapping the installed icon opens straight into that one tool — with a dismissible "Install this tool" button and a distinct per-tool icon.
+**Goal:** Make every thetools.site tool installable as its own focused PWA — tapping the installed icon opens straight into that one tool — with a dismissible "Install this tool" button and a distinct per-tool icon.
 
 **Architecture:** A build-time Astro endpoint emits one web manifest per registry tool (`/manifests/<id>.webmanifest`, `scope`/`start_url` = the tool route, unique `id`). A prebuild script rasterizes a distinct icon per tool from its lucide glyph. `Base.astro` links the per-tool manifest + apple-touch icon on tool pages. A React island shows the install button (native `beforeinstallprompt` on Android/desktop, iOS Add-to-Home-Screen hint). The existing Workbox service worker is untouched and keeps serving offline.
 
@@ -51,7 +51,7 @@ describe('buildToolManifest', () => {
     expect(m.display).toBe('standalone');
   });
   it('names the app and references per-tool icons', () => {
-    expect(m.name).toBe('Markdown Preview — GoodWebTools');
+    expect(m.name).toBe('Markdown Preview — thetools.site');
     expect(m.short_name).toBe('Markdown Preview');
     const icons = m.icons as Array<{ src: string; sizes: string }>;
     expect(icons.map(i => i.src)).toEqual(['/manifests/icons/markdown-192.png', '/manifests/icons/markdown-512.png']);
@@ -74,7 +74,7 @@ export function pascalToKebab(name: string): string {
 export function buildToolManifest(t: { id: string; name: string; summary: string }): Record<string, unknown> {
   return {
     id: `/tools/${t.id}`,
-    name: `${t.name} — GoodWebTools`,
+    name: `${t.name} — thetools.site`,
     short_name: t.name,
     description: t.summary,
     start_url: `/tools/${t.id}`,

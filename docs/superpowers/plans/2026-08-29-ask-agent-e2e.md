@@ -583,9 +583,9 @@ Expected: `docs/images/mobile-hero.png` and `docs/images/mobile-menu.png` create
 ```html
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/hero.png" alt="GoodWebTools on desktop — searchable grid of 193 browser tools"></td>
-    <td width="25%"><img src="docs/images/mobile-hero.png" alt="GoodWebTools on mobile — responsive tool grid"></td>
-    <td width="25%"><img src="docs/images/mobile-menu.png" alt="GoodWebTools mobile floating category menu for quick navigation"></td>
+    <td width="50%"><img src="docs/images/hero.png" alt="thetools.site on desktop — searchable grid of 193 browser tools"></td>
+    <td width="25%"><img src="docs/images/mobile-hero.png" alt="thetools.site on mobile — responsive tool grid"></td>
+    <td width="25%"><img src="docs/images/mobile-menu.png" alt="thetools.site mobile floating category menu for quick navigation"></td>
   </tr>
 </table>
 ```

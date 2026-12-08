@@ -7,7 +7,7 @@
 
 ## Goal
 
-Add a client-side **Image → Text (OCR)** tool to GoodWebTools that extracts raw text from an uploaded image or PDF entirely on-device. Receipts are the motivating use case, but the tool is a general OCR utility. The uploaded document never leaves the browser; only the OCR model files are fetched (from a CDN, cached thereafter).
+Add a client-side **Image → Text (OCR)** tool to thetools.site that extracts raw text from an uploaded image or PDF entirely on-device. Receipts are the motivating use case, but the tool is a general OCR utility. The uploaded document never leaves the browser; only the OCR model files are fetched (from a CDN, cached thereafter).
 
 ## Motivation & Context
 
