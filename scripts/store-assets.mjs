@@ -38,6 +38,8 @@ function card(w, h, hueShift = 0) {
 
 const ctx = await chromium.launchPersistentContext('', { executablePath: exe, args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--autoplay-policy=no-user-gesture-required'], deviceScaleFactor: 1 });
 const sw = ctx.serviceWorkers().find((w) => w.url().startsWith('chrome-extension://')) ?? await ctx.waitForEvent('serviceworker');
+// STORE_SITE=http://localhost:4321 shoots the tool page from a local dev server instead of the live site.
+if (process.env.STORE_SITE) await sw.evaluate((b) => chrome.storage.local.set({ ttBase: b }), process.env.STORE_SITE);
 for (let i = 0; i < 40 && !(await sw.evaluate(() => !!globalThis.chrome?.storage?.local)); i++) await new Promise((r) => setTimeout(r, 250));
 await sw.evaluate(() => chrome.storage.local.set({ ttLang: 'en', favs: ['image-compress', 'json-viewer', 'pdf-merge'], recents: ['qr-gen', 'unit-converter'] }));
 const id = new URL(sw.url()).host;
@@ -131,9 +133,11 @@ const compose = await chromium.launch({ executablePath: exe });
 const page = await compose.newPage({ viewport: { width: 1280, height: 800 } });
 const b64 = (f) => `data:image/png;base64,${fs.readFileSync(f).toString('base64')}`;
 const menu = `<div class="menu"><div class="mi">Open image in new tab</div><div class="mi">Save image as…</div><div class="mi">Copy image</div><hr><div class="mi sub">thetools.site ▸
-  <div class="submenu">${['Compress image', 'Convert image (WebP, PNG, JPG…)', 'Resize image', 'Remove background', 'Extract text (OCR)', 'Read QR code', 'Upscale image'].map((x, i) => `<div class="mi${i === 0 ? ' on' : ''}">${x}</div>`).join('')}</div></div></div>`;
+  <div class="submenu" style="width:190px"><div class="mi on">Do it here ▸
+    <div class="submenu" style="left:188px;width:230px">${['Convert to PNG', 'Convert to JPG', 'Convert to WebP', 'Compress (save copy)', 'Resize to 50%', 'Rotate 90°'].map((x, i) => `<div class="mi${i === 0 ? ' on' : ''}">${x}</div>`).join('')}</div></div>
+    <div class="mi">Open in tool ▸</div></div></div></div>`;
 const slides = [
-  { file: '01-right-click.png', title: 'Right-click → the right tool', text: 'Compress, convert, resize, remove backgrounds or read text from any image. Format JSON, hash or read aloud any selection — it opens already loaded.', html: `<div class="stack"><img class="shot" src="${b64(handoff)}" style="width:640px">${menu}</div>` },
+  { file: '01-right-click.png', title: 'Right-click → the right action', text: 'On an image, PDF, JSON or CSV file, do it instantly right in the extension — or open the matching tool with your file already loaded. Only options that fit the file are shown.', html: `<div class="stack"><img class="shot" src="${b64(handoff)}" style="width:640px">${menu}</div>` },
   { file: '02-launcher.png', title: '200+ tools, one search away', text: 'Search every thetools.site tool in English or Bahasa Indonesia. Star favorites, reopen recent tools, make a QR code of the page.', html: `<img class="shot" src="${b64(popup)}" style="height:560px">` },
   { file: '03-side-panel.png', title: 'Tools beside any page', text: 'Pin tools to the side panel — Music Player, JSON Viewer, Notepad, Unit Converter. Music keeps playing while you switch tabs.', html: `<div class="browser"><div class="page"><h3>Reading list</h3><p>${'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '.repeat(9)}</p><p>${'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. '.repeat(7)}</p></div><img class="panel" src="${b64(side)}"></div>` },
   { file: '04-recording.png', title: 'Record a tab or your screen', text: 'Record the current tab with its sound — no picker — or a screen or window, with your mic. Alt+Shift+R to start and stop. Then convert to MP4 or GIF.', html: `<img class="shot" src="${b64(recording)}" style="width:640px">` },
@@ -144,7 +148,7 @@ const css = `body{margin:0;width:1280px;height:800px;display:flex;align-items:ce
 h1{font-size:46px;line-height:1.05;margin:0 0 20px;font-weight:900;text-transform:uppercase}p.t{font-size:21px;line-height:1.45;color:#333;margin:0}
 .visual{flex:1;display:flex;justify-content:center}.shot{border:3px solid #141413;box-shadow:8px 8px 0 #141413;background:#fff;max-height:640px;object-fit:cover;object-position:top}
 .stack{position:relative}.menu{position:absolute;left:-40px;top:250px;background:#fff;border:1px solid #bbb;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:6px 0;width:230px;font:14px system-ui}
-.mi{padding:6px 14px;position:relative}.mi.on{background:#e8e0ff}.sub{background:#f1edff}hr{border:0;border-top:1px solid #ddd;margin:5px 0}
+.mi{padding:6px 14px;position:relative}.mi.on{background:#F6DDD3}.sub{background:#FBEEE8}hr{border:0;border-top:1px solid #ddd;margin:5px 0}
 .submenu{position:absolute;left:228px;top:-6px;background:#fff;border:1px solid #bbb;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:6px 0;width:260px}
 .browser{display:flex;width:700px;height:620px;border:3px solid #141413;box-shadow:8px 8px 0 #141413;background:#fff;overflow:hidden}.page{flex:1;padding:28px;font-size:13px;color:#555;overflow:hidden}.page h3{color:#111;font-size:24px;margin:0 0 12px}.panel{width:320px;height:620px;object-fit:cover;object-position:top;border-left:3px solid #141413}`;
 for (const s of slides) {
@@ -156,7 +160,7 @@ for (const s of slides) {
 await page.setViewportSize({ width: 440, height: 280 });
 await page.setContent(`<style>body{margin:0;width:440px;height:280px;background:#D97757;display:flex;align-items:center;gap:22px;padding:0 28px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#fff}
 img{width:96px;height:96px}h1{margin:0;font-size:25px;line-height:1.05;font-weight:900;text-transform:uppercase}p{margin:10px 0 0;font-size:15px;line-height:1.35;opacity:.95}</style>
-<img src="${b64(path.join(EXT, 'icons', 'icon128.png'))}"><div><h1>thetools.site Companion</h1><p>Right-click images & text into 200+ private tools. Record, capture, pick colors.</p></div>`);
+<img src="${b64(path.join(EXT, 'icons', 'icon128.png'))}"><div><h1>thetools.site Companion</h1><p>Right-click images, PDFs & text into 200+ private tools. Record, capture, pick colors.</p></div>`);
 await page.screenshot({ path: path.join(OUT, 'promo-440x280.png') });
 await compose.close();
 fs.rmSync(tmp, { recursive: true, force: true });

@@ -16,7 +16,7 @@ Regenerate them with `node scripts/store-assets.mjs`.
 **Name:** thetools.site Companion  *(from the manifest)*
 
 **Summary** (≤ 132 characters, from the manifest):
-Right-click images or text to open them in 200+ free tools, search every tool, and capture the screen — all in your browser.
+Right-click images, PDFs or text to open them in 200+ free tools, search every tool, and capture the screen — all in your browser.
 
 **Category:** Productivity → Tools
 **Language:** English (Indonesian added as a second listing language)
@@ -27,17 +27,24 @@ thetools.site is a collection of 200+ free tools that run entirely in your brows
 nothing is uploaded. The Companion brings them to every page you visit.
 
 RIGHT-CLICK → THE RIGHT TOOL
+The menu shows only what fits what you right-clicked. For each file type there are two
+choices: "Do it here" runs the action instantly inside the extension (nothing is
+uploaded), and "Open in tool" opens the matching tool with your file already loaded.
+• On a PDF (a link to one, or one open in a tab): page count and info, split into pages,
+  merge two PDFs, rotate, compress, remove metadata — or open it in the PDF tools to
+  organize, sign, watermark, protect, unlock or convert to images/Word.
+• On JSON and CSV files: format, minify, convert JSON to CSV and CSV to JSON.
 • On any image: compress, convert (WebP, PNG, JPG…), resize, crop, annotate, add a
   watermark, remove the background, extract its color palette or text (OCR), read a
   QR code, upscale it, or save it as PDF.
-• On selected text: count words, read it aloud, change case, make a QR code, or compare
-  two selections side by side. Developer submenu: format/view JSON, Base64, hash,
-  decode a JWT, URL encode/decode, convert a timestamp, format SQL, test a regex,
-  preview Markdown.
+• On selected plain text: count words, read it aloud, change case, make a QR code, or compare
+  two selections side by side. When the selection looks like code or data, matching
+  developer tools appear too: format/view JSON, Base64, hash, decode a JWT, URL
+  encode/decode, convert a timestamp, format SQL, test a regex, preview Markdown.
 • In a text or password field: insert a strong password, made on your device.
 • On a page: read it aloud, word count and reading time, list all its links (copy or
   CSV), its color palette, or a QR code.
-The tool opens with your image or text already loaded.
+The tool opens with your image, PDF or text already loaded.
 
 SEARCH EVERY TOOL
 The toolbar popup searches all thetools.site tools in English and Bahasa Indonesia.
@@ -68,7 +75,7 @@ PRIVATE BY DESIGN
 No accounts, no analytics, no ads in the extension. Your files and text go from the
 extension to the thetools.site tab in your own browser and are processed there.
 Access to other websites is optional and only asked for when a feature needs it.
-thetools.site is open source: https://github.com/arinagrawal05/goodwebtools
+Made by Arin Agrawal — https://arinbuilds.com
 
 Also: Ctrl/⌘+Shift+Y captures the screen even while another app is focused.
 
@@ -77,7 +84,7 @@ Also: Ctrl/⌘+Shift+Y captures the screen even while another app is focused.
 ## Store listing (Bahasa Indonesia)
 
 **Ringkasan:**
-Klik kanan gambar atau teks untuk membukanya di 200+ tool gratis, cari semua tool, dan tangkap layar — semua di browser Anda.
+Klik kanan gambar, PDF, atau teks untuk membukanya di 200+ tool gratis, cari semua tool, dan tangkap layar — semua di browser Anda.
 
 **Deskripsi:**
 
@@ -85,16 +92,25 @@ thetools.site adalah kumpulan 200+ tool gratis yang berjalan sepenuhnya di brows
 — tidak ada yang diunggah. Companion menghadirkannya di setiap halaman yang Anda buka.
 
 KLIK KANAN → TOOL YANG TEPAT
+Menu hanya menampilkan yang cocok dengan apa yang Anda klik kanan. Untuk tiap jenis berkas
+ada dua pilihan: "Kerjakan di sini" menjalankan aksinya langsung di dalam ekstensi (tidak
+ada yang diunggah), dan "Buka di tool" membuka tool yang sesuai dengan berkas Anda sudah dimuat.
+• Pada PDF (tautan ke PDF, atau PDF yang terbuka di tab): jumlah halaman dan info, pisah
+  per halaman, gabungkan dua PDF, putar, kompres, hapus metadata — atau buka di tool PDF
+  untuk mengatur, menandatangani, memberi watermark, melindungi, membuka kunci, atau
+  mengubah ke gambar/Word.
+• Pada berkas JSON dan CSV: rapikan, minify, ubah JSON ke CSV dan CSV ke JSON.
 • Pada gambar apa pun: kompres, konversi (WebP, PNG, JPG…), ubah ukuran, potong,
   anotasi, beri watermark, hapus latar belakang, ambil palet warna atau teksnya (OCR),
   baca kode QR, perbesar, atau simpan sebagai PDF.
-• Pada teks yang dipilih: hitung kata, bacakan, ubah huruf, buat kode QR, atau
-  bandingkan dua pilihan. Submenu Developer: format/lihat JSON, Base64, hash, dekode
-  JWT, encode/decode URL, konversi timestamp, format SQL, uji regex, pratinjau Markdown.
+• Pada teks biasa yang dipilih: hitung kata, bacakan, ubah huruf, buat kode QR, atau
+  bandingkan dua pilihan. Jika pilihan berupa kode atau data, tool developer yang cocok
+  juga muncul: format/lihat JSON, Base64, hash, dekode JWT, encode/decode URL, konversi
+  timestamp, format SQL, uji regex, pratinjau Markdown.
 • Di kolom teks atau kata sandi: sisipkan kata sandi kuat, dibuat di perangkat Anda.
 • Pada halaman: bacakan, jumlah kata dan waktu baca, daftar semua tautan (salin atau
   CSV), palet warnanya, atau kode QR.
-Tool terbuka dengan gambar atau teks Anda sudah dimuat.
+Tool terbuka dengan gambar, PDF, atau teks Anda sudah dimuat.
 
 CARI SEMUA TOOL
 Popup di toolbar mencari semua tool thetools.site dalam Bahasa Indonesia dan Inggris.
@@ -125,7 +141,7 @@ PRIVAT SEJAK AWAL
 Tanpa akun, tanpa analitik, tanpa iklan di ekstensi. Berkas dan teks Anda berpindah dari
 ekstensi ke tab thetools.site di browser Anda sendiri dan diproses di sana. Akses ke
 situs lain bersifat opsional dan hanya diminta saat sebuah fitur membutuhkannya.
-thetools.site bersumber terbuka: https://github.com/arinagrawal05/goodwebtools
+Dibuat oleh Arin Agrawal — https://arinbuilds.com
 
 Juga: Ctrl/⌘+Shift+Y menangkap layar meski aplikasi lain sedang aktif.
 
@@ -144,14 +160,15 @@ and side panel.
 |---|---|
 | `contextMenus` | Adds the thetools.site right-click menu on images, selected text, text fields, links and pages. |
 | `activeTab` | Reads the selected text or image the user right-clicked, and runs "this page" actions (color picker, save images & media, full-page screenshot, read aloud, word count, list links, color palette, record this tab, insert a password into the field the user right-clicked) on the tab where the user invoked the extension. |
-| `scripting` | Injects the color-picker panel, collects image and media URLs for "Save images & media", scrolls for the full-page screenshot, and registers the optional data-file detector (JSON, YAML, TOML, Markdown) — only after a user action. |
+| `scripting` | Injects the color-picker panel, collects image and media URLs for "Save images & media", scrolls for the full-page screenshot, reads a right-clicked file the page can already access, and registers two optional scripts only after the user grants site access: the data-file detector (JSON, YAML, TOML, Markdown) and a selection watcher that tells the extension what text is selected so the right-click menu can hide tools that don't fit (selected text is sent only to the extension itself, never off the device). |
 | `storage` | Stores settings (language, favorites, recent and pinned tools, microphone choice) and passes a payload to the tool page for up to 5 minutes. |
-| `notifications` | Tells the user when an action couldn't run (e.g. an image that can't be read, a capture that failed). |
+| `notifications` | Shows progress and the result of an action ("Working…", "Done — click to show in folder"), and tells the user when one couldn't run (e.g. an image that can't be read, a capture that failed). |
+| `downloads` | Saves the result of a "Do it here" action (e.g. a split PDF, a converted image) to the user's Downloads folder, and reveals it in its folder when the user clicks the notification. Used only after the user chooses an action. |
 | `tabCapture` | "Record this tab" — records the tab the user invoked the extension on, with its sound. |
 | `offscreen` | Shows Chrome's screen/window picker (getDisplayMedia) for the screenshot and "Record screen", captures frames, runs the MediaRecorder and plays a captured tab's sound back — these need a document, which a service worker lacks. |
 | `sidePanel` | Shows thetools.site tools in Chrome's side panel. |
 | Host: `https://thetools.site/*` | Hands data to thetools.site tool pages and refreshes the tool list (`/tools-index.json`). |
-| Optional host: `<all_urls>` | Requested only when needed: reading right-clicked images on other sites, downloading a page's images, video and audio, and opening JSON, YAML, TOML and Markdown files in their viewers. Can be revoked anytime. |
+| Optional host: `<all_urls>` | Requested only when needed (the popup's "Allow site access" button, or the first time an action needs it): reading right-clicked images and files on other sites, downloading a page's images, video and audio, opening JSON, YAML, TOML and Markdown files in their viewers, and the selection watcher that makes the menu show only fitting tools. Can be revoked anytime; everything else works without it. |
 
 **Remote code:** No. All code is in the package; the extension opens thetools.site
 pages (a website, not code executed by the extension).
@@ -170,7 +187,7 @@ creditworthiness/lending.
 ## Other fields
 
 - **Homepage URL:** https://thetools.site
-- **Support URL:** https://github.com/arinagrawal05/goodwebtools/issues
+- **Support URL:** https://thetools.site/contact
 - **Visibility:** Public · **Regions:** all
 - **Mature content:** No
 

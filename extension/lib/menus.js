@@ -93,16 +93,16 @@ export function embedUrl(base, toolId, lang) {
 
 /**
  * "Do it here" — actions that run inside the extension (PDF split, image convert, …) — sits beside
- * "Open in tool" (site tools, file pre-loaded). Each right-clicked file type gets My Tool ▸ Open in tool ▸ …
- * and My Tool ▸ Do it here ▸ …. Set to false to hide "Do it here" (e.g. to make it a premium feature);
- * "Open in tool" items then go straight under My Tool.
+ * "Open in tool" (site tools, file pre-loaded). Each right-clicked file type gets thetools.site ▸ Open in tool ▸ …
+ * and thetools.site ▸ Do it here ▸ …. Set to false to hide "Do it here" (e.g. to make it a premium feature);
+ * "Open in tool" items then go straight under thetools.site.
  */
 export const ENABLE_LOCAL_ACTIONS = true;
 
 /**
  * Every right-click menu item to create, in order. There is exactly ONE top-level
  * item: with one per context, Chrome nests the extension's items in its own folder as
- * soon as two apply at once (e.g. selected text inside a link → "My Tool ▸ My Tool").
+ * soon as two apply at once (e.g. selected text inside a link → "thetools.site ▸ thetools.site").
  * `t(key)` gives a localized title, `toolNames` maps site tool ids to display names.
  */
 export function buildMenuSpecs(t, toolNames = {}, { localActions = ENABLE_LOCAL_ACTIONS } = {}) {

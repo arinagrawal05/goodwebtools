@@ -19,6 +19,7 @@ import { colorPickerOverlay, collectPageImages, collectPageMedia, pageMetrics, s
 import { capturePlan, strongPassword } from './lib/page-helpers.js';
 import { saveShot } from './lib/recordings-db.js';
 import { FILE_TYPES, localMenuId, parseLocalMenuId, parseWebMenuId, targetUrl, fileNameFromUrl } from './lib/filetypes.js';
+import { sniffFile, isImage, nameWithExt } from './lib/sniff.js';
 import { devItemsFor, DEV_ITEM_IDS, TEXT_ITEM_IDS } from './lib/selection-kind.js';
 import { runLocalAction } from './lib/local-actions.js';
 
@@ -267,78 +268,61 @@ async function readSelection(info, tab) {
   return info.selectionText || '';
 }
 
-function nameFromUrl(src, type) {
-  let name = 'image';
-  try { name = decodeURIComponent(new URL(src).pathname.split('/').pop() || 'image'); } catch { /* data: URL */ }
-  if (!/\.[a-z0-9]{2,5}$/i.test(name)) {
-    const ext = (type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg');
-    name = `${name}.${ext}`;
-  }
-  return name.slice(0, 120);
-}
-
-async function blobToPayload(blob, src) {
-  if (blob.size > MAX_HANDOFF_BYTES) throw new Error('too-big');
-  const type = blob.type || 'image/png';
-  return { kind: 'file', name: nameFromUrl(src, type), type, base64: bytesToBase64(new Uint8Array(await blob.arrayBuffer())) };
-}
-
-/** Read the right-clicked image's bytes. */
-async function readImage(info, tab, granted) {
-  const src = info.srcUrl;
-  if (src.startsWith('data:')) return blobToPayload(await (await fetch(src)).blob(), src);
-  if (granted && !src.startsWith('blob:')) {
+/**
+ * Read a file's bytes from a URL. Tries, in order: the service worker (needs site access; works for
+ * cross-site files), then the page itself (same-site files, blob: URLs, login-only files).
+ * A response only counts when it's a real file — an HTML error page served with status 200 doesn't.
+ */
+async function readBytes(url, info, tab, granted, accept = () => true) {
+  if (url.startsWith('data:') || (granted && !url.startsWith('blob:'))) {
     try {
-      const res = await fetch(src, { credentials: 'include' });
-      if (res.ok) return blobToPayload(await res.blob(), src);
+      const res = await fetch(url, { credentials: 'include' });
+      if (res.ok) {
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        if (accept(bytes)) return bytes;
+      }
     } catch { /* fall back to reading it in the page */ }
   }
-  // blob: URLs (and same-site images without the optional permission) are read in the page.
-  const [res] = await chrome.scripting.executeScript({
-    target: { tabId: tab.id, frameIds: [info.frameId ?? 0] },
-    func: async (url) => {
-      const blob = await (await fetch(url)).blob();
-      const bytes = new Uint8Array(await blob.arrayBuffer());
-      let bin = '';
-      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-      return { type: blob.type, base64: btoa(bin), size: blob.size };
-    },
-    args: [src],
-  });
-  const r = res?.result;
-  if (!r) throw new Error('no-access');
-  if (r.size > MAX_HANDOFF_BYTES) throw new Error('too-big');
-  return { kind: 'file', name: nameFromUrl(src, r.type || 'image/png'), type: r.type || 'image/png', base64: r.base64 };
+  if (tab?.id != null) {
+    try {
+      const [res] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id, frameIds: [info.frameId ?? 0] },
+        func: async (u) => {
+          try {
+            const res = await fetch(u, { credentials: 'include' });
+            if (!res.ok) return null;
+            const bytes = new Uint8Array(await res.arrayBuffer());
+            let bin = '';
+            for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+            return btoa(bin);
+          } catch { return null; }
+        },
+        args: [url],
+      });
+      if (res?.result) {
+        const bytes = Uint8Array.from(atob(res.result), (c) => c.charCodeAt(0));
+        if (accept(bytes)) return bytes;
+      }
+    } catch { /* restricted page */ }
+  }
+  throw new Error('no-access');
+}
+
+/** The right-clicked image, as the file the site tool expects: real type, real extension, real bytes. */
+async function readImage(info, tab, granted) {
+  const src = info.srcUrl;
+  const bytes = await readBytes(src, info, tab, granted, (b) => isImage(sniffFile(b)));
+  if (bytes.length > MAX_HANDOFF_BYTES) throw new Error('too-big');
+  const kind = sniffFile(bytes);
+  return { kind: 'file', name: nameWithExt(src, kind.ext), type: kind.mime, base64: bytesToBase64(bytes) };
 }
 
 // --- Local file actions (PDF, image, JSON, CSV) --------------------------------
-/** Read a file's bytes: data: and fetchable URLs here, otherwise inside the page. */
-async function readFileBytes(url, info, tab, granted) {
-  if (url.startsWith('data:') || granted) {
-    try {
-      const res = await fetch(url, { credentials: 'include' });
-      if (res.ok) return new Uint8Array(await res.arrayBuffer());
-    } catch { /* fall back to reading it in the page */ }
-  }
-  const [res] = await chrome.scripting.executeScript({
-    target: { tabId: tab.id, frameIds: [info.frameId ?? 0] },
-    func: async (u) => {
-      const bytes = new Uint8Array(await (await fetch(u)).arrayBuffer());
-      let bin = '';
-      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-      return btoa(bin);
-    },
-    args: [url],
-  });
-  if (!res?.result) throw new Error('no-access');
-  return Uint8Array.from(atob(res.result), (c) => c.charCodeAt(0));
-}
-
 /** Save a result to Downloads (a data: URL — a worker can't make blob: URLs). */
 function saveToDownloads(file) {
   const filename = file.name.replace(/[\\/:*?"<>|]+/g, '_');
   const url = `data:${file.type || 'application/octet-stream'};base64,${bytesToBase64(file.bytes)}`;
-  return chrome.downloads.download({ url, filename: `My Tool/${filename}`, conflictAction: 'uniquify' });
+  return chrome.downloads.download({ url, filename: `thetools.site/${filename}`, conflictAction: 'uniquify' });
 }
 
 // Result notifications remember their download, so a click can show it in the folder.
@@ -369,7 +353,7 @@ async function withProgress(title, fileName, work) {
 }
 
 async function readChecked(url, info, tab, granted) {
-  const bytes = await readFileBytes(url, info, tab, granted);
+  const bytes = await readBytes(url, info, tab, granted);
   if (bytes.length > MAX_HANDOFF_BYTES) throw new Error('too-big');
   return bytes;
 }
@@ -420,15 +404,15 @@ async function webAction({ tool, ctx }, info, tab, granted) {
   const title = (await toolNames())[tool] || tool;
   return withProgress(title, name, async () => {
     const bytes = await readChecked(url, info, tab, granted);
-    const type = url.startsWith('data:') ? /^data:([^;,]+)/.exec(url)?.[1] : undefined;
-    await openTool(tool, { kind: 'file', name, type: type || mimeFromName(name), base64: bytesToBase64(bytes) }, tab);
+    const kind = sniffFile(bytes);
+    await openTool(tool, { kind: 'file', name: kind ? nameWithExt(url, kind.ext, name) : name, type: kind?.mime || mimeFromName(name), base64: bytesToBase64(bytes) }, tab);
     return { notice: undefined };
   });
 }
 const MIME = { pdf: 'application/pdf', json: 'application/json', csv: 'text/csv', tsv: 'text/tab-separated-values', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', bmp: 'image/bmp', avif: 'image/avif' };
 const mimeFromName = (name) => MIME[/\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase()] || 'application/octet-stream';
 
-chrome.contextMenus.onClicked.addListener((info, tab) => {
+function handleMenuClick(info, tab) {
   const local = parseLocalMenuId(info.menuItemId);
   const web = local ? null : parseWebMenuId(info.menuItemId);
   if (local || web) {
@@ -458,11 +442,14 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
       await openTool(item.tool, payload, tab);
     } catch (e) {
       if (e.message === 'too-big') notify(msg('notifyFailedTitle'), msg('notifyTooBig'));
-      else if (item.payload === 'image') notify(msg('notifyNoAccessTitle'), msg('notifyNoAccess'), NEED_ACCESS);
+      else if (item.payload === 'image') notify(msg('notifyNoAccessTitle'), msg('notifyNoImage'), NEED_ACCESS);
       else notify(msg('notifyFailedTitle'), String(e.message || e));
     }
   })();
-});
+}
+chrome.contextMenus.onClicked.addListener(handleMenuClick);
+// Lets the automated check (scripts/check-handoff.mjs) press menu items; only its test build has this version_name.
+if (chrome.runtime.getManifest().version_name === 'e2e') globalThis.__tt = { handleMenuClick };
 
 // --- Handoff + launcher messages (content.js / popup) --------------------------
 chrome.runtime.onMessage.addListener((m, sender, sendResponse) => {

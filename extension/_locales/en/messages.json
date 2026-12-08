@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "My Tool"
+    "message": "thetools.site Companion"
   },
   "extDescription": {
-    "message": "Right-click images or text to open them in 200+ free tools, search every tool, and capture the screen — all in your browser."
+    "message": "Right-click images, PDFs or text to open them in 200+ free tools, search every tool, and capture the screen — all in your browser."
   },
   "menuParent": {
-    "message": "My Tool"
+    "message": "thetools.site"
   },
   "menuImgCompress": {
     "message": "Compress image"
@@ -60,7 +60,7 @@
     "message": "Can't read that image"
   },
   "notifyNoAccess": {
-    "message": "Allow My Tool to read images on websites to send them to a tool."
+    "message": "Allow thetools.site Companion to read images on websites to send them to a tool."
   },
   "notifyFailedTitle": {
     "message": "Couldn't open the tool"
@@ -72,7 +72,7 @@
     "message": "Capture the screen (works while another window is focused)"
   },
   "actionTitle": {
-    "message": "My Tool — search tools"
+    "message": "thetools.site — search tools"
   },
   "commandRecord": {
     "message": "Start / stop recording this tab"
@@ -291,6 +291,9 @@
     "message": "Saved. Now right-click the second PDF and choose the same option to merge them."
   },
   "optTitle": {
-    "message": "My Tool settings"
+    "message": "thetools.site settings"
+  },
+  "notifyNoImage": {
+    "message": "Couldn't read that image. Allow site access in the popup, or the site may block downloads of its images."
   }
 }

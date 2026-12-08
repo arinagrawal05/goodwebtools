@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "My Tool"
+    "message": "thetools.site Companion"
   },
   "extDescription": {
-    "message": "Klik kanan gambar atau teks untuk membukanya di 200+ tool gratis, cari semua tool, dan tangkap layar — semua di browser Anda."
+    "message": "Klik kanan gambar, PDF, atau teks untuk membukanya di 200+ tool gratis, cari semua tool, dan tangkap layar — semua di browser Anda."
   },
   "menuParent": {
-    "message": "My Tool"
+    "message": "thetools.site"
   },
   "menuImgCompress": {
     "message": "Kompres gambar"
@@ -60,7 +60,7 @@
     "message": "Gambar tidak bisa dibaca"
   },
   "notifyNoAccess": {
-    "message": "Izinkan My Tool membaca gambar di situs web agar bisa dikirim ke tool."
+    "message": "Izinkan thetools.site Companion membaca gambar di situs web agar bisa dikirim ke tool."
   },
   "notifyFailedTitle": {
     "message": "Tool tidak bisa dibuka"
@@ -72,7 +72,7 @@
     "message": "Tangkap layar (berfungsi saat jendela lain sedang aktif)"
   },
   "actionTitle": {
-    "message": "My Tool — cari tool"
+    "message": "thetools.site — cari tool"
   },
   "commandRecord": {
     "message": "Mulai / hentikan rekaman tab ini"
@@ -291,6 +291,9 @@
     "message": "Tersimpan. Sekarang klik kanan PDF kedua dan pilih opsi yang sama untuk menggabungkan."
   },
   "optTitle": {
-    "message": "Pengaturan My Tool"
+    "message": "Pengaturan thetools.site"
+  },
+  "notifyNoImage": {
+    "message": "Gambar tidak bisa dibaca. Izinkan akses situs di popup, atau situs itu mungkin memblokir pengunduhan gambarnya."
   }
 }

@@ -152,7 +152,7 @@ describe('menu structure', () => {
   const both = buildMenuSpecs((k) => k);
   for (const [name, specs] of [['Do it here + Open in tool (default)', both], ['Do it here off', flat]]) {
     describe(name, () => {
-      it('has exactly one top-level item, so Chrome never nests "My Tool" inside "My Tool"', () => {
+      it('has exactly one top-level item, so Chrome never nests "thetools.site" inside "thetools.site"', () => {
         expect(specs.filter((s) => !s.parentId).map((s) => s.id)).toEqual([PARENT_ID]);
       });
       it('has unique ids and every parent exists', () => {

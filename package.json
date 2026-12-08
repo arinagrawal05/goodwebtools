@@ -22,6 +22,7 @@
     "test": "vitest",
     "test:e2e": "playwright test",
     "check:extension": "node scripts/check-extension.mjs",
+    "check:handoff": "node scripts/check-handoff.mjs",
     "test:e2e:real": "PLAYWRIGHT_REAL=1 playwright test e2e/agent-real.spec.ts",
     "lint": "eslint src --ext .ts,.tsx,.astro",
     "lint:fix": "eslint src --ext .ts,.tsx,.astro --fix",

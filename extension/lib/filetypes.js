@@ -44,7 +44,7 @@ export const LOCAL_ACTIONS = [
 export const OPEN_ACTIONS = {
   pdf: ['pdf-compress', 'pdf-split', 'pdf-rotate', 'pdf-organize', 'pdf-merge', 'pdf-to-image', 'pdf-to-docx', 'pdf-sign', 'pdf-watermark', 'pdf-protect', 'pdf-unlock', 'pdf-scrub-metadata'],
   image: ['image-convert', 'image-compress', 'image-resize', 'image-crop', 'image-bg-remove', 'image-annotate', 'image-watermark', 'image-palette', 'image-ocr', 'image-upscale', 'images-to-pdf'],
-  json: ['json-format', 'json-viewer', 'json-yaml', 'json-xml', 'json-toml', 'json-compare'],
+  json: ['json-format', 'json-viewer', 'json-yaml', 'json-xml', 'json-toml'],
   csv: ['csv-json'],
 };
 
