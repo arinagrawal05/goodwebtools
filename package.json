@@ -12,6 +12,8 @@
   "scripts": {
     "copy:wasm": "node scripts/copy-wasm.mjs",
     "og": "node scripts/generate-og.mjs",
+    "rebrand": "node scripts/rebrand.mjs",
+    "sync:upstream": "bash scripts/sync-upstream.sh",
     "predev": "npm run copy:wasm",
     "dev": "astro dev",
     "prebuild": "npm run copy:wasm && npm run og && npm run icons:tools",
@@ -19,6 +21,7 @@
     "preview": "astro preview",
     "test": "vitest",
     "test:e2e": "playwright test",
+    "check:extension": "node scripts/check-extension.mjs",
     "test:e2e:real": "PLAYWRIGHT_REAL=1 playwright test e2e/agent-real.spec.ts",
     "lint": "eslint src --ext .ts,.tsx,.astro",
     "lint:fix": "eslint src --ext .ts,.tsx,.astro --fix",
@@ -43,15 +46,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/slaveofcode/goodwebtools.git"
+    "url": "git+https://github.com/arinagrawal05/goodwebtools.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/slaveofcode/goodwebtools/issues"
+    "url": "https://github.com/arinagrawal05/goodwebtools/issues"
   },
-  "homepage": "https://github.com/slaveofcode/goodwebtools#readme",
+  "homepage": "https://github.com/arinagrawal05/goodwebtools#readme",
   "dependencies": {
     "@astrojs/react": "^3.6.3",
     "@astrojs/sitemap": "^3.2.1",
