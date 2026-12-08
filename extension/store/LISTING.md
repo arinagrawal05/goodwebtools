@@ -5,9 +5,20 @@ Everything to paste into the Chrome Web Store developer dashboard
 `npm run build && node scripts/pack-extension.mjs` →
 `dist-extension/thetools-site-companion-<version>.zip`.
 
-Images in this folder: `screenshots/01…05-*.png` (1280×800) and
-`promo-440x280.png` (small promo tile). Store icon: `../icons/icon128.png`.
-Regenerate them with `node scripts/store-assets.mjs`.
+## Graphic assets — ready to upload
+
+Everything for the dashboard's "Graphic assets" tab is in `store/upload/`
+(rebuild with `node scripts/store-assets.mjs` then `node scripts/store-upload-set.mjs`;
+the second script checks every file's size, PNG format and "no alpha").
+
+| Dashboard field | File | Spec |
+|---|---|---|
+| Store icon | `upload/1-store-icon-128x128.png` | 128×128 (96×96 art in a 16px transparent border) |
+| Global screenshots (max 5) | `upload/screenshots/01…05-*.png` | 1280×800, 24-bit PNG, no alpha |
+| Localized screenshots | same five files (optional; reuse them) | same |
+| Small promo tile | `upload/3-small-promo-tile-440x280.png` | 440×280, no alpha |
+| Marquee promo tile (optional) | `upload/4-marquee-promo-tile-1400x560.png` | 1400×560, no alpha |
+| Global / localized promo video | leave empty (optional YouTube URL) | — |
 
 ---
 
@@ -149,47 +160,51 @@ Juga: Ctrl/⌘+Shift+Y menangkap layar meski aplikasi lain sedang aktif.
 
 ## Privacy practices tab
 
+Paste each text into the matching field (all are under the 1,000-character limit).
+
 **Single purpose:**
-Send content from the page you are on (images, selected text, links, recordings,
-screenshots) to thetools.site' in-browser tools, and open those tools from the toolbar
-and side panel.
+Quick access to thetools.site's in-browser tools: send the file, image or text the user chooses to the matching tool (or run a quick action on it), and capture the current tab or screen for those tools. Everything is processed on the user's device.
 
 **Permission justifications:**
 
-| Permission | Justification |
+| Field | Justification |
 |---|---|
-| `contextMenus` | Adds the thetools.site right-click menu on images, selected text, text fields, links and pages. |
-| `activeTab` | Reads the selected text or image the user right-clicked, and runs "this page" actions (color picker, save images & media, full-page screenshot, read aloud, word count, list links, color palette, record this tab, insert a password into the field the user right-clicked) on the tab where the user invoked the extension. |
-| `scripting` | Injects the color-picker panel, collects image and media URLs for "Save images & media", scrolls for the full-page screenshot, reads a right-clicked file the page can already access, and registers two optional scripts only after the user grants site access: the data-file detector (JSON, YAML, TOML, Markdown) and a selection watcher that tells the extension what text is selected so the right-click menu can hide tools that don't fit (selected text is sent only to the extension itself, never off the device). |
-| `storage` | Stores settings (language, favorites, recent and pinned tools, microphone choice) and passes a payload to the tool page for up to 5 minutes. |
-| `notifications` | Shows progress and the result of an action ("Working…", "Done — click to show in folder"), and tells the user when one couldn't run (e.g. an image that can't be read, a capture that failed). |
-| `downloads` | Saves the result of a "Do it here" action (e.g. a split PDF, a converted image) to the user's Downloads folder, and reveals it in its folder when the user clicks the notification. Used only after the user chooses an action. |
-| `tabCapture` | "Record this tab" — records the tab the user invoked the extension on, with its sound. |
-| `offscreen` | Shows Chrome's screen/window picker (getDisplayMedia) for the screenshot and "Record screen", captures frames, runs the MediaRecorder and plays a captured tab's sound back — these need a document, which a service worker lacks. |
-| `sidePanel` | Shows thetools.site tools in Chrome's side panel. |
-| Host: `https://thetools.site/*` | Hands data to thetools.site tool pages and refreshes the tool list (`/tools-index.json`). |
-| Optional host: `<all_urls>` | Requested only when needed (the popup's "Allow site access" button, or the first time an action needs it): reading right-clicked images and files on other sites, downloading a page's images, video and audio, opening JSON, YAML, TOML and Markdown files in their viewers, and the selection watcher that makes the menu show only fitting tools. Can be revoked anytime; everything else works without it. |
+| `contextMenus` | Adds the extension's right-click menu on images, files (PDF, JSON, CSV), links, selected text, text fields and pages, showing only the actions that fit what was clicked. |
+| `activeTab` | Reads the image, file or selected text the user right-clicked, and runs the page actions the user starts (color picker, save images and media, full-page screenshot, read aloud, word count, list links, record this tab) on that tab only. |
+| `scripting` | Runs code in the page only after a user action: the color picker, collecting a page's image and media links, scrolling for a full-page screenshot, and reading a right-clicked file the page can already access. With the user's optional site access it also registers two scripts: a data-file detector (JSON, YAML, TOML, Markdown) and a selection watcher that passes the selected text to the extension itself, so the menu can hide tools that don't fit. That text is never stored or sent off the device. |
+| `storage` | Stores the user's settings (language, favorites, recent and pinned tools, microphone choice, image quality) and holds a file or text for up to 5 minutes while it is handed to the tool tab the user opened. |
+| `notifications` | Shows progress and the result of an action (Working..., Done - click to show in folder) and tells the user when an action could not run, for example an image that can't be read or a capture that failed. |
+| `downloads` | Saves the result of a Do-it-here action the user chose (for example a split PDF or a converted image) to the user's Downloads folder, and shows it in its folder when the user clicks the notification. Used only after the user picks an action. |
+| `tabCapture` | Record this tab: records the tab the user started the recording on, with its sound, when the user chooses Record tab. |
+| `offscreen` | Chrome's screen and window picker (getDisplayMedia), frame capture, the MediaRecorder and playing a captured tab's sound back need a document, which a service worker does not have. Used only for screenshots and recordings the user starts. |
+| `sidePanel` | Shows thetools.site tools (Pomodoro, notepad, calculator, music player and more) in Chrome's side panel next to the page, so they stay available while the user browses. |
+| Host permission use | https://thetools.site/*: hands the user's chosen file or text to the thetools.site tool tab and refreshes the tool list. Optional access to all sites, asked only when the user clicks Allow site access or runs an action that needs it: reading a right-clicked image or file from another site, saving a page's images and media, opening JSON/YAML/TOML/Markdown files in viewers, and noticing which text is selected so the menu shows only fitting tools. It can be revoked at any time; everything else works without it. |
 
 **Remote code:** No. All code is in the package; the extension opens thetools.site
 pages (a website, not code executed by the extension).
 
-**Data usage** (what to tick): the extension does **not** collect or transmit any of
-the listed data categories to the developer. Website content the user chooses to send
-(an image, text, URL, recording or screenshot) is only passed to the thetools.site tab
-in the user's own browser and processed locally.
-Certify: not sold to third parties; not used for unrelated purposes; not used for
-creditworthiness/lending.
+**Data usage** — tick **none** of the data-type boxes. The extension does not transmit
+any of those categories off the user's device: images, files and text the user chooses
+to send go to the thetools.site tab in their own browser and are processed there; the
+selection watcher passes text only to the extension itself.
+Then tick all three certifications: data is not sold to third parties; not used or
+transferred for purposes unrelated to the item's single purpose; not used or
+transferred to determine creditworthiness or for lending purposes.
 
 **Privacy policy URL:** https://thetools.site/privacy#extension
+
+**Account → Settings (required before publishing):** enter the publisher contact email,
+then open the verification email Google sends and confirm it. Save Draft afterwards.
 
 ---
 
 ## Other fields
 
+- **Official URL:** leave blank (only selectable once thetools.site is verified in Google Search Console)
 - **Homepage URL:** https://thetools.site
 - **Support URL:** https://thetools.site/contact
-- **Visibility:** Public · **Regions:** all
 - **Mature content:** No
+- **Visibility:** Public · **Regions:** all
 
 ## Submitting (once the developer account exists)
 
@@ -197,7 +212,7 @@ creditworthiness/lending.
    (one-time $5 fee) with the Google account that should own the listing.
 2. *New item* → upload the zip from `dist-extension/`.
 3. *Store listing*: paste the English summary and description above; add Indonesian
-   via *Add language*. Upload the icon, the 5 screenshots and the promo tile.
+   via *Add language*. Upload the files from `store/upload/` (see the table above).
 4. *Privacy practices*: paste the single purpose and each permission justification;
    answer data usage as above; privacy policy URL.
 5. *Submit for review*. Reviews with `<all_urls>` (optional) and capture permissions
